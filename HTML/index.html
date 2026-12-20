@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Điều Khiển Ôn Tập | Tín hiệu và Hệ thống</title>
+
+  <!-- KaTeX CDN (matching chapter files) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --sig-orig: #2563eb;
+      --sig-mid: #ea580c;
+      --sig-res: #16a34a;
+      --sig-acc: #dc2626;
+      --accent-indigo: #4f46e5;
+
+      --c-intuition-bg: #eff6ff;
+      --c-intuition-border: #2563eb;
+      --c-intuition-title: #1d4ed8;
+
+      --c-def-bg: #eef2ff;
+      --c-def-border: #4f46e5;
+      --c-def-title: #4338ca;
+
+      --c-ex-bg: #f0fdf4;
+      --c-ex-border: #16a34a;
+      --c-ex-title: #15803d;
+
+      --c-warn-bg: #fef2f2;
+      --c-warn-border: #dc2626;
+      --c-warn-title: #b91c1c;
+
+      --c-amber-bg: #fffbeb;
+      --c-amber-border: #f59e0b;
+      --c-amber-title: #b45309;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --c-intuition-bg: rgba(37, 99, 235, 0.14);
+      --c-intuition-border: #60a5fa;
+      --c-intuition-title: #93c5fd;
+
+      --c-def-bg: rgba(79, 70, 229, 0.16);
+      --c-def-border: #818cf8;
+      --c-def-title: #a5b4fc;
+
+      --c-ex-bg: rgba(22, 163, 74, 0.14);
+      --c-ex-border: #4ade80;
+      --c-ex-title: #86efac;
+
+      --c-warn-bg: rgba(220, 38, 38, 0.15);
+      --c-warn-border: #f87171;
+      --c-warn-title: #fca5a5;
+
+      --c-amber-bg: rgba(245, 158, 11, 0.15);
+      --c-amber-border: #fbbf24;
+      --c-amber-title: #fcd34d;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--sig-orig), var(--accent-indigo));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+    .btn-primary {
+      background: var(--sig-orig);
+      border-color: var(--sig-orig);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #fff;
+    }
+    .btn-indigo {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #fff;
+    }
+    .btn-indigo:hover {
+      background: #4338ca;
+      border-color: #4338ca;
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--c-ex-bg);
+      border-color: var(--c-ex-border);
+      color: var(--c-ex-title);
+    }
+    .btn-success:hover {
+      filter: brightness(0.96);
+    }
+    .btn-danger {
+      color: var(--c-warn-title);
+      border-color: var(--border);
+    }
+    .btn-danger:hover {
+      background: var(--c-warn-bg);
+      border-color: var(--c-warn-border);
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill input {
+      accent-color: var(--sig-orig);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    /* Hero Dashboard Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.25fr 0.95fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Overall Progress Ring Card */
+    .ring-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg {
+      width: 108px;
+      height: 108px;
+      transform: rotate(-90deg);
+    }
+    .ring-bg {
+      fill: none;
+      stroke: var(--bg-subtle);
+      stroke-width: 10;
+    }
+    .ring-fg {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.4s ease;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .ring-pct {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+    .ring-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-stats {
+      flex: 1;
+      min-width: 0;
+    }
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+    .kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .kpi-row:last-child { border-bottom: none; }
+    .kpi-val { font-weight: 700; color: var(--text-main); }
+    .kpi-val.warn { color: var(--c-amber-title); }
+    .kpi-val.good { color: var(--sig-res); }
+
+    /* Continue Studying Card */
+    .continue-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--c-intuition-bg), var(--bg-card) 68%);
+      border-color: var(--border);
+    }
+    .continue-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--c-intuition-title);
+      background: var(--bg-card);
+      border: 1px solid var(--c-intuition-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .continue-title {
+      margin: 6px 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+    .continue-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .continue-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Exam Countdown Card */
+    .exam-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exam-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exam-days {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-indigo);
+      line-height: 1.15;
+    }
+    .exam-pace {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .exam-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exam-input-row input[type="date"] {
+      flex: 1;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    /* 4 Cluster Cards */
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .cluster-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .cluster-card:hover {
+      border-color: var(--sig-orig);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .cluster-card.active {
+      border-color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+    }
+    .cluster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cluster-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .cluster-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cluster-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sig-orig), var(--accent-indigo));
+      transition: width 0.3s ease;
+    }
+    .bar-fill.done {
+      background: linear-gradient(90deg, var(--sig-res), #22c55e);
+    }
+
+    /* Quick-Jump 8-File Pill Strip */
+    .quick-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-strip-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .quick-pills {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+    }
+    .quick-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      min-width: 0;
+    }
+    .quick-pill:hover {
+      border-color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+    }
+    .quick-pill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .status-dot.in-progress { background: var(--sig-mid); }
+    .status-dot.done { background: var(--sig-res); }
+    .quick-pill-name {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .quick-pill-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .quick-pill-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--sig-orig);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .quick-pill-bar > span.done { background: var(--sig-res); }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--sig-orig);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 14px;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 5px;
+      display: none;
+    }
+    .search-clear.visible { display: block; }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--sig-orig);
+      color: var(--sig-orig);
+    }
+    .chip.active {
+      background: var(--sig-orig);
+      border-color: var(--sig-orig);
+      color: #fff;
+    }
+
+    /* Chapter Cards List */
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .chapter-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .chapter-card.completed {
+      border-left: 4px solid var(--sig-res);
+    }
+    .chapter-card.in-progress {
+      border-left: 4px solid var(--sig-orig);
+    }
+    .chapter-card.not-started {
+      border-left: 4px solid var(--border-strong);
+    }
+
+    .chapter-main {
+      padding: 18px 20px;
+    }
+    .chapter-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chapter-id-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .chap-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--c-intuition-bg);
+      color: var(--c-intuition-title);
+      border: 1px solid var(--c-intuition-border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .chapter-card.completed .chap-num {
+      background: var(--c-ex-bg);
+      color: var(--c-ex-title);
+      border-color: var(--c-ex-border);
+    }
+    .chap-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pill-cluster {
+      background: var(--c-def-bg);
+      color: var(--c-def-title);
+      border-color: var(--c-def-border);
+    }
+    .pill-status-done {
+      background: var(--c-ex-bg);
+      color: var(--c-ex-title);
+      border-color: var(--c-ex-border);
+    }
+    .pill-status-prog {
+      background: var(--c-intuition-bg);
+      color: var(--c-intuition-title);
+      border-color: var(--c-intuition-border);
+    }
+    .pill-status-none {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+    .pill-flag {
+      background: var(--c-amber-bg);
+      color: var(--c-amber-title);
+      border-color: var(--c-amber-border);
+    }
+    .chap-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .chap-summary {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .chap-right-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .confidence-select {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .last-opened {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Chapter Progress Row */
+    .chap-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0 14px;
+    }
+    .chap-progress-row .bar-track {
+      flex: 1;
+      height: 8px;
+    }
+    .chap-progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 115px;
+      text-align: right;
+    }
+
+    /* Chapter Action Row */
+    .chap-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chap-actions-left, .chap-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Expandable Checklist Area */
+    .chap-details {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 14px 20px 18px;
+    }
+    .chap-details.open {
+      display: block;
+    }
+    .section-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .section-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .section-item:hover {
+      border-color: var(--sig-orig);
+    }
+    .section-item.checked {
+      background: var(--c-ex-bg);
+      border-color: var(--c-ex-border);
+    }
+    .section-item.flagged {
+      border-color: var(--c-amber-border);
+    }
+    .section-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--sig-res);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: 0;
+    }
+    .sec-label {
+      flex: 1;
+      min-width: 0;
+      font-size: 13.5px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .section-item.checked .sec-label-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .sec-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .sec-tag-lab {
+      background: var(--c-def-bg);
+      color: var(--c-def-title);
+      border: 1px solid var(--c-def-border);
+    }
+    .sec-tag-practice {
+      background: var(--c-intuition-bg);
+      color: var(--c-intuition-title);
+      border: 1px solid var(--c-intuition-border);
+    }
+    .sec-tag-exam {
+      background: var(--c-warn-bg);
+      color: var(--c-warn-title);
+      border: 1px solid var(--c-warn-border);
+    }
+    .sec-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.14s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--sig-orig);
+      color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+    }
+    .icon-btn.flag-active {
+      background: var(--c-amber-bg);
+      border-color: var(--c-amber-border);
+      color: var(--c-amber-title);
+    }
+
+    /* Chapter Notes */
+    .notes-box {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .notes-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sig-res);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .notes-status.show { opacity: 1; }
+    .notes-box textarea {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      outline: none;
+    }
+    .notes-box textarea:focus {
+      border-color: var(--sig-orig);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Integrated Reader Overlay */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg-page);
+      display: none;
+      flex-direction: column;
+    }
+    .reader-overlay.open {
+      display: flex;
+    }
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .reader-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .reader-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 340px;
+    }
+    .reader-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+    .reader-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+    .reader-drawer {
+      width: 340px;
+      max-width: 90vw;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 14px;
+      gap: 10px;
+    }
+    .reader-drawer.open {
+      display: flex;
+    }
+    .drawer-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-main);
+    }
+    .drawer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 300;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; }
+      .exam-card { grid-column: 1 / -1; }
+      .cluster-grid { grid-template-columns: repeat(2, 1fr); }
+      .quick-pills { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .section-list { grid-template-columns: 1fr; }
+      .quick-pills { grid-template-columns: repeat(2, 1fr); }
+      .chap-right-meta { align-items: flex-start; }
+      .reader-drawer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        box-shadow: var(--shadow-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">Σ</div>
+        <div class="brand-text">
+          <h1>Tín hiệu &amp; Hệ thống — Trung tâm Ôn tập</h1>
+          <p>Điều hướng 8 tập tài liệu &amp; theo dõi tiến độ 84 mục kiến thức</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="toggle-pill" title="Mở các link tài liệu trực tiếp trong tab trình duyệt mới">
+          <input type="checkbox" id="openNewTabToggle" />
+          <span>Mở tab mới</span>
+        </label>
+        <button class="btn" id="themeToggleBtn" type="button" title="Chuyển chế độ Sáng / Tối (đồng bộ với 8 tập)">🌙 Chế độ tối</button>
+        <button class="btn" id="exportBtn" type="button" title="Xuất file JSON sao lưu tiến độ">⬇ Sao lưu</button>
+        <button class="btn" id="importBtn" type="button" title="Khôi phục tiến độ từ file JSON">⬆ Khôi phục</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+        <button class="btn btn-danger" id="resetBtn" type="button" title="Xóa toàn bộ tiến độ đã đánh dấu">↺ Đặt lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Analytics Grid -->
+    <section class="hero-grid" aria-label="Tổng quan tiến độ ôn tập">
+      <!-- Overall Progress Ring -->
+      <div class="panel ring-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="55%" stop-color="#4f46e5" />
+                <stop offset="100%" stop-color="#16a34a" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="50" />
+            <circle class="ring-fg" id="overallRing" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="overallPct">0%</span>
+            <span class="ring-sub">Hoàn thành</span>
+          </div>
+        </div>
+        <div class="kpi-stats">
+          <h2 class="kpi-title">Tiến độ toàn khóa</h2>
+          <div class="kpi-row">
+            <span>Mục đã ôn xong</span>
+            <span class="kpi-val good" id="kpiSections">0 / 84</span>
+          </div>
+          <div class="kpi-row">
+            <span>Tập đã hoàn thành</span>
+            <span class="kpi-val" id="kpiChapters">0 / 8</span>
+          </div>
+          <div class="kpi-row">
+            <span>Mục đánh dấu cần ôn lại</span>
+            <span class="kpi-val warn" id="kpiFlagged">0 mục</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue Studying Banner -->
+      <div class="panel continue-card" id="continueCard">
+        <div>
+          <span class="continue-badge" id="continueBadge">🚀 Gợi ý tiếp theo</span>
+          <h2 class="continue-title" id="continueTitle">Chương 1 (P1): Tín hiệu (Signals)</h2>
+          <p class="continue-sub" id="continueSub">Bắt đầu từ mục đầu tiên hoặc tiếp tục nơi bạn đang học dở.</p>
+        </div>
+        <div class="continue-actions">
+          <button class="btn btn-primary" id="continueReaderBtn" type="button">📖 Đọc tích hợp</button>
+          <a class="btn" id="continueDirectLink" href="01_Chuong1_TinHieu.html">Mở trang trực tiếp ↗</a>
+        </div>
+      </div>
+
+      <!-- Exam Countdown Card -->
+      <div class="panel exam-card">
+        <div>
+          <div class="exam-head">
+            <h2 class="kpi-title" style="margin:0;">📅 Đếm ngược ngày thi</h2>
+            <button class="btn btn-sm" id="clearExamDateBtn" type="button" style="display:none;">Xóa ngày</button>
+          </div>
+          <div class="exam-days" id="examDaysDisplay">Chưa đặt lịch</div>
+          <div class="exam-pace" id="examPaceDisplay">Chọn ngày thi để tính tốc độ ôn tập mỗi ngày.</div>
+        </div>
+        <div class="exam-input-row">
+          <input type="date" id="examDateInput" aria-label="Ngày thi mục tiêu" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Cluster Progress Cards -->
+    <section class="cluster-grid" id="clusterGrid" aria-label="Tiến độ theo cụm kiến thức"></section>
+
+    <!-- Quick-Jump 8-File Navigation Strip -->
+    <section class="quick-strip" aria-label="Chuyển nhanh 8 tập tài liệu">
+      <div class="quick-strip-label">
+        <span>⚡ Chuyển nhanh 8 tập tài liệu</span>
+        <span style="font-weight:500; text-transform:none; letter-spacing:0;">Nhấn để cuộn tới tập tương ứng</span>
+      </div>
+      <div class="quick-pills" id="quickPills"></div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="toolbar" aria-label="Tìm kiếm và lọc tài liệu">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm chương, mục kiến thức, ghi chú..." autocomplete="off" />
+        <button class="search-clear" id="searchClearBtn" type="button" aria-label="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all" type="button">Tất cả (8)</button>
+        <button class="chip" data-filter="time" type="button">Cụm A: Thời gian</button>
+        <button class="chip" data-filter="fourier" type="button">Cụm B: Fourier</button>
+        <button class="chip" data-filter="laplace_z" type="button">Cụm C: Laplace &amp; Z</button>
+        <button class="chip" data-filter="exam" type="button">Phụ lục</button>
+        <button class="chip" data-filter="todo" type="button">Chưa xong</button>
+        <button class="chip" data-filter="flagged" type="button">Cần ôn lại ⚠️</button>
+        <button class="chip" data-filter="done" type="button">Hoàn thành ✅</button>
+      </div>
+
+      <button class="btn btn-sm" id="toggleAllExpandBtn" type="button">▾ Mở rộng tất cả</button>
+    </section>
+
+    <!-- 8 Chapter Cards -->
+    <section class="chapters-list" id="chaptersList" aria-label="Danh sách các tập tài liệu"></section>
+
+    <footer class="page-footer">
+      <div>Tiến độ được lưu tự động trên trình duyệt (<code>localStorage</code>) • Đồng bộ chế độ Sáng/Tối với cả 8 tập.</div>
+      <div>Mẹo: Dùng <strong>📖 Đọc tích hợp</strong> để vừa xem bài vừa tick tiến độ mà không cần chuyển tab.</div>
+    </footer>
+  </main>
+
+  <!-- Integrated Reader Overlay -->
+  <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Trình đọc tài liệu tích hợp">
+    <div class="reader-topbar">
+      <div class="reader-nav-group">
+        <button class="btn btn-sm" id="readerCloseBtn" type="button">← Về Dashboard</button>
+        <button class="btn btn-sm" id="readerPrevBtn" type="button">← Tập trước</button>
+        <select class="reader-select" id="readerChapterSelect" aria-label="Chọn tập tài liệu"></select>
+        <button class="btn btn-sm" id="readerNextBtn" type="button">Tập tiếp →</button>
+      </div>
+      <div class="reader-nav-group">
+        <button class="btn btn-sm btn-indigo" id="readerDrawerToggleBtn" type="button">☑ Checklist (0/0)</button>
+        <a class="btn btn-sm" id="readerExternalLink" href="#" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+      </div>
+    </div>
+    <div class="reader-body">
+      <iframe class="reader-frame" id="readerFrame" title="Nội dung tài liệu ôn tập"></iframe>
+      <aside class="reader-drawer open" id="readerDrawer" aria-label="Checklist mục lục tập hiện tại">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <h3 class="drawer-title" id="drawerTitle">Mục lục tập</h3>
+          <button class="btn btn-sm" id="drawerMarkAllBtn" type="button">✓ Xong cả tập</button>
+        </div>
+        <div class="bar-track" style="height:7px;">
+          <div class="bar-fill" id="drawerProgressBar" style="width:0%;"></div>
+        </div>
+        <ul class="drawer-list" id="drawerList"></ul>
+        <div class="notes-box" style="margin-top:4px;">
+          <div class="notes-head">
+            <span>📝 Ghi chú nhanh tập này</span>
+            <span class="notes-status" id="drawerNoteStatus">Đã lưu</span>
+          </div>
+          <textarea id="drawerNoteInput" placeholder="Ghi lại công thức dễ nhầm, bài tập cần làm lại..."></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const THEME_KEY = "ss_theme";
+      const STORAGE_KEY = "thht_study_progress_v1";
+
+      const CLUSTERS = [
+        { id: "time", name: "Cụm A: Miền Thời gian", sub: "Tập 01 – 03 (Tín hiệu, Hệ thống, LTI)" },
+        { id: "fourier", name: "Cụm B: Miền Fourier", sub: "Tập 04 – 05 (Chuỗi, Biến đổi, Lọc)" },
+        { id: "laplace_z", name: "Cụm C: Laplace & Z", sub: "Tập 06 – 07 (Miền s & Miền z)" },
+        { id: "exam", name: "Phụ lục & Ôn thi", sub: "Tập 08 (Công thức, Bẫy, Đề thử)" }
+      ];
+
+      const CHAPTERS = [
+        {
+          id: "ch01",
+          num: "01",
+          shortName: "Tín hiệu",
+          file: "01_Chuong1_TinHieu.html",
+          cluster: "time",
+          clusterLabel: "Cụm A • Thời gian",
+          title: "Chương 1 (P1): Tín hiệu (Signals)",
+          summary: "Khái niệm CT/DT, 6 tiêu chí phân loại, tín hiệu cơ bản, phép biến đổi biến thời gian & phòng lab tương tác.",
+          sections: [
+            { id: "muc-1", label: "1. Khái niệm & Chuyển đổi $\\text{CT} \\leftrightarrow \\text{DT}$" },
+            { id: "muc-2-1", label: "2.1. Thời gian & Biên độ (4 dạng)" },
+            { id: "muc-2-2", label: "2.2. Chiều dài tín hiệu" },
+            { id: "muc-2-3", label: "2.3. Tính nhân quả" },
+            { id: "muc-2-4", label: "2.4. Đối xứng Chẵn / Lẻ" },
+            { id: "muc-2-5", label: "2.5. Tuần hoàn & Chu kỳ cơ sở" },
+            { id: "muc-2-6", label: "2.6. Năng lượng & Công suất" },
+            { id: "muc-3-1", label: "3.1. Xung đơn vị: Kronecker vs Dirac" },
+            { id: "muc-3-2", label: "3.2. Nhảy bậc đơn vị $u(t), u[n]$" },
+            { id: "muc-3-3", label: "3.3. Dốc đơn vị $r(t), r[n]$" },
+            { id: "muc-3-4", label: "3.4. $\\text{rect}, \\text{tri}, \\text{sgn}$ & $\\text{sinc}$" },
+            { id: "muc-3-5", label: "3.5. Hàm mũ thực/phức & Hình sin" },
+            { id: "muc-4-1", label: "4.1. Phép toán trên biên độ" },
+            { id: "muc-4-2", label: "4.2. Biến đổi biến thời gian" },
+            { id: "muc-4-3", label: "4.3. Tổ hợp $y(t) = x(at - b)$ (2 cách)" },
+            { id: "muc-4-4", label: "4.4. Co giãn tín hiệu rời rạc" },
+            { id: "muc-4-5", label: "4.5. Phòng thí nghiệm tương tác", tag: "lab" },
+            { id: "muc-5", label: "5. Tổng kết & Bài tập tự luyện", tag: "practice" }
+          ]
+        },
+        {
+          id: "ch02",
+          num: "02",
+          shortName: "Hệ thống",
+          file: "02_Chuong1_HeThong.html",
+          cluster: "time",
+          clusterLabel: "Cụm A • Thời gian",
+          title: "Chương 1 (P2): Hệ thống & Các tính chất cơ bản",
+          summary: "Mô hình hóa hệ thống, phân loại CT/DT & MIMO, 6 tính chất cốt lõi (nhớ, khả nghịch, nhân quả, tuyến tính, bất biến, BIBO).",
+          sections: [
+            { id: "muc-1-1", label: "1.1. Mô hình $y = \\mathcal{T}\\{x\\}$ & 3 bài toán" },
+            { id: "muc-1-2", label: "1.2. Các hệ thống mẫu kinh điển" },
+            { id: "muc-1-3", label: "1.3. Phòng thí nghiệm tương tác", tag: "lab" },
+            { id: "muc-2", label: "2. Phân loại theo Cấu trúc (CT/DT & MIMO)" },
+            { id: "muc-3-1", label: "3.1. Có nhớ / Không nhớ" },
+            { id: "muc-3-2", label: "3.2. Tính Khả nghịch" },
+            { id: "muc-3-3", label: "3.3. Tính Nhân quả" },
+            { id: "muc-3-4", label: "3.4. Tính Tuyến tính (Xếp chồng)" },
+            { id: "muc-3-5", label: "3.5. Tính Bất biến thời gian" },
+            { id: "muc-3-6", label: "3.6. Tính Ổn định BIBO" },
+            { id: "muc-4", label: "4. Kết nối Hệ thống & Cầu nối LTI" },
+            { id: "muc-5", label: "5. Bảng tổng hợp & 6 Bài tập tự luận", tag: "practice" }
+          ]
+        },
+        {
+          id: "ch03",
+          num: "03",
+          shortName: "LTI & Tích chập",
+          file: "03_Chuong2_LTI_MienThoiGian.html",
+          cluster: "time",
+          clusterLabel: "Cụm A • Thời gian",
+          title: "Chương 2: Hệ thống LTI trong Miền Thời gian",
+          summary: "Đáp ứng xung, 4 phương pháp tích chập rời rạc, tích phân tích chập liên tục, đánh giá tính chất qua $h(t)/h[n]$, PTVP/PTSP & sơ đồ khối.",
+          sections: [
+            { id: "muc-1", label: "1. Đáp ứng xung & Công thức Tích chập" },
+            { id: "muc-2-1", label: "2.1. Định lý chiều dài & PP1 Cộng dịch" },
+            { id: "muc-2-2", label: "2.2. PP2 Lật–Dịch & PP3 Kẻ bảng" },
+            { id: "muc-2-3", label: "2.3. PP4 Giải tích cấp số nhân" },
+            { id: "muc-3", label: "3. Tích phân Tích chập Liên tục" },
+            { id: "muc-lab", label: "Phòng Lab Tích chập Tương tác", tag: "lab" },
+            { id: "muc-4", label: "4. Tính chất Tích chập & Kết nối LTI" },
+            { id: "muc-5", label: "5. Tính chất Hệ LTI qua $h(t), h[n]$" },
+            { id: "muc-6-1", label: "6.1. Nghiệm tự nhiên, cưỡng bức & Đặc trưng" },
+            { id: "muc-6-2", label: "6.2. FIR vs IIR & Direct Form I / II" },
+            { id: "muc-7", label: "7. Tổng kết & 6 Bài tập tự luận", tag: "practice" }
+          ]
+        },
+        {
+          id: "ch04",
+          num: "04",
+          shortName: "Chuỗi Fourier",
+          file: "04_Chuong3A_ChuoiFourier.html",
+          cluster: "fourier",
+          clusterLabel: "Cụm B • Fourier",
+          title: "Chương 3A: Chuỗi Fourier (CTFS & DTFS)",
+          summary: "Số phức & Euler, CTFS, điều kiện Dirichlet & hiện tượng Gibbs, DTFS, phổ vạch, 10 tính chất & định lý Parseval.",
+          sections: [
+            { id: "muc-1", label: "1. Số phức, Euler & Tư duy Tần số" },
+            { id: "muc-2-1", label: "2.1. CTFS Dạng lượng giác & Hàm mũ phức" },
+            { id: "muc-2-2", label: "2.2. Điều kiện Dirichlet & Hiện tượng Gibbs" },
+            { id: "muc-3", label: "3. Chuỗi Fourier Rời rạc (DTFS)" },
+            { id: "muc-lab", label: "Phòng Lab Tổng hợp Fourier & Gibbs", tag: "lab" },
+            { id: "muc-4-1", label: "4.1. Phổ biên độ $|X(k)|$ & Phổ pha" },
+            { id: "muc-4-2", label: "4.2. 5 Ví dụ giải tay (Tích phân & Euler)" },
+            { id: "muc-5", label: "5. 10 Tính chất & Định lý Parseval" },
+            { id: "muc-6", label: "6. Tổng kết & 6 Bài tập tự luận", tag: "practice" }
+          ]
+        },
+        {
+          id: "ch05",
+          num: "05",
+          shortName: "Biến đổi FT",
+          file: "05_Chuong3B_BienDoiFourier_Loc_LayMau.html",
+          cluster: "fourier",
+          clusterLabel: "Cụm B • Fourier",
+          title: "Chương 3B: Biến đổi Fourier, Bộ lọc & Lấy mẫu",
+          summary: "CTFT & DTFT, 12 tính chất FT, đáp ứng tần số $H(\\omega)$, truyền dẫn không méo & 4 bộ lọc, điều chế AM & định lý lấy mẫu Nyquist–Shannon.",
+          sections: [
+            { id: "muc-1", label: "1. Từ Chuỗi sang Biến đổi Fourier" },
+            { id: "muc-2-1", label: "2.1. 4 Cặp nền tảng & Tín hiệu tuần hoàn" },
+            { id: "muc-2-2", label: "2.2. Bảng 12 Tính chất CTFT & DTFT" },
+            { id: "muc-3", label: "3. Đáp ứng Tần số Hệ LTI $H(\\omega)$" },
+            { id: "muc-4", label: "4. Truyền dẫn không méo & 4 Bộ lọc" },
+            { id: "muc-5", label: "5. Điều chế AM & Định lý Lấy mẫu" },
+            { id: "muc-lab", label: "Phòng Lab Lọc & Lấy mẫu (2 Tab)", tag: "lab" },
+            { id: "muc-6", label: "6. Tổng kết & 6 Bài tập tự luận", tag: "practice" }
+          ]
+        },
+        {
+          id: "ch06",
+          num: "06",
+          shortName: "Laplace",
+          file: "06_Chuong4_BienDoiLaplace.html",
+          cluster: "laplace_z",
+          clusterLabel: "Cụm C • Laplace & Z",
+          title: "Chương 4: Biến đổi Laplace & Hệ LTI Miền $s$",
+          summary: "Định nghĩa, cực–không & 8 tính chất ROC, 11 tính chất & 16 cặp chuẩn, Laplace ngược, phân tích hệ LTI liên tục qua $H(s)$.",
+          sections: [
+            { id: "muc-1", label: "1. Định nghĩa & Liên hệ Fourier" },
+            { id: "muc-2", label: "2. Cực–Không & 8 Tính chất ROC" },
+            { id: "muc-lab", label: "Phòng Lab Mặt phẳng $s$ & Điểm cực", tag: "lab" },
+            { id: "muc-3-1", label: "3.1. Bảng 11 Tính chất & 3 Ví dụ" },
+            { id: "muc-3-2", label: "3.2. Bảng 16 Cặp chuẩn (Table 9.2)" },
+            { id: "muc-4", label: "4. Biến đổi Laplace Ngược (4 Dạng)" },
+            { id: "muc-5-1", label: "5.1. Nhân quả, Ổn định & Chọn công cụ" },
+            { id: "muc-5-2", label: "5.2. Giải PTVP điều kiện đầu & Sơ đồ khối" },
+            { id: "muc-6", label: "6. Tổng kết & 5 Bài tập Cuối kỳ", tag: "practice" }
+          ]
+        },
+        {
+          id: "ch07",
+          num: "07",
+          shortName: "Biến đổi Z",
+          file: "07_Chuong5_BienDoiZ.html",
+          cluster: "laplace_z",
+          clusterLabel: "Cụm C • Laplace & Z",
+          title: "Chương 5: Biến đổi Z & Hệ LTI Rời rạc Miền $z$",
+          summary: "Định nghĩa, đường tròn đơn vị & ánh xạ $s \\to z$, cực–không & 8 tính chất ROC, 10 tính chất, Z ngược (3 phương pháp), phân tích qua $H(z)$.",
+          sections: [
+            { id: "muc-1", label: "1. Định nghĩa, $|z|=1$ & Ánh xạ $s \\to z$" },
+            { id: "muc-2", label: "2. Cực–Không & 8 Tính chất ROC" },
+            { id: "muc-lab", label: "Phòng Lab Mặt phẳng $z$ & Điểm cực", tag: "lab" },
+            { id: "muc-3-1", label: "3.1. Bảng 10 Tính chất & 2 Ví dụ" },
+            { id: "muc-3-2", label: "3.2. Bảng Cặp Biến đổi Z chuẩn" },
+            { id: "muc-4", label: "4. Biến đổi Z Ngược (3 Phương pháp)" },
+            { id: "muc-5-1", label: "5.1. Ổn định BIBO & Phản hồi âm" },
+            { id: "muc-5-2", label: "5.2. Giải PTSP điều kiện đầu & Sơ đồ khối" },
+            { id: "muc-6", label: "6. So sánh Laplace–Z & 5 Bài tập", tag: "practice" }
+          ]
+        },
+        {
+          id: "ch08",
+          num: "08",
+          shortName: "Phụ lục ★",
+          file: "08_PhuLuc_BangCongThuc_DangBaiThi.html",
+          cluster: "exam",
+          clusterLabel: "Phụ lục • Ôn thi",
+          title: "Phụ lục: Siêu Bảng Công thức, Top 15 Bẫy & Đề Thi Thử",
+          summary: "Ma trận 6 phép biến đổi, siêu bảng tra cứu công thức, top 15 bẫy phòng thi, 10 dạng tự luận, 15 câu trắc nghiệm tương tác & đề thi thử 90 phút.",
+          sections: [
+            { id: "muc-1", label: "1. Bức tranh Toàn cảnh & Ma trận 6 Biến đổi" },
+            { id: "cum-a", label: "2A. Công thức Cụm A (Ch.1 & Ch.2 – Thời gian)" },
+            { id: "cum-b", label: "2B. Công thức Cụm B (Ch.3A & 3B – Fourier)" },
+            { id: "cum-c", label: "2C. Công thức Cụm C (Ch.4 & Ch.5 – Laplace & Z)" },
+            { id: "muc-3", label: "3. Top 15 Bẫy \"Chết người\" Phòng thi" },
+            { id: "muc-4", label: "4. 10 Dạng Bài Tự luận Kinh điển" },
+            { id: "muc-5", label: "5. 15 Câu Trắc nghiệm Chống Bẫy (Tương tác)", tag: "lab" },
+            { id: "muc-6", label: "6. Đề Thi Thử Cuối kỳ 90 Phút (Barem)", tag: "exam" }
+          ]
+        }
+      ];
+
+      const CONFIDENCE_OPTIONS = [
+        { val: 0, label: "Đánh giá: Chưa chọn" },
+        { val: 1, label: "🔴 Cần ôn thêm" },
+        { val: 2, label: "🟡 Khá vững" },
+        { val: 3, label: "🟢 Thuần thục" }
+      ];
+
+      function defaultState() {
+        return {
+          checked: {},
+          flagged: {},
+          confidence: {},
+          notes: {},
+          visited: {},
+          lastVisited: null,
+          examDate: "",
+          openNewTab: false
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            checked: parsed && typeof parsed.checked === "object" && parsed.checked ? parsed.checked : {},
+            flagged: parsed && typeof parsed.flagged === "object" && parsed.flagged ? parsed.flagged : {},
+            confidence: parsed && typeof parsed.confidence === "object" && parsed.confidence ? parsed.confidence : {},
+            notes: parsed && typeof parsed.notes === "object" && parsed.notes ? parsed.notes : {},
+            visited: parsed && typeof parsed.visited === "object" && parsed.visited ? parsed.visited : {},
+            lastVisited: parsed && parsed.lastVisited ? parsed.lastVisited : null,
+            examDate: typeof parsed.examDate === "string" ? parsed.examDate : "",
+            openNewTab: Boolean(parsed && parsed.openNewTab)
+          };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or private-mode errors
+        }
+      }
+
+      let state = loadState();
+      let activeFilter = "all";
+      let searchQuery = "";
+      let expandedChapters = new Set(["ch01"]);
+      let readerChapterId = null;
+      let toastTimer = null;
+
+      // DOM elements
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const openNewTabToggle = document.getElementById("openNewTabToggle");
+      const exportBtn = document.getElementById("exportBtn");
+      const importBtn = document.getElementById("importBtn");
+      const importFileInput = document.getElementById("importFileInput");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const overallRing = document.getElementById("overallRing");
+      const overallPct = document.getElementById("overallPct");
+      const kpiSections = document.getElementById("kpiSections");
+      const kpiChapters = document.getElementById("kpiChapters");
+      const kpiFlagged = document.getElementById("kpiFlagged");
+
+      const continueBadge = document.getElementById("continueBadge");
+      const continueTitle = document.getElementById("continueTitle");
+      const continueSub = document.getElementById("continueSub");
+      const continueReaderBtn = document.getElementById("continueReaderBtn");
+      const continueDirectLink = document.getElementById("continueDirectLink");
+
+      const examDateInput = document.getElementById("examDateInput");
+      const clearExamDateBtn = document.getElementById("clearExamDateBtn");
+      const examDaysDisplay = document.getElementById("examDaysDisplay");
+      const examPaceDisplay = document.getElementById("examPaceDisplay");
+
+      const clusterGrid = document.getElementById("clusterGrid");
+      const quickPills = document.getElementById("quickPills");
+      const searchInput = document.getElementById("searchInput");
+      const searchClearBtn = document.getElementById("searchClearBtn");
+      const filterChips = document.getElementById("filterChips");
+      const toggleAllExpandBtn = document.getElementById("toggleAllExpandBtn");
+      const chaptersList = document.getElementById("chaptersList");
+
+      const readerOverlay = document.getElementById("readerOverlay");
+      const readerCloseBtn = document.getElementById("readerCloseBtn");
+      const readerPrevBtn = document.getElementById("readerPrevBtn");
+      const readerNextBtn = document.getElementById("readerNextBtn");
+      const readerChapterSelect = document.getElementById("readerChapterSelect");
+      const readerDrawerToggleBtn = document.getElementById("readerDrawerToggleBtn");
+      const readerExternalLink = document.getElementById("readerExternalLink");
+      const readerFrame = document.getElementById("readerFrame");
+      const readerDrawer = document.getElementById("readerDrawer");
+      const drawerTitle = document.getElementById("drawerTitle");
+      const drawerMarkAllBtn = document.getElementById("drawerMarkAllBtn");
+      const drawerProgressBar = document.getElementById("drawerProgressBar");
+      const drawerList = document.getElementById("drawerList");
+      const drawerNoteInput = document.getElementById("drawerNoteInput");
+      const drawerNoteStatus = document.getElementById("drawerNoteStatus");
+      const toastEl = document.getElementById("toast");
+
+      // Utilities
+      function keyOf(chId, secId) {
+        return chId + "::" + secId;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      }
+
+      function renderMath(el) {
+        if (typeof renderMathInElement === "function" && el) {
+          try {
+            renderMathInElement(el, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // Graceful fallback if KaTeX fails
+          }
+        }
+      }
+
+      function formatTimeAgo(iso) {
+        if (!iso) return "Chưa mở";
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return "Chưa mở";
+        const diffMs = Date.now() - d.getTime();
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 1) return "Vừa mở xong";
+        if (mins < 60) return "Mở " + mins + " phút trước";
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return "Mở " + hrs + " giờ trước";
+        const days = Math.floor(hrs / 24);
+        if (days < 7) return "Mở " + days + " ngày trước";
+        return "Mở ngày " + d.toLocaleDateString("vi-VN");
+      }
+
+      function getChapterStats(ch) {
+        const total = ch.sections.length;
+        let done = 0;
+        let flagged = 0;
+        for (const sec of ch.sections) {
+          const k = keyOf(ch.id, sec.id);
+          if (state.checked[k]) done++;
+          if (state.flagged[k]) flagged++;
+        }
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const status = done === 0 ? "not-started" : done === total ? "completed" : "in-progress";
+        return { total, done, flagged, pct, status };
+      }
+
+      function getGlobalStats() {
+        let totalSections = 0;
+        let doneSections = 0;
+        let completedChapters = 0;
+        let flaggedTotal = 0;
+        for (const ch of CHAPTERS) {
+          const s = getChapterStats(ch);
+          totalSections += s.total;
+          doneSections += s.done;
+          flaggedTotal += s.flagged;
+          if (s.status === "completed") completedChapters++;
+        }
+        const pct = totalSections ? Math.round((doneSections / totalSections) * 100) : 0;
+        return { totalSections, doneSections, completedChapters, flaggedTotal, pct };
+      }
+
+      function recordVisit(chId, secId, label) {
+        const now = new Date().toISOString();
+        state.visited[chId] = now;
+        state.lastVisited = {
+          chapterId: chId,
+          anchor: secId || "",
+          label: label || "",
+          ts: now
+        };
+        saveState();
+      }
+
+      // Theme sync (shared "ss_theme" key with all 8 chapters)
+      function applyTheme(theme) {
+        const t = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+        themeToggleBtn.textContent = t === "dark" ? "☀️ Chế độ sáng" : "🌙 Chế độ tối";
+        try {
+          localStorage.setItem(THEME_KEY, t);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = "light";
+        try {
+          saved = localStorage.getItem(THEME_KEY) || "light";
+        } catch (e) {}
+        applyTheme(saved);
+      }
+
+      // Render Hero Analytics
+      function renderHero() {
+        const g = getGlobalStats();
+        const circumference = 2 * Math.PI * 50;
+        const offset = circumference * (1 - g.pct / 100);
+        overallRing.style.strokeDasharray = circumference.toFixed(2);
+        overallRing.style.strokeDashoffset = offset.toFixed(2);
+        overallPct.textContent = g.pct + "%";
+        kpiSections.textContent = g.doneSections + " / " + g.totalSections;
+        kpiChapters.textContent = g.completedChapters + " / " + CHAPTERS.length;
+        kpiFlagged.textContent = g.flaggedTotal + " mục";
+
+        // Continue card
+        let targetCh = CHAPTERS[0];
+        let targetAnchor = CHAPTERS[0].sections[0].id;
+        let targetSecLabel = CHAPTERS[0].sections[0].label;
+        let isResume = false;
+
+        if (state.lastVisited) {
+          const foundCh = CHAPTERS.find(c => c.id === state.lastVisited.chapterId);
+          if (foundCh) {
+            targetCh = foundCh;
+            targetAnchor = state.lastVisited.anchor || "";
+            targetSecLabel = state.lastVisited.label || foundCh.summary;
+            isResume = true;
+          }
+        } else {
+          // Find first unchecked section
+          outer: for (const ch of CHAPTERS) {
+            for (const sec of ch.sections) {
+              if (!state.checked[keyOf(ch.id, sec.id)]) {
+                targetCh = ch;
+                targetAnchor = sec.id;
+                targetSecLabel = sec.label;
+                break outer;
+              }
+            }
+          }
+        }
+
+        continueBadge.textContent = isResume ? "⏱ Tiếp tục nơi học dở" : "🚀 Gợi ý học tiếp";
+        continueTitle.innerHTML = escapeHtml(targetCh.title);
+        continueSub.innerHTML = isResume
+          ? "Mục gần nhất: " + escapeHtml(targetSecLabel)
+          : "Mục chưa hoàn thành kế tiếp: " + escapeHtml(targetSecLabel);
+        const targetHref = targetCh.file + (targetAnchor ? "#" + targetAnchor : "");
+        continueDirectLink.setAttribute("href", targetHref);
+        if (state.openNewTab) {
+          continueDirectLink.setAttribute("target", "_blank");
+          continueDirectLink.setAttribute("rel", "noopener");
+        } else {
+          continueDirectLink.removeAttribute("target");
+          continueDirectLink.removeAttribute("rel");
+        }
+        continueDirectLink.onclick = () => recordVisit(targetCh.id, targetAnchor, targetSecLabel);
+        continueReaderBtn.onclick = () => openReader(targetCh.id, targetAnchor, targetSecLabel);
+
+        renderMath(document.getElementById("continueCard"));
+
+        // Exam countdown
+        examDateInput.value = state.examDate || "";
+        clearExamDateBtn.style.display = state.examDate ? "inline-flex" : "none";
+        const remaining = g.totalSections - g.doneSections;
+        if (!state.examDate) {
+          examDaysDisplay.textContent = "Chưa đặt lịch";
+          examPaceDisplay.textContent = "Chọn ngày thi để tính số mục cần ôn mỗi ngày.";
+        } else {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const exam = new Date(state.examDate + "T00:00:00");
+          const diffDays = Math.ceil((exam.getTime() - today.getTime()) / 86400000);
+          if (diffDays > 0) {
+            examDaysDisplay.textContent = "Còn " + diffDays + " ngày";
+            if (remaining === 0) {
+              examPaceDisplay.textContent = "🎉 Bạn đã hoàn thành toàn bộ 84/84 mục! Hãy làm đề thi thử.";
+            } else {
+              const perDay = Math.ceil(remaining / diffDays);
+              examPaceDisplay.textContent = "Còn " + remaining + " mục chưa xong • Gợi ý ~" + perDay + " mục/ngày.";
+            }
+          } else if (diffDays === 0) {
+            examDaysDisplay.textContent = "Hôm nay thi! 🎯";
+            examPaceDisplay.textContent = "Chúc bạn làm bài thật bình tĩnh và đạt điểm cao!";
+          } else {
+            examDaysDisplay.textContent = "Đã qua " + Math.abs(diffDays) + " ngày";
+            examPaceDisplay.textContent = "Bạn có thể chọn ngày thi mới hoặc xóa lịch cũ.";
+          }
+        }
+      }
+
+      // Render 4 Cluster Cards
+      function renderClusters() {
+        clusterGrid.innerHTML = CLUSTERS.map(cl => {
+          const chs = CHAPTERS.filter(c => c.cluster === cl.id);
+          let done = 0;
+          let total = 0;
+          for (const ch of chs) {
+            const s = getChapterStats(ch);
+            done += s.done;
+            total += s.total;
+          }
+          const pct = total ? Math.round((done / total) * 100) : 0;
+          const isActive = activeFilter === cl.id;
+          return (
+            '<button type="button" class="cluster-card' + (isActive ? " active" : "") + '" data-cluster="' + cl.id + '">' +
+              '<div class="cluster-top">' +
+                '<span class="cluster-name">' + escapeHtml(cl.name) + '</span>' +
+                '<span class="cluster-count">' + done + '/' + total + ' (' + pct + '%)</span>' +
+              '</div>' +
+              '<div class="cluster-sub">' + escapeHtml(cl.sub) + '</div>' +
+              '<div class="bar-track"><div class="bar-fill' + (pct === 100 ? " done" : "") + '" style="width:' + pct + '%"></div></div>' +
+            '</button>'
+          );
+        }).join("");
+
+        clusterGrid.querySelectorAll(".cluster-card").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-cluster");
+            activeFilter = activeFilter === cid ? "all" : cid;
+            syncFilterChips();
+            renderClusters();
+            renderChapters();
+          });
+        });
+      }
+
+      // Render Quick-Jump 8-File Strip
+      function renderQuickPills() {
+        quickPills.innerHTML = CHAPTERS.map(ch => {
+          const s = getChapterStats(ch);
+          const dotClass = s.status === "completed" ? "done" : s.status === "in-progress" ? "in-progress" : "";
+          return (
+            '<button type="button" class="quick-pill" data-jump="' + ch.id + '" title="' + escapeHtml(ch.title) + ' (' + s.done + '/' + s.total + ')">' +
+              '<div class="quick-pill-head">' +
+                '<span>Tập ' + ch.num + '</span>' +
+                '<span class="status-dot ' + dotClass + '"></span>' +
+              '</div>' +
+              '<div class="quick-pill-name">' + escapeHtml(ch.shortName) + '</div>' +
+              '<div class="quick-pill-bar"><span class="' + (s.status === "completed" ? "done" : "") + '" style="width:' + s.pct + '%"></span></div>' +
+            '</button>'
+          );
+        }).join("");
+
+        quickPills.querySelectorAll(".quick-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-jump");
+            if (activeFilter !== "all" || searchQuery) {
+              activeFilter = "all";
+              searchQuery = "";
+              searchInput.value = "";
+              searchClearBtn.classList.remove("visible");
+              syncFilterChips();
+              renderClusters();
+            }
+            expandedChapters.add(id);
+            renderChapters();
+            const card = document.getElementById("card-" + id);
+            if (card) {
+              card.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+      }
+
+      function syncFilterChips() {
+        filterChips.querySelectorAll(".chip").forEach(chip => {
+          chip.classList.toggle("active", chip.getAttribute("data-filter") === activeFilter);
+        });
+      }
+
+      function matchesFilter(ch) {
+        const s = getChapterStats(ch);
+        if (activeFilter === "time" || activeFilter === "fourier" || activeFilter === "laplace_z" || activeFilter === "exam") {
+          if (ch.cluster !== activeFilter) return false;
+        } else if (activeFilter === "todo") {
+          if (s.status === "completed") return false;
+        } else if (activeFilter === "done") {
+          if (s.status !== "completed") return false;
+        } else if (activeFilter === "flagged") {
+          if (s.flagged === 0) return false;
+        }
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const note = (state.notes[ch.id] || "").toLowerCase();
+          const inHead = ch.title.toLowerCase().includes(q) || ch.summary.toLowerCase().includes(q) || ch.file.toLowerCase().includes(q) || note.includes(q);
+          const inSec = ch.sections.some(sec => sec.label.toLowerCase().includes(q));
+          if (!inHead && !inSec) return false;
+        }
+        return true;
+      }
+
+      function tagBadgeHtml(tag) {
+        if (tag === "lab") return '<span class="sec-tag sec-tag-lab">🔬 Lab</span>';
+        if (tag === "practice") return '<span class="sec-tag sec-tag-practice">📝 Bài tập</span>';
+        if (tag === "exam") return '<span class="sec-tag sec-tag-exam">🎯 Đề thi</span>';
+        return "";
+      }
+
+      // Render Chapters List
+      function renderChapters() {
+        const visible = CHAPTERS.filter(matchesFilter);
+        if (visible.length === 0) {
+          chaptersList.innerHTML =
+            '<div class="empty-state">' +
+              '<div style="font-size:28px; margin-bottom:6px;">🔎</div>' +
+              '<strong>Không tìm thấy tài liệu phù hợp</strong>' +
+              '<p style="margin:6px 0 0;">Thử đổi từ khóa tìm kiếm hoặc chọn bộ lọc "Tất cả (8)".</p>' +
+            '</div>';
+          return;
+        }
+
+        const targetAttr = state.openNewTab ? ' target="_blank" rel="noopener"' : "";
+
+        chaptersList.innerHTML = visible.map(ch => {
+          const s = getChapterStats(ch);
+          const isOpen = expandedChapters.has(ch.id) || Boolean(searchQuery);
+          const statusPill = s.status === "completed"
+            ? '<span class="pill pill-status-done">✅ Hoàn thành</span>'
+            : s.status === "in-progress"
+              ? '<span class="pill pill-status-prog">📘 Đang ôn</span>'
+              : '<span class="pill pill-status-none">○ Chưa học</span>';
+          const flagPill = s.flagged > 0
+            ? '<span class="pill pill-flag">⚠️ ' + s.flagged + ' cần ôn lại</span>'
+            : "";
+          const confVal = Number(state.confidence[ch.id] || 0);
+          const confOpts = CONFIDENCE_OPTIONS.map(o =>
+            '<option value="' + o.val + '"' + (o.val === confVal ? " selected" : "") + '>' + o.label + '</option>'
+          ).join("");
+          const noteVal = state.notes[ch.id] || "";
+          const allDone = s.done === s.total;
+
+          const secItemsHtml = ch.sections.map(sec => {
+            const k = keyOf(ch.id, sec.id);
+            const isChecked = Boolean(state.checked[k]);
+            const isFlagged = Boolean(state.flagged[k]);
+            const itemHref = ch.file + "#" + sec.id;
+            return (
+              '<li class="section-item' + (isChecked ? " checked" : "") + (isFlagged ? " flagged" : "") + '">' +
+                '<input type="checkbox" id="chk-' + ch.id + '-' + sec.id + '" data-check="' + k + '"' + (isChecked ? " checked" : "") + ' />' +
+                '<label class="sec-label" for="chk-' + ch.id + '-' + sec.id + '">' +
+                  '<span class="sec-label-text">' + escapeHtml(sec.label) + '</span>' +
+                  tagBadgeHtml(sec.tag) +
+                '</label>' +
+                '<div class="sec-actions">' +
+                  '<button type="button" class="icon-btn' + (isFlagged ? " flag-active" : "") + '" data-flag="' + k + '" title="Đánh dấu cần ôn lại">⚠️</button>' +
+                  '<button type="button" class="icon-btn" data-reader-ch="' + ch.id + '" data-reader-sec="' + sec.id + '" data-reader-label="' + escapeHtml(sec.label) + '" title="Mở mục này trong Trình đọc tích hợp">📖</button>' +
+                  '<a class="icon-btn" href="' + itemHref + '"' + targetAttr + ' data-visit-ch="' + ch.id + '" data-visit-sec="' + sec.id + '" data-visit-label="' + escapeHtml(sec.label) + '" title="Mở trực tiếp mục này">↗</a>' +
+                '</div>' +
+              '</li>'
+            );
+          }).join("");
+
+          return (
+            '<article class="chapter-card ' + s.status + '" id="card-' + ch.id + '">' +
+              '<div class="chapter-main">' +
+                '<div class="chapter-header">' +
+                  '<div class="chapter-id-group">' +
+                    '<div class="chap-num">' + ch.num + '</div>' +
+                    '<div style="min-width:0; flex:1;">' +
+                      '<div class="chap-meta-row">' +
+                        '<span class="pill pill-cluster">' + escapeHtml(ch.clusterLabel) + '</span>' +
+                        statusPill +
+                        flagPill +
+                      '</div>' +
+                      '<h2 class="chap-title">' + escapeHtml(ch.title) + '</h2>' +
+                      '<p class="chap-summary">' + escapeHtml(ch.summary) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="chap-right-meta">' +
+                    '<select class="confidence-select" data-conf="' + ch.id + '" aria-label="Mức độ tự tin ' + escapeHtml(ch.shortName) + '">' + confOpts + '</select>' +
+                    '<span class="last-opened">' + escapeHtml(formatTimeAgo(state.visited[ch.id])) + '</span>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="chap-progress-row">' +
+                  '<div class="bar-track"><div class="bar-fill' + (allDone ? " done" : "") + '" style="width:' + s.pct + '%"></div></div>' +
+                  '<span class="chap-progress-text">' + s.done + '/' + s.total + ' mục (' + s.pct + '%)</span>' +
+                '</div>' +
+
+                '<div class="chap-actions">' +
+                  '<div class="chap-actions-left">' +
+                    '<a class="btn btn-primary" href="' + ch.file + '"' + targetAttr + ' data-visit-ch="' + ch.id + '" data-visit-sec="" data-visit-label="' + escapeHtml(ch.title) + '">Mở tài liệu ↗</a>' +
+                    '<button type="button" class="btn btn-indigo" data-reader-ch="' + ch.id + '" data-reader-sec="" data-reader-label="' + escapeHtml(ch.title) + '">📖 Đọc tích hợp</button>' +
+                  '</div>' +
+                  '<div class="chap-actions-right">' +
+                    '<button type="button" class="btn btn-sm ' + (allDone ? "btn-success" : "") + '" data-toggle-all="' + ch.id + '">' + (allDone ? "↺ Bỏ chọn cả tập" : "✓ Xong cả tập") + '</button>' +
+                    '<button type="button" class="btn btn-sm" data-expand="' + ch.id + '">' + (isOpen ? "▴ Thu gọn mục lục" : "▾ Mục lục chi tiết (" + s.total + ")") + '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="chap-details' + (isOpen ? " open" : "") + '">' +
+                '<ul class="section-list">' + secItemsHtml + '</ul>' +
+                '<div class="notes-box">' +
+                  '<div class="notes-head">' +
+                    '<span>📝 Ghi chú cá nhân (' + escapeHtml(ch.shortName) + ')</span>' +
+                    '<span class="notes-status" id="note-status-' + ch.id + '">Đã lưu tự động</span>' +
+                  '</div>' +
+                  '<textarea data-note="' + ch.id + '" placeholder="Ghi lại công thức cần nhớ, dạng bài hay nhầm hoặc câu hỏi cần xem lại...">' + escapeHtml(noteVal) + '</textarea>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        bindChapterEvents();
+        renderMath(chaptersList);
+        updateExpandAllButton();
+      }
+
+      function bindChapterEvents() {
+        // Section checkboxes
+        chaptersList.querySelectorAll("input[data-check]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            const k = chk.getAttribute("data-check");
+            if (chk.checked) state.checked[k] = true;
+            else delete state.checked[k];
+            saveState();
+            refreshAll();
+          });
+        });
+
+        // Review flag buttons
+        chaptersList.querySelectorAll("button[data-flag]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const k = btn.getAttribute("data-flag");
+            if (state.flagged[k]) delete state.flagged[k];
+            else state.flagged[k] = true;
+            saveState();
+            refreshAll();
+          });
+        });
+
+        // Confidence selects
+        chaptersList.querySelectorAll("select[data-conf]").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const chId = sel.getAttribute("data-conf");
+            state.confidence[chId] = Number(sel.value);
+            saveState();
+            showToast("Đã cập nhật mức độ tự tin");
+          });
+        });
+
+        // Bulk toggle chapter
+        chaptersList.querySelectorAll("button[data-toggle-all]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chId = btn.getAttribute("data-toggle-all");
+            toggleWholeChapter(chId);
+          });
+        });
+
+        // Expand/collapse
+        chaptersList.querySelectorAll("button[data-expand]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chId = btn.getAttribute("data-expand");
+            if (expandedChapters.has(chId)) expandedChapters.delete(chId);
+            else expandedChapters.add(chId);
+            renderChapters();
+          });
+        });
+
+        // Reader buttons
+        chaptersList.querySelectorAll("button[data-reader-ch]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chId = btn.getAttribute("data-reader-ch");
+            const secId = btn.getAttribute("data-reader-sec");
+            const label = btn.getAttribute("data-reader-label");
+            openReader(chId, secId, label);
+          });
+        });
+
+        // Direct link visit tracking
+        chaptersList.querySelectorAll("a[data-visit-ch]").forEach(link => {
+          link.addEventListener("click", () => {
+            const chId = link.getAttribute("data-visit-ch");
+            const secId = link.getAttribute("data-visit-sec");
+            const label = link.getAttribute("data-visit-label");
+            recordVisit(chId, secId, label);
+          });
+        });
+
+        // Personal notes with debounce
+        chaptersList.querySelectorAll("textarea[data-note]").forEach(ta => {
+          let timer = null;
+          ta.addEventListener("input", () => {
+            const chId = ta.getAttribute("data-note");
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              state.notes[chId] = ta.value;
+              saveState();
+              const statusEl = document.getElementById("note-status-" + chId);
+              if (statusEl) {
+                statusEl.classList.add("show");
+                setTimeout(() => statusEl.classList.remove("show"), 1400);
+              }
+            }, 300);
+          });
+        });
+      }
+
+      function toggleWholeChapter(chId) {
+        const ch = CHAPTERS.find(c => c.id === chId);
+        if (!ch) return;
+        const s = getChapterStats(ch);
+        const markDone = s.done < s.total;
+        for (const sec of ch.sections) {
+          const k = keyOf(ch.id, sec.id);
+          if (markDone) state.checked[k] = true;
+          else delete state.checked[k];
+        }
+        saveState();
+        refreshAll();
+        if (readerChapterId === chId) renderReaderDrawer();
+        showToast(markDone ? "Đã đánh dấu hoàn thành Tập " + ch.num : "Đã bỏ chọn Tập " + ch.num);
+      }
+
+      function updateExpandAllButton() {
+        const allExpanded = CHAPTERS.every(c => expandedChapters.has(c.id));
+        toggleAllExpandBtn.textContent = allExpanded ? "▴ Thu gọn tất cả" : "▾ Mở rộng tất cả";
+      }
+
+      // Integrated Reader Overlay (never accesses iframe.contentDocument / contentWindow)
+      function populateReaderSelect() {
+        readerChapterSelect.innerHTML = CHAPTERS.map(ch =>
+          '<option value="' + ch.id + '">Tập ' + ch.num + ' — ' + escapeHtml(ch.shortName) + '</option>'
+        ).join("");
+      }
+
+      function openReader(chId, anchor, label) {
+        const ch = CHAPTERS.find(c => c.id === chId) || CHAPTERS[0];
+        readerChapterId = ch.id;
+        recordVisit(ch.id, anchor || "", label || ch.title);
+        const targetUrl = ch.file + (anchor ? "#" + anchor : "");
+        readerFrame.src = targetUrl;
+        readerExternalLink.setAttribute("href", targetUrl);
+        readerChapterSelect.value = ch.id;
+
+        const idx = CHAPTERS.findIndex(c => c.id === ch.id);
+        readerPrevBtn.disabled = idx <= 0;
+        readerNextBtn.disabled = idx >= CHAPTERS.length - 1;
+
+        renderReaderDrawer();
+        readerOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderHero();
+      }
+
+      function closeReader() {
+        readerOverlay.classList.remove("open");
+        document.body.style.overflow = "";
+        readerFrame.src = "about:blank";
+        readerChapterId = null;
+        refreshAll();
+      }
+
+      function renderReaderDrawer() {
+        const ch = CHAPTERS.find(c => c.id === readerChapterId);
+        if (!ch) return;
+        const s = getChapterStats(ch);
+        drawerTitle.textContent = "Tập " + ch.num + " • " + s.done + "/" + s.total + " mục";
+        readerDrawerToggleBtn.textContent = "☑ Checklist (" + s.done + "/" + s.total + ")";
+        drawerProgressBar.style.width = s.pct + "%";
+        drawerProgressBar.classList.toggle("done", s.done === s.total);
+        drawerMarkAllBtn.textContent = s.done === s.total ? "↺ Bỏ chọn" : "✓ Xong cả tập";
+        drawerNoteInput.value = state.notes[ch.id] || "";
+
+        drawerList.innerHTML = ch.sections.map(sec => {
+          const k = keyOf(ch.id, sec.id);
+          const isChecked = Boolean(state.checked[k]);
+          const isFlagged = Boolean(state.flagged[k]);
+          return (
+            '<li class="section-item' + (isChecked ? " checked" : "") + (isFlagged ? " flagged" : "") + '">' +
+              '<input type="checkbox" data-dcheck="' + k + '"' + (isChecked ? " checked" : "") + ' />' +
+              '<button type="button" class="sec-label" style="border:none; background:none; padding:0; text-align:left;" data-djump="' + sec.id + '" data-dlabel="' + escapeHtml(sec.label) + '">' +
+                '<span class="sec-label-text">' + escapeHtml(sec.label) + '</span>' +
+              '</button>' +
+              '<button type="button" class="icon-btn' + (isFlagged ? " flag-active" : "") + '" data-dflag="' + k + '" title="Đánh dấu cần ôn lại">⚠️</button>' +
+            '</li>'
+          );
+        }).join("");
+
+        drawerList.querySelectorAll("input[data-dcheck]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            const k = chk.getAttribute("data-dcheck");
+            if (chk.checked) state.checked[k] = true;
+            else delete state.checked[k];
+            saveState();
+            renderReaderDrawer();
+            renderHero();
+            renderClusters();
+            renderQuickPills();
+          });
+        });
+
+        drawerList.querySelectorAll("button[data-dflag]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const k = btn.getAttribute("data-dflag");
+            if (state.flagged[k]) delete state.flagged[k];
+            else state.flagged[k] = true;
+            saveState();
+            renderReaderDrawer();
+            renderHero();
+          });
+        });
+
+        drawerList.querySelectorAll("button[data-djump]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const secId = btn.getAttribute("data-djump");
+            const lbl = btn.getAttribute("data-dlabel");
+            const url = ch.file + "#" + secId;
+            readerFrame.src = url;
+            readerExternalLink.setAttribute("href", url);
+            recordVisit(ch.id, secId, lbl);
+          });
+        });
+
+        renderMath(drawerList);
+      }
+
+      function refreshAll() {
+        renderHero();
+        renderClusters();
+        renderQuickPills();
+        renderChapters();
+      }
+
+      // Event Listeners
+      themeToggleBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      openNewTabToggle.checked = state.openNewTab;
+      openNewTabToggle.addEventListener("change", () => {
+        state.openNewTab = openNewTabToggle.checked;
+        saveState();
+        renderHero();
+        renderChapters();
+      });
+
+      examDateInput.addEventListener("change", () => {
+        state.examDate = examDateInput.value;
+        saveState();
+        renderHero();
+      });
+
+      clearExamDateBtn.addEventListener("click", () => {
+        state.examDate = "";
+        saveState();
+        renderHero();
+      });
+
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value.trim();
+        searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
+        renderChapters();
+      });
+
+      searchClearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        searchClearBtn.classList.remove("visible");
+        renderChapters();
+        searchInput.focus();
+      });
+
+      filterChips.querySelectorAll(".chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          activeFilter = chip.getAttribute("data-filter");
+          syncFilterChips();
+          renderClusters();
+          renderChapters();
+        });
+      });
+
+      toggleAllExpandBtn.addEventListener("click", () => {
+        const allExpanded = CHAPTERS.every(c => expandedChapters.has(c.id));
+        if (allExpanded) expandedChapters.clear();
+        else CHAPTERS.forEach(c => expandedChapters.add(c.id));
+        renderChapters();
+      });
+
+      // Reader controls
+      readerCloseBtn.addEventListener("click", closeReader);
+      readerChapterSelect.addEventListener("change", () => {
+        openReader(readerChapterSelect.value, "", "");
+      });
+      readerPrevBtn.addEventListener("click", () => {
+        const idx = CHAPTERS.findIndex(c => c.id === readerChapterId);
+        if (idx > 0) openReader(CHAPTERS[idx - 1].id, "", "");
+      });
+      readerNextBtn.addEventListener("click", () => {
+        const idx = CHAPTERS.findIndex(c => c.id === readerChapterId);
+        if (idx >= 0 && idx < CHAPTERS.length - 1) openReader(CHAPTERS[idx + 1].id, "", "");
+      });
+      readerDrawerToggleBtn.addEventListener("click", () => {
+        readerDrawer.classList.toggle("open");
+      });
+      drawerMarkAllBtn.addEventListener("click", () => {
+        if (readerChapterId) toggleWholeChapter(readerChapterId);
+      });
+
+      let drawerNoteTimer = null;
+      drawerNoteInput.addEventListener("input", () => {
+        if (!readerChapterId) return;
+        clearTimeout(drawerNoteTimer);
+        drawerNoteTimer = setTimeout(() => {
+          state.notes[readerChapterId] = drawerNoteInput.value;
+          saveState();
+          drawerNoteStatus.classList.add("show");
+          setTimeout(() => drawerNoteStatus.classList.remove("show"), 1300);
+        }, 300);
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && readerOverlay.classList.contains("open")) {
+          closeReader();
+        }
+      });
+
+      // Export / Import / Reset
+      exportBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = "thht-progress-" + dateStr + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Đã tải file sao lưu tiến độ (.json)");
+      });
+
+      importBtn.addEventListener("click", () => importFileInput.click());
+      importFileInput.addEventListener("change", () => {
+        const file = importFileInput.files && importFileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
+            state = {
+              checked: parsed.checked && typeof parsed.checked === "object" ? parsed.checked : {},
+              flagged: parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {},
+              confidence: parsed.confidence && typeof parsed.confidence === "object" ? parsed.confidence : {},
+              notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
+              visited: parsed.visited && typeof parsed.visited === "object" ? parsed.visited : {},
+              lastVisited: parsed.lastVisited || null,
+              examDate: typeof parsed.examDate === "string" ? parsed.examDate : "",
+              openNewTab: Boolean(parsed.openNewTab)
+            };
+            openNewTabToggle.checked = state.openNewTab;
+            saveState();
+            refreshAll();
+            showToast("Khôi phục tiến độ thành công!");
+          } catch (err) {
+            showToast("File JSON không hợp lệ!");
+          }
+          importFileInput.value = "";
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+
+      resetBtn.addEventListener("click", () => {
+        if (!confirm("Bạn có chắc muốn xóa toàn bộ tiến độ, đánh dấu ôn lại và ghi chú không?")) return;
+        state = defaultState();
+        openNewTabToggle.checked = false;
+        saveState();
+        refreshAll();
+        showToast("Đã đặt lại toàn bộ tiến độ");
+      });
+
+      // Init
+      initTheme();
+      populateReaderSelect();
+      refreshAll();
+      window.addEventListener("load", () => {
+        renderMath(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>

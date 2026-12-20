@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phụ lục – Siêu Bảng Công thức, Top 15 Bẫy &amp; Cẩm nang Ôn thi Cuối kỳ | Tín hiệu và Hệ thống</title>
+
+  <!-- KaTeX CDN (Synchronized 0.16.11) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-sidebar: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --sig-orig: #2563eb;
+      --sig-mid: #ea580c;
+      --sig-res: #16a34a;
+      --sig-acc: #dc2626;
+      --accent-indigo: #4f46e5;
+
+      /* Callout backgrounds */
+      --c-intuition-bg: #eff6ff;
+      --c-intuition-border: #2563eb;
+      --c-intuition-title: #1d4ed8;
+
+      --c-def-bg: #eef2ff;
+      --c-def-border: #4f46e5;
+      --c-def-title: #4338ca;
+
+      --c-ex-bg: #f0fdf4;
+      --c-ex-border: #16a34a;
+      --c-ex-title: #15803d;
+
+      --c-warn-bg: #fef2f2;
+      --c-warn-border: #dc2626;
+      --c-warn-title: #b91c1c;
+
+      /* SVG theme colors */
+      --svg-grid-color: #e2e8f0;
+      --svg-axis-color: #334155;
+      --svg-text-color: #334155;
+      --svg-group-bg: #f8fafc;
+      --svg-group-border: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 290px;
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-sidebar: #0f172a;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --c-intuition-bg: rgba(37, 99, 235, 0.14);
+      --c-intuition-border: #60a5fa;
+      --c-intuition-title: #93c5fd;
+
+      --c-def-bg: rgba(79, 70, 229, 0.16);
+      --c-def-border: #818cf8;
+      --c-def-title: #a5b4fc;
+
+      --c-ex-bg: rgba(22, 163, 74, 0.14);
+      --c-ex-border: #4ade80;
+      --c-ex-title: #86efac;
+
+      --c-warn-bg: rgba(220, 38, 38, 0.15);
+      --c-warn-border: #f87171;
+      --c-warn-title: #fca5a5;
+
+      --svg-grid-color: #1e293b;
+      --svg-axis-color: #cbd5e1;
+      --svg-text-color: #e2e8f0;
+      --svg-group-bg: #0f172a;
+      --svg-group-border: #334155;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sig-orig), var(--accent-indigo), var(--sig-res));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sticky Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+    }
+    .sidebar-brand {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .sidebar-brand .course-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .sidebar-brand h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+    .sidebar-brand p { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .toolbar-actions { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tool-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tool-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 4px 0 8px 6px;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { margin-bottom: 2px; }
+    .toc-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover { background: var(--bg-subtle); color: var(--sig-orig); }
+    .toc-link.active {
+      background: var(--c-intuition-bg);
+      color: var(--sig-orig);
+      border-left-color: var(--sig-orig);
+    }
+    .toc-sub {
+      list-style: none;
+      margin: 2px 0 6px 12px;
+      padding: 0 0 0 8px;
+      border-left: 1px dashed var(--border-strong);
+    }
+    .toc-sub .toc-link { font-size: 12.5px; font-weight: 500; padding: 4px 8px; border-left: none; }
+    .toc-sub .toc-link.active { font-weight: 700; }
+
+    /* Mobile header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mobile-menu-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 45;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 36px 40px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 34px 36px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hero-badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.92); max-width: 860px; }
+
+    /* Chapter Hub Navigation Bar */
+    .chapter-hub {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .chapter-hub-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .chapter-hub-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .hub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s ease;
+    }
+    .hub-pill:hover {
+      border-color: var(--sig-orig);
+      color: var(--sig-orig);
+      transform: translateY(-1px);
+    }
+    .hub-pill.active {
+      background: linear-gradient(135deg, var(--sig-orig), var(--accent-indigo));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+    }
+
+    .color-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      align-items: center;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    section.chapter-sec { margin-bottom: 48px; scroll-margin-top: 20px; }
+    h2.sec-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding-bottom: 10px;
+      border-bottom: 2.5px solid var(--sig-orig);
+      margin: 0 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: var(--sig-orig);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3.sub-heading {
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--text-main);
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent-indigo);
+      scroll-margin-top: 20px;
+    }
+    h4.mini-heading { font-size: 16px; font-weight: 700; color: var(--text-main); margin: 18px 0 8px; }
+    p { margin: 0 0 12px; color: var(--text-secondary); }
+    ul, ol { margin: 0 0 14px; padding-left: 24px; color: var(--text-secondary); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text-main); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 18px 0;
+      border-left: 5px solid;
+      box-shadow: var(--shadow-sm);
+    }
+    .callout-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .callout > :last-child { margin-bottom: 0; }
+    .callout-intuition { background: var(--c-intuition-bg); border-left-color: var(--c-intuition-border); }
+    .callout-intuition .callout-title { color: var(--c-intuition-title); }
+    .callout-def { background: var(--c-def-bg); border-left-color: var(--c-def-border); }
+    .callout-def .callout-title { color: var(--c-def-title); }
+    .callout-example { background: var(--c-ex-bg); border-left-color: var(--c-ex-border); }
+    .callout-example .callout-title { color: var(--c-ex-title); }
+    .callout-warning { background: var(--c-warn-bg); border-left-color: var(--c-warn-border); }
+    .callout-warning .callout-title { color: var(--c-warn-title); }
+
+    .math-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Figures & SVGs */
+    .figure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 22px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .sig-svg { width: 100%; height: auto; display: block; }
+    .svg-grid { stroke: var(--svg-grid-color); stroke-width: 1; }
+    .svg-axis { stroke: var(--svg-axis-color); stroke-width: 1.5; }
+    .svg-axis-arrow { fill: var(--svg-axis-color); }
+    .svg-axis-label { fill: var(--svg-text-color); font-size: 11.5px; font-weight: 700; }
+    .svg-tick-label { fill: var(--text-muted); font-size: 10px; font-weight: 600; }
+    .svg-title { fill: var(--text-main); font-size: 11.5px; font-weight: 700; }
+    .svg-group-box { fill: var(--svg-group-bg); stroke: var(--svg-group-border); stroke-width: 1.1; }
+    .svg-badge-text { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; }
+
+    .figure-caption {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .figure-caption strong { color: var(--text-main); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 14px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); color: var(--text-main); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(37, 99, 235, 0.03); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0; }
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mini-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--sig-orig); }
+
+    /* Live Formula Filter Bar */
+    .formula-filter-bar {
+      background: var(--bg-card);
+      border: 2px solid var(--sig-orig);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .filter-search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .filter-search-input:focus { border-color: var(--sig-orig); }
+    .filter-count-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .filter-reset-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-reset-btn:hover { border-color: var(--sig-acc); color: var(--sig-acc); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+    .filter-pill.active { background: var(--sig-orig); color: #fff; border-color: var(--sig-orig); }
+    .formula-row-hidden { display: none; }
+    .formula-group-hidden { display: none; }
+    .no-match-msg {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      border-radius: 10px;
+      background: var(--c-warn-bg);
+      color: var(--c-warn-title);
+      font-weight: 700;
+      margin: 16px 0;
+    }
+
+    /* Trap Cards */
+    .trap-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 16px 0; }
+    .trap-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--sig-acc);
+      border-radius: 11px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .trap-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 15.5px;
+    }
+    .trap-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px; height: 28px;
+      border-radius: 7px;
+      background: var(--sig-acc);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 0 6px;
+    }
+    .trap-body { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; }
+    .trap-wrong {
+      background: var(--c-warn-bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .trap-right {
+      background: var(--c-ex-bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    /* Template Cards */
+    .template-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .template-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .template-badge {
+      display: inline-block;
+      background: var(--accent-indigo);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .template-title { font-size: 17px; font-weight: 800; color: var(--text-main); margin: 0; }
+
+    /* Interactive Anti-Trap Quiz */
+    .quiz-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--accent-indigo);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 20px 0;
+      box-shadow: var(--shadow-md);
+    }
+    .quiz-scorebar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--c-def-bg);
+      border: 1px solid var(--c-def-border);
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .quiz-score-text { font-size: 16px; font-weight: 800; color: var(--c-def-title); }
+    .quiz-reset-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent-indigo);
+      background: var(--bg-card);
+      color: var(--accent-indigo);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-reset-btn:hover { background: var(--accent-indigo); color: #fff; }
+    .quiz-q-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      margin-bottom: 14px;
+    }
+    .quiz-q-title { font-weight: 750; color: var(--text-main); margin-bottom: 10px; font-size: 15px; }
+    .quiz-ch-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--c-intuition-bg);
+      color: var(--sig-orig);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--sig-orig); background: var(--c-intuition-bg); }
+    .quiz-opt-btn:disabled { cursor: default; }
+    .quiz-opt-btn.opt-correct { background: var(--c-ex-bg); border-color: var(--sig-res); color: var(--c-ex-title); font-weight: 700; }
+    .quiz-opt-btn.opt-wrong { background: var(--c-warn-bg); border-color: var(--sig-acc); color: var(--c-warn-title); font-weight: 700; }
+    .quiz-exp {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 13.8px;
+      border-left: 4px solid var(--sig-orig);
+      background: var(--bg-card);
+    }
+    .quiz-exp.show { display: block; }
+
+    /* Mock Exam 90-Min Panel */
+    .exam-timer-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 2px solid var(--sig-orig);
+      border-radius: 12px;
+      padding: 13px 18px;
+      margin: 18px 0 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .timer-display {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+      padding: 4px 14px;
+      border-radius: 9px;
+      letter-spacing: 0.04em;
+    }
+    .timer-display.urgent { color: var(--sig-acc); background: var(--c-warn-bg); }
+    .exam-btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .exam-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .exam-btn.primary { background: var(--sig-orig); color: #fff; border-color: var(--sig-orig); }
+    .exam-btn.primary:hover { filter: brightness(1.08); }
+    .exam-btn:hover { border-color: var(--sig-orig); }
+    .grade-summary-pill {
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--c-ex-bg);
+      color: var(--c-ex-title);
+      border: 1.5px solid var(--sig-res);
+    }
+
+    /* Exercises & Mock Exam Cards */
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ex-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .ex-badge {
+      display: inline-block;
+      background: var(--accent-indigo);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .ex-tag { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+    .sol-toggle-btn {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--sig-res);
+      background: var(--c-ex-bg);
+      color: var(--c-ex-title);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sol-toggle-btn:hover { background: var(--sig-res); color: #fff; }
+    .solution-box {
+      display: none;
+      margin-top: 14px;
+      padding: 15px 18px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--sig-res);
+      border-radius: 8px;
+    }
+    .solution-box.open { display: block; }
+    .barem-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px dashed var(--sig-res);
+      font-size: 13.5px;
+    }
+    .self-score-input {
+      width: 72px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Footer Navigation */
+    .chapter-footer {
+      margin-top: 48px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .footer-nav-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-btn.prev-btn { background: var(--bg-subtle); color: var(--text-main); border: 1.5px solid var(--border-strong); }
+    .nav-btn.prev-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); transform: translateY(-1px); }
+    .nav-btn.next-btn {
+      background: linear-gradient(135deg, var(--sig-orig), var(--accent-indigo));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .nav-btn.next-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
+    .footer-meta { font-size: 13px; color: var(--text-muted); text-align: center; padding-top: 10px; border-top: 1px solid var(--border); }
+    .file-chip {
+      display: inline-block;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-header { display: flex; }
+      .sidebar { position: fixed; left: -310px; top: 0; transition: left 0.25s ease; box-shadow: var(--shadow-md); }
+      .sidebar.open { left: 0; }
+      .sidebar-overlay.open { display: block; }
+      .main-content { padding: 24px 18px 56px; }
+      .grid-2, .trap-body, .quiz-opts { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      #reading-progress, .sidebar, .mobile-header, .sidebar-overlay, .toolbar-actions,
+      .formula-filter-bar, .exam-timer-bar, .sol-toggle-btn, .quiz-reset-btn, .chapter-hub, .no-match-msg {
+        display: none !important;
+      }
+      body, [data-theme="dark"] { background: #ffffff !important; color: #0f172a !important; font-size: 13.5px; }
+      .main-content { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .formula-row-hidden { display: table-row !important; }
+      .formula-group-hidden { display: block !important; }
+      .solution-box { display: block !important; }
+      .callout, .figure-card, .exercise-card, .table-wrap, .trap-card, .template-card {
+        break-inside: avoid; page-break-inside: avoid; box-shadow: none !important;
+      }
+      h2.sec-heading, h3.sub-heading { break-after: avoid; page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress"></div>
+
+  <!-- Mobile Top Header -->
+  <div class="mobile-header">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰ Mục lục</button>
+    <strong style="font-size:14px;">Phụ lục – Siêu Bảng Công thức &amp; Ôn thi</strong>
+    <button class="mobile-menu-btn" id="mobileThemeBtn">🌓</button>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="course-tag">Tín hiệu &amp; Hệ thống</span>
+        <h2>Phụ lục Tổng hợp &amp; Cẩm nang Ôn thi</h2>
+        <p>Giáo trình S. Haykin &amp; B. Van Veen</p>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="tool-btn" id="themeToggleBtn" title="Chuyển chế độ Sáng / Tối">🌓 Dark Mode</button>
+        <button class="tool-btn" onclick="window.print()" title="In thành Cheat Sheet PDF">🖨️ In PDF</button>
+      </div>
+
+      <div class="toc-title">Mục lục Phụ lục</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#muc-1" class="toc-link">1. Bức tranh Toàn cảnh &amp; Ma trận 6 Biến đổi</a></li>
+        <li>
+          <a href="#muc-2" class="toc-link">2. Siêu Bảng Công thức (Lọc thông minh)</a>
+          <ul class="toc-sub">
+            <li><a href="#cum-a" class="toc-link">Cụm A: Ch.1 &amp; Ch.2 (Miền Thời gian)</a></li>
+            <li><a href="#cum-b" class="toc-link">Cụm B: Ch.3A &amp; 3B (Miền Fourier)</a></li>
+            <li><a href="#cum-c" class="toc-link">Cụm C: Ch.4 &amp; Ch.5 (Laplace vs Z)</a></li>
+          </ul>
+        </li>
+        <li><a href="#muc-3" class="toc-link">3. Top 15 Bẫy "Chết người" Phòng thi</a></li>
+        <li><a href="#muc-4" class="toc-link">4. 10 Dạng Bài Tự luận Kinh điển</a></li>
+        <li><a href="#muc-5" class="toc-link">5. 15 Câu Trắc nghiệm Chống Bẫy (JS)</a></li>
+        <li><a href="#muc-6" class="toc-link">6. Đề Thi Thử Cuối kỳ 90 Phút (Barem)</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <header class="hero">
+        <div class="hero-badges">
+          <span class="hero-badge">📘 Tập 08 / 08 (Tập cuối – Tổng kết Toàn khóa)</span>
+          <span class="hero-badge">📖 Chuẩn Haykin &amp; Van Veen</span>
+          <span class="hero-badge">⚡ 7 Hình SVG + Bộ lọc Công thức + Quiz 15 Câu + Đề Thi Thử 90 Phút</span>
+        </div>
+        <h1>Phụ lục: Siêu Bảng Công thức Tổng hợp, Top 15 Bẫy Phòng thi &amp; Cẩm nang Ôn thi Cuối kỳ 90 Phút</h1>
+        <p>
+          Tờ Cheat Sheet toàn diện nhất môn <strong>Tín hiệu và Hệ thống</strong>: Bản đồ kết nối 3 miền (Thời gian – Tần số – Phức), Cây quyết định chọn công cụ trong 10 giây, Ma trận 6 phép biến đổi, Siêu bảng công thức có bộ lọc tìm kiếm tức thì, Top 15 bẫy mất điểm oan, 10 mẫu bài tự luận chuẩn, 15 câu trắc nghiệm chống bẫy và Đề thi thử 90 phút có đồng hồ &amp; barem tự chấm.
+        </p>
+      </header>
+
+      <!-- Top Chapter Hub -->
+      <nav class="chapter-hub" aria-label="Điều hướng toàn bộ 8 tập tài liệu">
+        <div class="chapter-hub-title">📚 Điều hướng nhanh Bộ 8 Tập Tài liệu Tín hiệu &amp; Hệ thống</div>
+        <div class="chapter-hub-grid">
+          <a href="01_Chuong1_TinHieu.html" class="hub-pill">01. Tín hiệu</a>
+          <a href="02_Chuong1_HeThong.html" class="hub-pill">02. Hệ thống</a>
+          <a href="03_Chuong2_LTI_MienThoiGian.html" class="hub-pill">03. LTI &amp; Tích chập</a>
+          <a href="04_Chuong3A_ChuoiFourier.html" class="hub-pill">04. Chuỗi Fourier</a>
+          <a href="05_Chuong3B_BienDoiFourier_Loc_LayMau.html" class="hub-pill">05. Biến đổi Fourier &amp; Lấy mẫu</a>
+          <a href="06_Chuong4_BienDoiLaplace.html" class="hub-pill">06. Biến đổi Laplace</a>
+          <a href="07_Chuong5_BienDoiZ.html" class="hub-pill">07. Biến đổi Z</a>
+          <a href="08_PhuLuc_BangCongThuc_DangBaiThi.html" class="hub-pill active">08. Phụ lục &amp; Ôn thi ★</a>
+        </div>
+      </nav>
+
+      <!-- Color Legend -->
+      <div class="color-legend">
+        <span style="font-weight:700; color:var(--text-main);">Quy ước màu xuyên suốt bộ tài liệu:</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>Miền Thời gian / Tín hiệu gốc / Chiến thuật</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span>Miền Tần số / Bước trung gian / Đường Fourier</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>Miền Phức / Kết quả ổn định / Đáp án đúng</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>Điểm cực `×` / Bẫy phòng thi / Cảnh báo</span>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 1: BỨC TRANH TOÀN CẢNH & MA TRẬN 6 PHÉP BIẾN ĐỔI -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-1">
+        <h2 class="sec-heading"><span class="sec-num">1</span>Bức tranh Toàn cảnh &amp; Ma trận Siêu Đối chiếu 6 Phép Biến đổi</h2>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">🧭 Tư duy chiến lược: Toàn bộ môn học chỉ xoay quanh 3 miền</div>
+          <p>
+            Mọi bài toán Tín hiệu &amp; Hệ thống đều là bài toán <strong>chọn đúng miền để phép tích chập khó trở thành phép nhân đại số đơn giản</strong>. Khi gặp hệ LTI, nếu miền thời gian đòi hỏi tính tích phân/tổng tích chập hay giải phương trình vi–sai phân, ta nhảy sang <strong>Miền Tần số (Fourier)</strong> cho tín hiệu sin/cos chạy hai phía, hoặc nhảy sang <strong>Miền Phức (Laplace / Z)</strong> cho tín hiệu nhân quả có $u(t), u[n]$ và hệ có điều kiện đầu khác $0$.
+          </p>
+        </div>
+
+        <!-- SVG 1: MASTER CONCEPT MAP -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 860 360" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="852" height="352" rx="12" class="svg-group-box"/>
+            <text x="20" y="26" class="svg-badge-text" fill="#2563eb">BẢN ĐỒ TỔNG THỂ 3 MIỀN (MASTER CONCEPT MAP — TÍN HIỆU &amp; HỆ THỐNG)</text>
+
+            <!-- Pillar 1: Time Domain -->
+            <rect x="22" y="48" width="230" height="275" rx="12" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2.2"/>
+            <rect x="22" y="48" width="230" height="38" rx="12" fill="#2563eb"/>
+            <text x="137" y="72" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">1. MIỀN THỜI GIAN</text>
+            <text x="137" y="106" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">Liên tục (CT): x(t), h(t)</text>
+            <text x="137" y="125" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• Tích chập: y(t) = x(t) * h(t)</text>
+            <text x="137" y="143" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• PTVP hệ số hằng</text>
+            <line x1="40" y1="158" x2="234" y2="158" stroke="#2563eb" stroke-dasharray="4 3" stroke-opacity="0.45"/>
+            <text x="137" y="180" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">Rời rạc (DT): x[n], h[n]</text>
+            <text x="137" y="199" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• Tích chập: y[n] = x[n] * h[n]</text>
+            <text x="137" y="217" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• PTSP &amp; Sơ đồ khối (D)</text>
+            <rect x="36" y="236" width="202" height="72" rx="8" fill="var(--bg-card)" stroke="#2563eb" stroke-width="1.2"/>
+            <text x="137" y="255" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">Cốt lõi Chương 1 &amp; 2</text>
+            <text x="137" y="273" text-anchor="middle" fill="var(--text-secondary)" font-size="10.8">6 tính chất hệ thống, δ(t)/δ[n],</text>
+            <text x="137" y="290" text-anchor="middle" fill="var(--text-secondary)" font-size="10.8">Nhân quả, Ổn định BIBO</text>
+
+            <!-- Pillar 2: Frequency Domain -->
+            <rect x="315" y="48" width="230" height="275" rx="12" fill="rgba(234,88,12,0.08)" stroke="#ea580c" stroke-width="2.2"/>
+            <rect x="315" y="48" width="230" height="38" rx="12" fill="#ea580c"/>
+            <text x="430" y="72" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">2. MIỀN TẦN SỐ (FOURIER)</text>
+            <text x="430" y="106" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">Tuần hoàn: CTFS &amp; DTFS</text>
+            <text x="430" y="125" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• Phổ vạch rời rạc X[k]</text>
+            <text x="430" y="143" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">↓ Khi chu kỳ T → ∞ (N → ∞)</text>
+            <line x1="333" y1="156" x2="527" y2="156" stroke="#ea580c" stroke-dasharray="4 3" stroke-opacity="0.45"/>
+            <text x="430" y="177" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">Không tuần hoàn: CTFT &amp; DTFT</text>
+            <text x="430" y="196" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• Y(jω) = H(jω)·X(jω)</text>
+            <text x="430" y="214" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• Y(e^jω) = H(e^jω)·X(e^jω)</text>
+            <rect x="329" y="236" width="202" height="72" rx="8" fill="var(--bg-card)" stroke="#ea580c" stroke-width="1.2"/>
+            <text x="430" y="255" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="800">Ứng dụng Chương 3A &amp; 3B</text>
+            <text x="430" y="273" text-anchor="middle" fill="var(--text-secondary)" font-size="10.8">Sóng sin hai phía, Lọc lý tưởng,</text>
+            <text x="430" y="290" text-anchor="middle" fill="var(--text-secondary)" font-size="10.8">Điều chế AM, Lấy mẫu ωs &gt; 2ωM</text>
+
+            <!-- Pillar 3: Complex Domain -->
+            <rect x="608" y="48" width="230" height="275" rx="12" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="2.2"/>
+            <rect x="608" y="48" width="230" height="38" rx="12" fill="#16a34a"/>
+            <text x="723" y="72" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">3. MIỀN PHỨC (s &amp; z)</text>
+            <text x="723" y="106" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">Mặt phẳng s (Laplace)</text>
+            <text x="723" y="125" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• H(s), cực–không, ROC dọc</text>
+            <text x="723" y="143" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="700">↕ Ánh xạ lấy mẫu: z = e^(s·Ts)</text>
+            <line x1="626" y1="156" x2="820" y2="156" stroke="#16a34a" stroke-dasharray="4 3" stroke-opacity="0.45"/>
+            <text x="723" y="177" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">Mặt phẳng z (Biến đổi Z)</text>
+            <text x="723" y="196" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• H(z), cực–không, ROC tròn</text>
+            <text x="723" y="214" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5">• Ổn định nhân quả: |p| &lt; 1</text>
+            <rect x="622" y="236" width="202" height="72" rx="8" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.2"/>
+            <text x="723" y="255" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="800">Sức mạnh Chương 4 &amp; 5</text>
+            <text x="723" y="273" text-anchor="middle" fill="var(--text-secondary)" font-size="10.8">Xử lý tín hiệu tăng trưởng, ROC,</text>
+            <text x="723" y="290" text-anchor="middle" fill="var(--text-secondary)" font-size="10.8">ĐK đầu khác 0 (L+, Z+), Phản hồi</text>
+
+            <!-- Bridging Arrows 1 <-> 2 -->
+            <line x1="256" y1="138" x2="310" y2="138" stroke="#2563eb" stroke-width="2.4"/>
+            <polygon points="313,138 304,133 304,143" fill="#2563eb"/>
+            <polygon points="253,138 262,133 262,143" fill="#2563eb"/>
+            <text x="283" y="128" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="800">Fourier</text>
+            <text x="283" y="154" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">* ↔ ×</text>
+
+            <!-- Bridging Arrows 2 <-> 3 -->
+            <line x1="549" y1="118" x2="603" y2="118" stroke="#ea580c" stroke-width="2.4"/>
+            <polygon points="606,118 597,113 597,123" fill="#ea580c"/>
+            <polygon points="546,118 555,113 555,123" fill="#ea580c"/>
+            <text x="576" y="106" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="800">s = jω</text>
+            <text x="576" y="133" text-anchor="middle" fill="var(--text-muted)" font-size="9">ROC⊃Re=0</text>
+
+            <line x1="549" y1="196" x2="603" y2="196" stroke="#16a34a" stroke-width="2.4"/>
+            <polygon points="606,196 597,191 597,201" fill="#16a34a"/>
+            <polygon points="546,196 555,191 555,201" fill="#16a34a"/>
+            <text x="576" y="184" text-anchor="middle" fill="#16a34a" font-size="10" font-weight="800">z = e^jω</text>
+            <text x="576" y="211" text-anchor="middle" fill="var(--text-muted)" font-size="9">ROC⊃|z|=1</text>
+
+            <!-- Bottom Direct Bridge 1 <-> 3 -->
+            <path d="M 137,325 L 137,344 L 723,344 L 723,325" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 3"/>
+            <polygon points="723,323 718,331 728,331" fill="#4f46e5"/>
+            <polygon points="137,323 132,331 142,331" fill="#4f46e5"/>
+            <rect x="305" y="332" width="250" height="20" rx="6" fill="var(--bg-card)" stroke="#4f46e5" stroke-width="1"/>
+            <text x="430" y="346" text-anchor="middle" fill="#4f46e5" font-size="10.5" font-weight="800">Cầu trực tiếp: PTVP/PTSP ↔ H(s), H(z) (Tích chập ↔ Nhân)</text>
+          </svg>
+          <figcaption class="figure-caption"><strong>Hình 1.1:</strong> Bản đồ Tổng thể 3 Miền kết nối toàn bộ môn Tín hiệu &amp; Hệ thống cùng các điều kiện bắc cầu cốt lõi.</figcaption>
+        </figure>
+
+        <!-- SVG 2: EXAM DECISION TREE -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 860 390" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="852" height="382" rx="12" class="svg-group-box"/>
+            <text x="20" y="26" class="svg-badge-text" fill="#4f46e5">SƠ ĐỒ CÂY QUYẾT ĐỊNH CHỌN CÔNG CỤ GIẢI BÀI THI (CHỌN ĐÚNG TRONG 10 GIÂY)</text>
+
+            <!-- Root Node -->
+            <rect x="295" y="42" width="270" height="42" rx="10" fill="#4f46e5"/>
+            <text x="430" y="68" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">ĐỌC ĐỀ BÀI THI: ĐỀ HỎI GÌ?</text>
+
+            <!-- Split from Root -->
+            <path d="M 430,84 L 430,104 L 155,104 L 155,124" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            <polygon points="155,127 150,118 160,118" fill="#2563eb"/>
+            <path d="M 430,104 L 580,104 L 580,124" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+            <polygon points="580,127 575,118 585,118" fill="#ea580c"/>
+
+            <!-- Branch 1 -->
+            <rect x="25" y="128" width="260" height="54" rx="10" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="2"/>
+            <text x="155" y="150" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="800">NHÁNH 1: Xét tính chất / Biến đổi tín hiệu</text>
+            <text x="155" y="169" text-anchor="middle" fill="var(--text-secondary)" font-size="11">(Vẽ x(at−b), E/P, Chu kỳ, 6 tính chất hệ)</text>
+
+            <line x1="155" y1="182" x2="155" y2="232" stroke="#2563eb" stroke-width="2.2"/>
+            <polygon points="155,236 150,227 160,227" fill="#2563eb"/>
+            <rect x="35" y="238" width="240" height="72" rx="10" fill="#2563eb"/>
+            <text x="155" y="262" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">DÙNG MIỀN THỜI GIAN</text>
+            <text x="155" y="281" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="11">• Quy tắc dịch trước – co giãn sau</text>
+            <text x="155" y="297" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="11">• Kiểm tra 2 nhánh Bất biến (Ch.1)</text>
+
+            <!-- Branch 2 -->
+            <rect x="370" y="128" width="420" height="44" rx="10" fill="rgba(234,88,12,0.1)" stroke="#ea580c" stroke-width="2"/>
+            <text x="580" y="155" text-anchor="middle" fill="#ea580c" font-size="13" font-weight="800">NHÁNH 2: TÌM ĐẦU RA y(t), y[n] CỦA HỆ LTI</text>
+
+            <!-- 4 Sub-branches under Branch 2 -->
+            <path d="M 580,172 L 580,192 L 368,192 L 368,212" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+            <path d="M 580,192 L 508,192 L 508,212" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+            <path d="M 580,192 L 650,192 L 650,212" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+            <path d="M 580,192 L 788,192 L 788,212" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <polygon points="368,215 364,207 372,207" fill="#ea580c"/>
+            <polygon points="508,215 504,207 512,207" fill="#ea580c"/>
+            <polygon points="650,215 646,207 654,207" fill="#16a34a"/>
+            <polygon points="788,215 784,207 792,207" fill="#dc2626"/>
+
+            <!-- Sub 2a -->
+            <rect x="304" y="216" width="128" height="154" rx="9" fill="var(--bg-card)" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="368" y="236" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">(a) Dãy hữu hạn</text>
+            <text x="368" y="253" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">Tín hiệu rời rạc ngắn</text>
+            <text x="368" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">hoặc xung vuông CT</text>
+            <rect x="312" y="286" width="112" height="74" rx="7" fill="rgba(37,99,235,0.12)"/>
+            <text x="368" y="308" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">TÍCH CHẬP</text>
+            <text x="368" y="325" text-anchor="middle" fill="var(--text-main)" font-size="10.2">Kẻ bảng gốc (*)</text>
+            <text x="368" y="341" text-anchor="middle" fill="var(--text-main)" font-size="10.2">L_y = L_x + L_h − 1</text>
+
+            <!-- Sub 2b -->
+            <rect x="444" y="216" width="128" height="154" rx="9" fill="var(--bg-card)" stroke="#ea580c" stroke-width="1.8"/>
+            <text x="508" y="236" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="800">(b) Sin/Cos hai phía</text>
+            <text x="508" y="253" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">∀t ∈ ℝ, ∀n ∈ ℤ</text>
+            <text x="508" y="268" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">(KHÔNG có u(t), u[n])</text>
+            <rect x="452" y="286" width="112" height="74" rx="7" fill="rgba(234,88,12,0.12)"/>
+            <text x="508" y="308" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="800">ĐÁP ỨNG TẦN SỐ</text>
+            <text x="508" y="325" text-anchor="middle" fill="var(--text-main)" font-size="10.2">H(jω), H(e^jω)</text>
+            <text x="508" y="341" text-anchor="middle" fill="var(--text-main)" font-size="10.2">A|H|cos(ω₀t+φ)</text>
+
+            <!-- Sub 2c -->
+            <rect x="584" y="216" width="132" height="154" rx="9" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="650" y="236" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="800">(c) Nhân quả &amp; Nghỉ</text>
+            <text x="650" y="253" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">Có u(t), u[n] và</text>
+            <text x="650" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">điều kiện đầu = 0</text>
+            <rect x="592" y="286" width="116" height="74" rx="7" fill="rgba(22,163,74,0.12)"/>
+            <text x="650" y="308" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="800">LAPLACE / Z 2 PHÍA</text>
+            <text x="650" y="325" text-anchor="middle" fill="var(--text-main)" font-size="10.2">Y = H · X (+ ROC)</text>
+            <text x="650" y="341" text-anchor="middle" fill="var(--text-main)" font-size="10.2">Tách phân thức</text>
+
+            <!-- Sub 2d -->
+            <rect x="728" y="216" width="118" height="154" rx="9" fill="var(--bg-card)" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="787" y="236" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">(d) ĐK đầu ≠ 0</text>
+            <text x="787" y="253" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">Cho y(0⁻), y'(0⁻)</text>
+            <text x="787" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="10.2">hoặc y[−1], y[−2]</text>
+            <rect x="735" y="286" width="104" height="74" rx="7" fill="rgba(220,38,38,0.12)"/>
+            <text x="787" y="308" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">L⁺ / Z⁺ 1 PHÍA</text>
+            <text x="787" y="325" text-anchor="middle" fill="var(--text-main)" font-size="10.2">Tách y_zi + y_zs</text>
+            <text x="787" y="341" text-anchor="middle" fill="var(--text-main)" font-size="10.2">Kiểm tra y[0]</text>
+          </svg>
+          <figcaption class="figure-caption"><strong>Hình 1.2:</strong> Cây quyết định chọn phương pháp giải trong 10 giây — tránh hoàn toàn lỗi dùng sai công cụ.</figcaption>
+        </figure>
+
+        <h3 class="sub-heading">Bảng Ma trận Siêu Đối chiếu 6 Phép Biến đổi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="min-width:130px;">Tiêu chí đối chiếu</th>
+                <th>CTFS</th>
+                <th>DTFS</th>
+                <th>CTFT</th>
+                <th>DTFT</th>
+                <th>Laplace ($s$)</th>
+                <th>Biến đổi Z ($z$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tín hiệu áp dụng</strong></td>
+                <td>Liên tục, tuần hoàn chu kỳ $T_0$</td>
+                <td>Rời rạc, tuần hoàn chu kỳ $N$</td>
+                <td>Liên tục, không tuần hoàn</td>
+                <td>Rời rạc, không tuần hoàn</td>
+                <td>Liên tục (kể cả tăng trưởng)</td>
+                <td>Rời rạc (kể cả tăng trưởng)</td>
+              </tr>
+              <tr>
+                <td><strong>2. Biến đổi thuận (Phân tích)</strong></td>
+                <td>$X[k] = \frac{1}{T_0}\int_{T_0} x(t)e^{-jk\omega_0 t}dt$</td>
+                <td>$X[k] = \frac{1}{N}\sum_{n=\langle N\rangle} x[n]e^{-jk\Omega_0 n}$</td>
+                <td>$X(j\omega) = \int_{-\infty}^{\infty} x(t)e^{-j\omega t}dt$</td>
+                <td>$X(e^{j\omega}) = \sum_{n=-\infty}^{\infty} x[n]e^{-j\omega n}$</td>
+                <td>$X(s) = \int_{-\infty}^{\infty} x(t)e^{-st}dt$</td>
+                <td>$X(z) = \sum_{n=-\infty}^{\infty} x[n]z^{-n}$</td>
+              </tr>
+              <tr>
+                <td><strong>3. Biến đổi ngược (Tổng hợp)</strong></td>
+                <td>$x(t) = \sum_{k=-\infty}^{\infty} X[k]e^{jk\omega_0 t}$</td>
+                <td>$x[n] = \sum_{k=\langle N\rangle} X[k]e^{jk\Omega_0 n}$</td>
+                <td>$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(j\omega)e^{j\omega t}d\omega$</td>
+                <td>$x[n] = \frac{1}{2\pi}\int_{2\pi} X(e^{j\omega})e^{j\omega n}d\omega$</td>
+                <td>$x(t) = \frac{1}{2\pi j}\int_{\sigma-j\infty}^{\sigma+j\infty} X(s)e^{st}ds$</td>
+                <td>$x[n] = \frac{1}{2\pi j}\oint_C X(z)z^{n-1}dz$</td>
+              </tr>
+              <tr>
+                <td><strong>4. Điều kiện tồn tại / ROC</strong></td>
+                <td>Điều kiện Dirichlet trên $1$ chu kỳ</td>
+                <td>Luôn tồn tại (tổng hữu hạn $N$ số hạng)</td>
+                <td>$\int |x(t)|dt < \infty$ (hoặc dùng $\delta(\omega)$)</td>
+                <td>$\sum |x[n]| < \infty$ (hoặc dùng $\delta(\omega)$)</td>
+                <td>$\text{ROC}$: dải dọc theo $\text{Re}(s)$</td>
+                <td>$\text{ROC}$: hình tròn/vành khăn theo $|z|$</td>
+              </tr>
+              <tr>
+                <td><strong>5. Đặc điểm miền biến đổi</strong></td>
+                <td>Rời rạc, không tuần hoàn ($k \in \mathbb{Z}$)</td>
+                <td>Rời rạc, tuần hoàn chu kỳ $N$</td>
+                <td>Liên tục, không tuần hoàn ($\omega \in \mathbb{R}$)</td>
+                <td>Liên tục, tuần hoàn chu kỳ $2\pi$</td>
+                <td>Mặt phẳng phức $s = \sigma + j\omega$</td>
+                <td>Mặt phẳng phức $z = re^{j\omega}$</td>
+              </tr>
+              <tr>
+                <td><strong>6. Tích chập biến thành</strong></td>
+                <td>Tích chập vòng $\leftrightarrow T_0 X[k]H[k]$</td>
+                <td>Tích chập vòng $\leftrightarrow N X[k]H[k]$</td>
+                <td>$x(t)*h(t) \leftrightarrow X(j\omega)H(j\omega)$</td>
+                <td>$x[n]*h[n] \leftrightarrow X(e^{j\omega})H(e^{j\omega})$</td>
+                <td>$x(t)*h(t) \leftrightarrow X(s)H(s)$ ($\text{ROC}\supseteq R_1\cap R_2$)</td>
+                <td>$x[n]*h[n] \leftrightarrow X(z)H(z)$ ($\text{ROC}\supseteq R_1\cap R_2$)</td>
+              </tr>
+              <tr>
+                <td><strong>7. Đạo hàm / Dịch thời gian</strong></td>
+                <td>$x' \leftrightarrow jk\omega_0 X[k]$;<br>$x(t-t_0) \leftrightarrow e^{-jk\omega_0 t_0}X[k]$</td>
+                <td>$x[n-n_0] \leftrightarrow e^{-jk\Omega_0 n_0}X[k]$</td>
+                <td>$x' \leftrightarrow j\omega X(j\omega)$;<br>$x(t-t_0) \leftrightarrow e^{-j\omega t_0}X(j\omega)$</td>
+                <td>$x[n-n_0] \leftrightarrow e^{-j\omega n_0}X(e^{j\omega})$</td>
+                <td>$x' \leftrightarrow sX(s)$ (2 phía);<br>$x(t-t_0) \leftrightarrow e^{-st_0}X(s)$</td>
+                <td>$x[n-n_0] \leftrightarrow z^{-n_0}X(z)$ (2 phía)</td>
+              </tr>
+              <tr>
+                <td><strong>8. Parseval (Năng lượng / Công suất)</strong></td>
+                <td>$P_x = \frac{1}{T_0}\int_{T_0}|x|^2dt = \sum_{k=-\infty}^{\infty}|X[k]|^2$</td>
+                <td>$P_x = \frac{1}{N}\sum_{\langle N\rangle}|x[n]|^2 = \sum_{k=\langle N\rangle}|X[k]|^2$</td>
+                <td>$E_x = \int_{-\infty}^{\infty}|x|^2dt = \frac{1}{2\pi}\int_{-\infty}^{\infty}|X(j\omega)|^2d\omega$</td>
+                <td>$E_x = \sum_{n=-\infty}^{\infty}|x[n]|^2 = \frac{1}{2\pi}\int_{2\pi}|X(e^{j\omega})|^2d\omega$</td>
+                <td>(Thu về CTFT khi $s=j\omega \in \text{ROC}$)</td>
+                <td>(Thu về DTFT khi $|z|=1 \in \text{ROC}$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-def">
+          <div class="callout-title">⚖️ Quy luật Vàng Đối ngẫu Thời gian – Tần số (4 Bất biến Cốt lõi)</div>
+          <ol>
+            <li><strong>Rời rạc $\longleftrightarrow$ Tuần hoàn:</strong> Tín hiệu rời rạc theo thời gian $\implies$ Phổ tuần hoàn (DTFT chu kỳ $2\pi$, DTFS chu kỳ $N$). Tín hiệu tuần hoàn theo thời gian $\implies$ Phổ rời rạc theo tần số (CTFS, DTFS).</li>
+            <li><strong>Liên tục $\longleftrightarrow$ Không tuần hoàn:</strong> Tín hiệu liên tục theo thời gian $\implies$ Phổ không tuần hoàn (CTFS, CTFT). Tín hiệu không tuần hoàn theo thời gian $\implies$ Phổ liên tục (CTFT, DTFT).</li>
+            <li><strong>Nén miền này $\longleftrightarrow$ Giãn miền kia:</strong> $x(at) \leftrightarrow \frac{1}{|a|}X\!\left(\frac{j\omega}{a}\right)$. Xung càng hẹp trong thời gian thì băng thông phổ càng rộng (nguyên lý bất định thời gian – tần số).</li>
+            <li><strong>Bất liên tục miền này $\longleftrightarrow$ Phổ suy giảm chậm miền kia:</strong> Xung chữ nhật có cạnh đứng (bất liên tục) $\implies$ phổ $\text{sinc}$ suy giảm chậm theo $1/\omega$; xung tam giác liên tục $\implies$ phổ $\text{sinc}^2$ suy giảm nhanh theo $1/\omega^2$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 2: SIÊU BẢNG TRA CỨU CÔNG THỨC TOÀN KHÓA (MEGA CHEAT SHEET) -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-2">
+        <h2 class="sec-heading"><span class="sec-num">2</span>Siêu Bảng Tra cứu Công thức Toàn khóa (Mega Cheat Sheet)</h2>
+
+        <!-- Interactive Live Formula Filter Bar -->
+        <div class="formula-filter-bar" id="formulaFilterBar">
+          <div class="filter-top-row">
+            <input type="text" id="formulaSearchInput" class="filter-search-input" placeholder="🔍 Tìm nhanh công thức (VD: Parseval, sinc, BIBO, đạo hàm một phía, Nyquist, IVT, FVT, Direct Form)..." aria-label="Tìm kiếm công thức" />
+            <span class="filter-count-badge" id="formulaCount">Đang hiện tất cả công thức</span>
+            <button type="button" class="filter-reset-btn" id="formulaResetBtn">✕ Đặt lại</button>
+          </div>
+          <div class="filter-pills" id="formulaCatPills">
+            <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+            <button type="button" class="filter-pill" data-filter="ch1">Ch1: Tín hiệu &amp; Hệ thống</button>
+            <button type="button" class="filter-pill" data-filter="ch2">Ch2: LTI &amp; Tích chập</button>
+            <button type="button" class="filter-pill" data-filter="ch3a">Ch3A: Chuỗi Fourier</button>
+            <button type="button" class="filter-pill" data-filter="ch3b">Ch3B: Biến đổi Fourier &amp; Lọc/Lấy mẫu</button>
+            <button type="button" class="filter-pill" data-filter="ch4">Ch4: Laplace</button>
+            <button type="button" class="filter-pill" data-filter="ch5">Ch5: Biến đổi Z</button>
+          </div>
+        </div>
+        <div class="no-match-msg" id="noMatchMsg">⚠️ Không tìm thấy công thức nào khớp từ khóa. Hãy thử từ khóa ngắn hơn hoặc bấm "Đặt lại".</div>
+
+        <!-- ==================== CỤM A: CHƯƠNG 1 & CHƯƠNG 2 ==================== -->
+        <h3 class="sub-heading" id="cum-a">Cụm A – Chương 1 &amp; Chương 2: Tín hiệu, Hệ thống, Tích chập &amp; PTVP/PTSP</h3>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">A1. Tín hiệu Cơ bản, Chẵn/Lẻ, Chu kỳ, Năng lượng/Công suất &amp; Xung $\delta$</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:24%;">Hạng mục</th>
+                  <th style="width:38%;">Liên tục (CT)</th>
+                  <th style="width:38%;">Rời rạc (DT)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch1" data-keys="chan le even odd phan tach doi xung">
+                  <td><strong>Phân tách Chẵn / Lẻ</strong></td>
+                  <td>$x_e(t)=\frac{x(t)+x(-t)}{2}$, &nbsp; $x_o(t)=\frac{x(t)-x(-t)}{2}$</td>
+                  <td>$x_e[n]=\frac{x[n]+x[-n]}{2}$, &nbsp; $x_o[n]=\frac{x[n]-x[-n]}{2}$</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="chu ky co so tuan hoan periodic omega0 LCM">
+                  <td><strong>Chu kỳ cơ sở ($T_0, N_0$)</strong></td>
+                  <td>$\cos(\omega_0 t+\phi)$: luôn tuần hoàn, $T_0=\frac{2\pi}{\omega_0}$.<br>Tổng $T_1, T_2$: tuần hoàn $\iff \frac{T_1}{T_2}\in\mathbb{Q}$, $T_0=\text{LCM}(T_1,T_2)$.</td>
+                  <td>$\cos(\Omega_0 n+\phi)$: tuần hoàn $\iff \mathbf{\frac{\Omega_0}{2\pi}=\frac{m}{N_0}\in\mathbb{Q}}$ (phân số tối giản) $\implies N_0$ là chu kỳ cơ sở.</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="nang luong cong suat energy power Ex Px">
+                  <td><strong>Năng lượng $E_x$ &amp; Công suất $P_x$</strong></td>
+                  <td>$E_x = \int_{-\infty}^{\infty}|x(t)|^2 dt$<br>$P_x = \lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}|x(t)|^2 dt$ (tuần hoàn: $\frac{1}{T_0}\int_{T_0}|x|^2 dt$)</td>
+                  <td>$E_x = \sum_{n=-\infty}^{\infty}|x[n]|^2$<br>$P_x = \lim_{N\to\infty}\frac{1}{2N+1}\sum_{n=-N}^{N}|x[n]|^2$ (tuần hoàn: $\frac{1}{N_0}\sum_{\langle N_0\rangle}|x|^2$)</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="xung dirac delta loc sifting chan co gian scaling">
+                  <td><strong>Tính chất Xung $\delta$</strong></td>
+                  <td>• Lọc: $\int_{-\infty}^{\infty} x(t)\delta(t-t_0)dt = x(t_0)$<br>• Nhân: $x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$<br>• Chẵn: $\delta(-t)=\delta(t)$<br>• Co giãn: $\mathbf{\delta(at-b) = \frac{1}{|a|}\delta\!\left(t-\frac{b}{a}\right)}$</td>
+                  <td>• Lọc: $\sum_{n=-\infty}^{\infty} x[n]\delta[n-n_0] = x[n_0]$<br>• Nhân: $x[n]\delta[n-n_0]=x[n_0]\delta[n-n_0]$<br>• Chẵn: $\delta[-n]=\delta[n]$<br>• Biểu diễn bất kỳ: $x[n]=\sum_{k=-\infty}^{\infty}x[k]\delta[n-k]$</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="quan he r u delta doc bac xung dao ham tich phan sai phan">
+                  <td><strong>Quan hệ $r \to u \to \delta$</strong></td>
+                  <td>$\delta(t)=\frac{du(t)}{dt}$, &nbsp; $u(t)=\frac{dr(t)}{dt}=\int_{-\infty}^{t}\delta(\tau)d\tau$<br>$r(t)=t\,u(t)=\int_{-\infty}^{t}u(\tau)d\tau$</td>
+                  <td>$\delta[n]=u[n]-u[n-1]$, &nbsp; $u[n]=\sum_{k=-\infty}^{n}\delta[k]=\sum_{m=0}^{\infty}\delta[n-m]$<br>$r[n]=n\,u[n]$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">A2. Bảng Tóm tắt 6 Tính chất Hệ thống (Chương 1)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:20%;">Tính chất</th>
+                  <th style="width:45%;">Định nghĩa / Tiêu chuẩn kiểm tra</th>
+                  <th style="width:35%;">Mẹo nhận diện nhanh</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch1" data-keys="khong nho memoryless tinh static">
+                  <td><strong>1. Không nhớ (Memoryless)</strong></td>
+                  <td>$y(t_0)$ chỉ phụ thuộc duy nhất vào $x(t_0)$ tại đúng thời điểm $t_0$.</td>
+                  <td>Không có dịch $x(t\pm a)$, tích phân, đạo hàm, hay tổng trượt. Lưu ý: $y[n]=(n-1)x[n]$ vẫn <strong>không nhớ</strong>!</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="kha nghich invertible he nghich dao">
+                  <td><strong>2. Khả nghịch (Invertible)</strong></td>
+                  <td>Ánh xạ $1-1$: $x_1 \ne x_2 \implies y_1 \ne y_2$ (tìm được hệ ngược $x = \mathcal{T}^{-1}\{y\}$).</td>
+                  <td>$y=x^2$, $y=|x|$, $y=\cos(x)$, $y=0$, $y=x(t)-x(t-1)$ đều <strong>không khả nghịch</strong>.</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="nhan qua causal tuong lai">
+                  <td><strong>3. Nhân quả (Causal)</strong></td>
+                  <td>$y(t_0)$ chỉ phụ thuộc $x(t)$ với $t \le t_0$ (hiện tại &amp; quá khứ).</td>
+                  <td>Có $x(t+1)$, $x(2t)$ (với $t>0$), $x(-t)$ (với $t<0$) $\implies$ <strong>Không nhân quả</strong>.</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="tuyen tinh linear chong chat superposition">
+                  <td><strong>4. Tuyến tính (Linear)</strong></td>
+                  <td>$\mathcal{T}\{a x_1 + b x_2\} = a\mathcal{T}\{x_1\} + b\mathcal{T}\{x_2\}$. Hệ quả cần: $\mathcal{T}\{0\}=0$.</td>
+                  <td>Hệ affine $ax+b$ ($b\ne 0$), $x^2$, $|x|$, $\sin(x)$, $\max$, $\text{Re}\{x\}$ đều <strong>phi tuyến</strong>.</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="bat bien thoi gian time invariant 2 nhanh">
+                  <td><strong>5. Bất biến thời gian (TI)</strong></td>
+                  <td>Kiểm tra 2 nhánh: $y_1(t) = \mathcal{T}\{x(t-t_0)\}$ và $y_2(t) = y(t-t_0)$. Bất biến $\iff y_1(t) \equiv y_2(t)$.</td>
+                  <td>Có hệ số phụ thuộc $t, n$ ở ngoài ($t x(t), \cos(t)x(t)$) hoặc co giãn/đảo thời gian ($x(2t), x(-t)$) $\implies$ <strong>Biến thiên</strong>.</td>
+                </tr>
+                <tr data-cat="ch1" data-keys="on dinh BIBO bounded input bounded output">
+                  <td><strong>6. Ổn định BIBO</strong></td>
+                  <td>$|x(t)| \le B_x < \infty \implies |y(t)| \le B_y < \infty$ với mọi đầu vào bị chặn.</td>
+                  <td>Muốn chứng minh <strong>không ổn định</strong>: chỉ cần chọn 1 phản ví dụ bị chặn như $x(t)=u(t)$ hoặc $x(t)=1$ làm $y \to \infty$.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">A3. Hệ LTI Miền Thời gian: Tích chập, Tiêu chí $h(t)/h[n]$ &amp; Nghiệm riêng PTVP/PTSP (Chương 2)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:24%;">Nội dung</th>
+                  <th style="width:76%;">Công thức &amp; Quy tắc cốt lõi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch2" data-keys="tich chap convolution chieu dai Ly Lx Lh">
+                  <td><strong>Tích chập &amp; Chiều dài</strong></td>
+                  <td>
+                    • CT: $y(t) = x(t)*h(t) = \int_{-\infty}^{\infty} x(\tau)h(t-\tau)d\tau$ &nbsp;|&nbsp; DT: $y[n] = x[n]*h[n] = \sum_{k=-\infty}^{\infty} x[k]h[n-k]$.<br>
+                    • Chiều dài dãy hữu hạn: $\mathbf{L_y = L_x + L_h - 1}$, với $n_{\min} = n_{x,\min} + n_{h,\min}$ và $n_{\max} = n_{x,\max} + n_{h,\max}$.<br>
+                    • Kiểm tra nhanh dãy rời rạc: $\sum y[n] = \left(\sum x[n]\right)\cdot\left(\sum h[n]\right)$.
+                  </td>
+                </tr>
+                <tr data-cat="ch2" data-keys="6 tinh chat tich chap giao hoan ket hop phan phoi dich xung">
+                  <td><strong>6 Tính chất Tích chập</strong></td>
+                  <td>
+                    (1) Giao hoán: $x*h = h*x$; &nbsp; (2) Kết hợp: $(x*h_1)*h_2 = x*(h_1*h_2)$ (nối tiếp); &nbsp; (3) Phân phối: $x*(h_1+h_2) = x*h_1 + x*h_2$ (song song);<br>
+                    (4) Phần tử đơn vị: $x(t)*\delta(t-t_0) = x(t-t_0)$; &nbsp; (5) Đạo hàm/Tích phân: $(x*h)' = x'*h = x*h'$; &nbsp; (6) Bất biến dịch: $x(t-t_1)*h(t-t_2) = y(t-t_1-t_2)$.
+                  </td>
+                </tr>
+                <tr data-cat="ch2" data-keys="5 tieu chi he LTI tu h(t) h[n] dap ung bac s(t) s[n] BIBO nhan qua">
+                  <td><strong>5 Tiêu chí hệ LTI từ $h$ &amp; Đáp ứng bậc $s$</strong></td>
+                  <td>
+                    • <strong>Không nhớ:</strong> $h(t)=c\,\delta(t)$ / $h[n]=c\,\delta[n]$. &nbsp; • <strong>Nhân quả:</strong> $h(t)=0\;\forall t<0$ / $h[n]=0\;\forall n<0$.<br>
+                    • <strong>Ổn định BIBO:</strong> $\mathbf{\int_{-\infty}^{\infty}|h(t)|dt < \infty}$ / $\mathbf{\sum_{n=-\infty}^{\infty}|h[n]| < \infty}$ (khả tích/khả tổng tuyệt đối!).<br>
+                    • <strong>Khả nghịch:</strong> $\exists\, h_{\text{inv}}$ sao cho $h * h_{\text{inv}} = \delta$. &nbsp; • <strong>Đáp ứng bậc:</strong> $s(t)=\int_{-\infty}^{t}h(\tau)d\tau \Leftrightarrow h(t)=s'(t)$; &nbsp; $s[n]=\sum_{k=-\infty}^{n}h[k] \Leftrightarrow h[n]=s[n]-s[n-1]$.
+                  </td>
+                </tr>
+                <tr data-cat="ch2" data-keys="nghiem rieng yp PTVP PTSP nang bac trung nghiem thuan nhat yh">
+                  <td><strong>Chọn dạng Nghiệm riêng $y_p$ &amp; Quy tắc nâng bậc</strong></td>
+                  <td>
+                    • Đầu vào hằng số $C \implies y_p = K$. &nbsp;|&nbsp; Đa thức bậc $m$ ($t^m, n^m$) $\implies$ đa thức bậc $m$: $K_m t^m + \dots + K_0$.<br>
+                    • Hàm mũ $e^{at}$ (CT) / $\alpha^n$ (DT) $\implies y_p = K e^{at}$ / $K \alpha^n$. &nbsp;|&nbsp; $\cos(\omega_0 t)$ hoặc $\sin(\omega_0 t) \implies K_1\cos(\omega_0 t) + K_2\sin(\omega_0 t)$.<br>
+                    • <strong>Quy tắc nâng bậc:</strong> Nếu dạng $y_p$ vừa chọn <strong>trùng nghiệm đặc trưng bội $r$</strong> của nghiệm thuần nhất $y_h$, bắt buộc nhân thêm $\mathbf{t^r}$ (CT) hoặc $\mathbf{n^r}$ (DT)!
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== CỤM B: CHƯƠNG 3A & 3B ==================== -->
+        <h3 class="sub-heading" id="cum-b">Cụm B – Chương 3A &amp; 3B: Toàn bộ Miền Tần số Fourier, Lọc &amp; Lấy mẫu</h3>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">B1. Công thức Euler, Góc pha 4 Góc phần tư &amp; Đối xứng Phổ Tín hiệu thực</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:24%;">Hạng mục</th>
+                  <th style="width:76%;">Công thức chuẩn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch3a" data-keys="Euler cos sin mu phuc">
+                  <td><strong>Công thức Euler</strong></td>
+                  <td>$e^{\pm j\theta} = \cos\theta \pm j\sin\theta$, &nbsp; $\cos\theta = \dfrac{e^{j\theta}+e^{-j\theta}}{2}$, &nbsp; $\sin\theta = \dfrac{e^{j\theta}-e^{-j\theta}}{2j} = \dfrac{1}{2j}e^{j\theta} - \dfrac{1}{2j}e^{-j\theta}$.</td>
+                </tr>
+                <tr data-cat="ch3a" data-keys="goc pha 4 goc phan tu arctan phase">
+                  <td><strong>Góc pha $\angle(a+jb)$ (4 góc phần tư)</strong></td>
+                  <td>
+                    • $a > 0$ (Q1, Q4): $\phi = \arctan(b/a)$. &nbsp;|&nbsp; • $a < 0, b \ge 0$ (Q2): $\mathbf{\phi = \arctan(b/a) + \pi}$.<br>
+                    • $a < 0, b < 0$ (Q3): $\mathbf{\phi = \arctan(b/a) - \pi}$. &nbsp;|&nbsp; • $a = 0$: $+\pi/2$ nếu $b>0$; $-\pi/2$ nếu $b<0$.
+                  </td>
+                </tr>
+                <tr data-cat="ch3a" data-keys="doi xung pho tin hieu thuc conjugate symmetry chan le">
+                  <td><strong>Đối xứng phổ tín hiệu thực</strong></td>
+                  <td>
+                    Nếu $x$ thực: $X(-\omega) = X^*(\omega)$ (hoặc $X[-k]=X^*[k]$) $\implies$ Biên độ $|X(\omega)|$ <strong>chẵn</strong>, Pha $\angle X(\omega)$ <strong>lẻ</strong>.<br>
+                    • $x$ thực &amp; chẵn $\implies X$ thực &amp; chẵn. &nbsp;|&nbsp; • $x$ thực &amp; lẻ $\implies X$ thuần ảo &amp; lẻ.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">B2. Bảng 12 Tính chất Cốt lõi Song song cho CTFS / DTFS / CTFT / DTFT</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:16%;">Tính chất</th>
+                  <th style="width:21%;">CTFS ($x(t)\leftrightarrow X[k]$)</th>
+                  <th style="width:21%;">DTFS ($x[n]\leftrightarrow X[k]$)</th>
+                  <th style="width:21%;">CTFT ($x(t)\leftrightarrow X(j\omega)$)</th>
+                  <th style="width:21%;">DTFT ($x[n]\leftrightarrow X(e^{j\omega})$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch3a" data-keys="tuyen tinh linearity fourier">
+                  <td><strong>1. Tuyến tính</strong></td>
+                  <td>$ax+by \leftrightarrow aX[k]+bY[k]$</td>
+                  <td>$ax+by \leftrightarrow aX[k]+bY[k]$</td>
+                  <td>$ax+by \leftrightarrow aX+bY$</td>
+                  <td>$ax+by \leftrightarrow aX+bY$</td>
+                </tr>
+                <tr data-cat="ch3a" data-keys="dich thoi gian time shifting fourier">
+                  <td><strong>2. Dịch thời gian</strong></td>
+                  <td>$x(t-t_0) \leftrightarrow e^{-jk\omega_0 t_0}X[k]$</td>
+                  <td>$x[n-n_0] \leftrightarrow e^{-jk\Omega_0 n_0}X[k]$</td>
+                  <td>$x(t-t_0) \leftrightarrow e^{-j\omega t_0}X(j\omega)$</td>
+                  <td>$x[n-n_0] \leftrightarrow e^{-j\omega n_0}X(e^{j\omega})$</td>
+                </tr>
+                <tr data-cat="ch3a" data-keys="dich tan so dieu che frequency shifting modulation">
+                  <td><strong>3. Dịch tần số</strong></td>
+                  <td>$e^{jm\omega_0 t}x(t) \leftrightarrow X[k-m]$</td>
+                  <td>$e^{jm\Omega_0 n}x[n] \leftrightarrow X[k-m]$</td>
+                  <td>$e^{j\omega_0 t}x(t) \leftrightarrow X(j(\omega-\omega_0))$</td>
+                  <td>$e^{j\omega_0 n}x[n] \leftrightarrow X(e^{j(\omega-\omega_0)})$</td>
+                </tr>
+                <tr data-cat="ch3a" data-keys="dao thoi gian time reversal">
+                  <td><strong>4. Đảo thời gian</strong></td>
+                  <td>$x(-t) \leftrightarrow X[-k]$</td>
+                  <td>$x[-n] \leftrightarrow X[-k]$</td>
+                  <td>$x(-t) \leftrightarrow X(-j\omega)$</td>
+                  <td>$x[-n] \leftrightarrow X(e^{-j\omega})$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="co gian thoi gian time scaling">
+                  <td><strong>5. Co giãn</strong></td>
+                  <td>$x(at) \leftrightarrow X[k]$ (đổi $\omega_0 \to a\omega_0$)</td>
+                  <td>Giãn chèn $0$ ($M$ lần): đổi $N \to MN$</td>
+                  <td>$x(at) \leftrightarrow \frac{1}{|a|}X\!\left(\frac{j\omega}{a}\right)$</td>
+                  <td>$x_{(M)}[n] \leftrightarrow X(e^{jM\omega})$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="doi ngau duality">
+                  <td><strong>6. Đối ngẫu</strong></td>
+                  <td>CTFS $\leftrightarrow$ DTFT (theo cặp)</td>
+                  <td>$X[n] \leftrightarrow \frac{1}{N}x[-k]$</td>
+                  <td>$X(jt) \leftrightarrow 2\pi x(-\omega)$</td>
+                  <td>DTFT $\leftrightarrow$ CTFS (theo cặp)</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="dao ham sai phan differentiation differencing">
+                  <td><strong>7. Đạo hàm / Sai phân</strong></td>
+                  <td>$\frac{dx}{dt} \leftrightarrow jk\omega_0 X[k]$</td>
+                  <td>$x[n]-x[n-1] \leftrightarrow (1-e^{-jk\Omega_0})X[k]$</td>
+                  <td>$\frac{dx}{dt} \leftrightarrow j\omega X(j\omega)$</td>
+                  <td>$x[n]-x[n-1] \leftrightarrow (1-e^{-j\omega})X(e^{j\omega})$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="tich phan integration accumulation">
+                  <td><strong>8. Tích phân / Tích lũy</strong></td>
+                  <td>$\int x dt \leftrightarrow \frac{X[k]}{jk\omega_0}$ ($X[0]=0$)</td>
+                  <td>$\sum x[m] \leftrightarrow \frac{X[k]}{1-e^{-jk\Omega_0}}$ ($X[0]=0$)</td>
+                  <td>$\int_{-\infty}^{t}x d\tau \leftrightarrow \frac{X(j\omega)}{j\omega}+\pi X(0)\delta(\omega)$</td>
+                  <td>$\sum_{m=-\infty}^{n}x[m] \leftrightarrow \frac{X(e^{j\omega})}{1-e^{-j\omega}}+\pi X(e^{j0})\sum\delta(\omega-2\pi k)$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="dao ham tan so frequency differentiation">
+                  <td><strong>9. Đạo hàm tần số</strong></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>$-jt\,x(t) \leftrightarrow \frac{dX(j\omega)}{d\omega}$</td>
+                  <td>$n\,x[n] \leftrightarrow j\frac{dX(e^{j\omega})}{d\omega}$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="tich chap convolution fourier">
+                  <td><strong>10. Tích chập</strong></td>
+                  <td>$x \circledast y \leftrightarrow T_0 X[k]Y[k]$</td>
+                  <td>$x \circledast y \leftrightarrow N X[k]Y[k]$</td>
+                  <td>$x(t)*y(t) \leftrightarrow X(j\omega)Y(j\omega)$</td>
+                  <td>$x[n]*y[n] \leftrightarrow X(e^{j\omega})Y(e^{j\omega})$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="phep nhan multiplication windowing">
+                  <td><strong>11. Phép nhân</strong></td>
+                  <td>$x(t)y(t) \leftrightarrow X[k]*Y[k]$</td>
+                  <td>$x[n]y[n] \leftrightarrow X[k]\circledast Y[k]$</td>
+                  <td>$x(t)y(t) \leftrightarrow \frac{1}{2\pi}X(j\omega)*Y(j\omega)$</td>
+                  <td>$x[n]y[n] \leftrightarrow \frac{1}{2\pi}X(e^{j\omega})\circledast Y(e^{j\omega})$</td>
+                </tr>
+                <tr data-cat="ch3a" data-keys="Parseval cong suat nang luong">
+                  <td><strong>12. Parseval</strong></td>
+                  <td>$P_x = \sum_{k=-\infty}^{\infty}|X[k]|^2$</td>
+                  <td>$P_x = \sum_{k=\langle N\rangle}|X[k]|^2$</td>
+                  <td>$E_x = \frac{1}{2\pi}\int_{-\infty}^{\infty}|X(j\omega)|^2 d\omega$</td>
+                  <td>$E_x = \frac{1}{2\pi}\int_{2\pi}|X(e^{j\omega})|^2 d\omega$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">B3. Bảng 15 Cặp Biến đổi CTFT &amp; DTFT Dùng Nhiều Nhất</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:6%;">#</th>
+                  <th style="width:47%;">Cặp CTFT: $x(t) \longleftrightarrow X(j\omega)$</th>
+                  <th style="width:47%;">Cặp DTFT: $x[n] \longleftrightarrow X(e^{j\omega})$ (tuần hoàn $2\pi$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch3b" data-keys="delta xung don vi CTFT DTFT">
+                  <td>1</td>
+                  <td>$\delta(t) \longleftrightarrow 1$</td>
+                  <td>$\delta[n] \longleftrightarrow 1$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="delta dich thoi gian">
+                  <td>2</td>
+                  <td>$\delta(t-t_0) \longleftrightarrow e^{-j\omega t_0}$</td>
+                  <td>$\delta[n-n_0] \longleftrightarrow e^{-j\omega n_0}$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="hang so DC 1">
+                  <td>3</td>
+                  <td>$1 \longleftrightarrow 2\pi\delta(\omega)$</td>
+                  <td>$1 \longleftrightarrow 2\pi\sum_{k=-\infty}^{\infty}\delta(\omega - 2\pi k)$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="ham mu phuc ejw0">
+                  <td>4</td>
+                  <td>$e^{j\omega_0 t} \longleftrightarrow 2\pi\delta(\omega-\omega_0)$</td>
+                  <td>$e^{j\omega_0 n} \longleftrightarrow 2\pi\sum_{k=-\infty}^{\infty}\delta(\omega-\omega_0-2\pi k)$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="cos song sin">
+                  <td>5</td>
+                  <td>$\cos(\omega_0 t) \longleftrightarrow \pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]$</td>
+                  <td>$\cos(\omega_0 n) \longleftrightarrow \pi\sum_k[\delta(\omega-\omega_0-2\pi k)+\delta(\omega+\omega_0-2\pi k)]$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="sin song sin">
+                  <td>6</td>
+                  <td>$\sin(\omega_0 t) \longleftrightarrow \frac{\pi}{j}[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)]$</td>
+                  <td>$\sin(\omega_0 n) \longleftrightarrow \frac{\pi}{j}\sum_k[\delta(\omega-\omega_0-2\pi k)-\delta(\omega+\omega_0-2\pi k)]$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="bac don vi u(t) u[n]">
+                  <td>7</td>
+                  <td>$u(t) \longleftrightarrow \dfrac{1}{j\omega} + \pi\delta(\omega)$</td>
+                  <td>$u[n] \longleftrightarrow \dfrac{1}{1-e^{-j\omega}} + \pi\sum_{k}\delta(\omega-2\pi k)$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="sgn ham dau">
+                  <td>8</td>
+                  <td>$\text{sgn}(t) \longleftrightarrow \dfrac{2}{j\omega}$</td>
+                  <td>$a^n u[n]\;(|a|<1) \longleftrightarrow \dfrac{1}{1-a e^{-j\omega}}$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="ham mu suy giam e^-at u(t) a^n u[n]">
+                  <td>9</td>
+                  <td>$e^{-at}u(t)\;(\text{Re}(a)>0) \longleftrightarrow \dfrac{1}{a+j\omega}$</td>
+                  <td>$(n+1)a^n u[n]\;(|a|<1) \longleftrightarrow \dfrac{1}{(1-ae^{-j\omega})^2}$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="t e^-at u(t) cuc kep">
+                  <td>10</td>
+                  <td>$t\,e^{-at}u(t)\;(\text{Re}(a)>0) \longleftrightarrow \dfrac{1}{(a+j\omega)^2}$</td>
+                  <td>$n\,a^n u[n]\;(|a|<1) \longleftrightarrow \dfrac{ae^{-j\omega}}{(1-ae^{-j\omega})^2}$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="e^-a|t| mu doi xung">
+                  <td>11</td>
+                  <td>$e^{-a|t|}\;(a>0) \longleftrightarrow \dfrac{2a}{a^2+\omega^2}$</td>
+                  <td>$a^{|n|}\;(|a|<1) \longleftrightarrow \dfrac{1-a^2}{1-2a\cos\omega+a^2}$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="xung chu nhat rect sinc">
+                  <td>12</td>
+                  <td>$p_\tau(t) = \text{rect}(t/\tau)\;(|t|\le\frac{\tau}{2}) \longleftrightarrow \tau\,\text{sinc}\!\left(\frac{\omega\tau}{2\pi}\right) = \frac{2\sin(\omega\tau/2)}{\omega}$</td>
+                  <td>$x[n]=1\,(|n|\le M) \longleftrightarrow \dfrac{\sin\big(\omega(M+\frac{1}{2})\big)}{\sin(\omega/2)}$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="bo loc thong thap ly tuong sinc LPF">
+                  <td>13</td>
+                  <td>$\dfrac{\sin(Wt)}{\pi t} \longleftrightarrow \text{rect}\!\left(\dfrac{\omega}{2W}\right)\;(|\omega|\le W)$</td>
+                  <td>$\dfrac{\sin(Wn)}{\pi n} \longleftrightarrow 1\;(|\omega|\le W),\;0\;(W<|\omega|\le\pi)$</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="xung tam giac sinc^2">
+                  <td>14</td>
+                  <td>$\Lambda(t/T) = \left(1-\frac{|t|}{T}\right)\text{rect}\!\left(\frac{t}{2T}\right) \longleftrightarrow T\,\text{sinc}^2\!\left(\frac{\omega T}{2\pi}\right)$</td>
+                  <td>$(-1)^n x[n] \longleftrightarrow X(e^{j(\omega-\pi)})$ (đổi thông thấp $\leftrightarrow$ thông cao)</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="chuoi xung luoc dirac comb sampling">
+                  <td>15</td>
+                  <td>$\sum_{k=-\infty}^{\infty}\delta(t-kT_s) \longleftrightarrow \omega_s\sum_{k=-\infty}^{\infty}\delta(\omega-k\omega_s)\;(\omega_s=\frac{2\pi}{T_s})$</td>
+                  <td>$x[n]=\sum_{r} \delta[n-rN] \longleftrightarrow \frac{2\pi}{N}\sum_{k}\delta(\omega-\frac{2\pi k}{N})$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">B4. Đáp ứng Tần số, Bộ lọc Lý tưởng, Điều chế AM-DSB-SC &amp; Định lý Lấy mẫu Nyquist–Shannon</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:25%;">Chủ đề</th>
+                  <th style="width:75%;">Công thức trọng yếu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch3b" data-keys="dap ung tan so H(jw) H(ejw) PTVP PTSP">
+                  <td><strong>$H(\omega)$ từ PTVP / PTSP</strong></td>
+                  <td>
+                    • CT: $\sum a_k \frac{d^k y}{dt^k} = \sum b_m \frac{d^m x}{dt^m} \implies H(j\omega) = \dfrac{\sum b_m (j\omega)^m}{\sum a_k (j\omega)^k}$.<br>
+                    • DT: $\sum a_k y[n-k] = \sum b_m x[n-m] \implies H(e^{j\omega}) = \dfrac{\sum b_m e^{-j\omega m}}{\sum a_k e^{-j\omega k}}$.
+                  </td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="song sin cos dap ung tan so A|H(w0)|">
+                  <td><strong>Quy tắc Sóng sin hai phía</strong></td>
+                  <td>$x(t) = A\cos(\omega_0 t + \theta) \xrightarrow{\text{LTI ổn định}} \mathbf{y(t) = A\,|H(j\omega_0)|\,\cos\big(\omega_0 t + \theta + \angle H(j\omega_0)\big)}$ (tương tự cho DT với $H(e^{j\omega_0})$).</td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="4 bo loc ly tuong LPF HPF BPF BSF">
+                  <td><strong>4 Bộ lọc Lý tưởng</strong></td>
+                  <td>
+                    • <strong>LPF</strong> (Thông thấp): $|\omega|\le \omega_c$ &nbsp;|&nbsp; • <strong>HPF</strong> (Thông cao): $|\omega|\ge \omega_c$ (DT: $\omega_c\le|\omega|\le\pi$).<br>
+                    • <strong>BPF</strong> (Thông dải): $\omega_1\le|\omega|\le\omega_2$ &nbsp;|&nbsp; • <strong>BSF</strong> (Chắn dải): $|\omega|<\omega_1$ hoặc $|\omega|>\omega_2$.
+                  </td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="dieu che AM-DSB-SC giai dieu che">
+                  <td><strong>Điều chế AM-DSB-SC</strong></td>
+                  <td>
+                    • Điều chế: $y(t)=x(t)\cos(\omega_c t) \longleftrightarrow Y(j\omega)=\frac{1}{2}\big[X(j(\omega-\omega_c))+X(j(\omega+\omega_c))\big]$.<br>
+                    • Giải điều chế đồng bộ: Nhân lại với $2\cos(\omega_c t)$ rồi cho qua LPF cắt $\omega_M$ (với $\omega_c > \omega_M$).
+                  </td>
+                </tr>
+                <tr data-cat="ch3b" data-keys="lay mau Nyquist Shannon aliasing noi suy sinc">
+                  <td><strong>Định lý Lấy mẫu Nyquist–Shannon</strong></td>
+                  <td>
+                    • Phổ tín hiệu lấy mẫu: $X_s(j\omega) = \dfrac{1}{T_s}\sum_{k=-\infty}^{\infty} X\big(j(\omega - k\omega_s)\big)$ với $\omega_s = \dfrac{2\pi}{T_s}$.<br>
+                    • <strong>Điều kiện không Aliasing:</strong> $\mathbf{\omega_s > 2\omega_M}$ (tức $f_s > 2f_M = f_{\text{Nyquist}}$). Nếu $f_0 > f_s/2$, tần số giả rơi vào $[0, f_s/2]$ là $f_{\text{alias}} = |f_0 - k f_s|$.<br>
+                    • <strong>Khôi phục (Nội suy sinc):</strong> $x(t) = \sum_{n=-\infty}^{\infty} x(nT_s)\,\dfrac{\sin\big(\frac{\pi}{T_s}(t-nT_s)\big)}{\frac{\pi}{T_s}(t-nT_s)}$.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== CỤM C: CHƯƠNG 4 & CHƯƠNG 5 ==================== -->
+        <h3 class="sub-heading" id="cum-c">Cụm C – Chương 4 &amp; Chương 5: Siêu Bảng Đối chiếu 1–1 Laplace ($s$) vs Biến đổi Z ($z$)</h3>
+
+        <!-- SVG 3: s-PLANE vs z-PLANE QUICK COMPARISON -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 840 310" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="832" height="302" rx="12" class="svg-group-box"/>
+            <text x="20" y="25" class="svg-badge-text" fill="#16a34a">ĐỐI CHIẾU NHANH: MẶT PHẲNG PHỨC s (LAPLACE) vs MẶT PHẲNG PHỨC z (BIẾN ĐỔI Z)</text>
+
+            <!-- Left Panel: s-Plane -->
+            <rect x="18" y="38" width="350" height="254" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <text x="193" y="57" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="800">MẶT PHẲNG s = σ + jω (Liên tục)</text>
+            <!-- Shaded LHP (BIBO Stable for Causal) -->
+            <rect x="40" y="70" width="153" height="176" fill="#16a34a" fill-opacity="0.14"/>
+            <text x="115" y="92" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">ỔN ĐỊNH BIBO (nhân quả)</text>
+            <text x="115" y="106" text-anchor="middle" fill="#15803d" font-size="10">Re(s) &lt; 0</text>
+            <!-- Axes -->
+            <line x1="40" y1="158" x2="345" y2="158" class="svg-axis"/>
+            <polygon points="348,158 340,154 340,162" class="svg-axis-arrow"/>
+            <line x1="193" y1="248" x2="193" y2="70" stroke="#ea580c" stroke-width="3.2"/>
+            <polygon points="193,66 189,75 197,75" fill="#ea580c"/>
+            <text x="348" y="173" text-anchor="end" class="svg-axis-label">Re(s) = σ</text>
+            <text x="200" y="80" fill="#ea580c" font-size="10.5" font-weight="800">jω (CTFT)</text>
+            <!-- Sample Poles & Zero -->
+            <line x1="138" y1="122" x2="148" y2="132" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="148" y1="122" x2="138" y2="132" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="138" y1="184" x2="148" y2="194" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="148" y1="184" x2="138" y2="194" stroke="#dc2626" stroke-width="2.6"/>
+            <circle cx="96" cy="158" r="5" fill="var(--bg-card)" stroke="#2563eb" stroke-width="2.4"/>
+            <!-- ROC dashed line -->
+            <line x1="143" y1="70" x2="143" y2="246" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="193" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">ROC là <strong>dải dọc</strong>: Phải (Re&gt;σₘₐₓ), Trái, hoặc Kẹp giữa</text>
+            <text x="193" y="283" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="700">CTFT tồn tại ⇔ ROC chứa trục ảo Re(s) = 0</text>
+
+            <!-- Center Mapping Arrow -->
+            <line x1="376" y1="158" x2="460" y2="158" stroke="#4f46e5" stroke-width="2.8"/>
+            <polygon points="465,158 455,152 455,164" fill="#4f46e5"/>
+            <rect x="380" y="122" width="80" height="28" rx="6" fill="var(--c-def-bg)" stroke="#4f46e5" stroke-width="1.2"/>
+            <text x="420" y="140" text-anchor="middle" fill="#4f46e5" font-size="11.5" font-weight="800">z = e^(sTs)</text>
+            <text x="420" y="176" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">σ &lt; 0 → |z| &lt; 1</text>
+            <text x="420" y="190" text-anchor="middle" fill="#ea580c" font-size="9.5" font-weight="700">σ = 0 → |z| = 1</text>
+            <text x="420" y="204" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">σ &gt; 0 → |z| &gt; 1</text>
+
+            <!-- Right Panel: z-Plane -->
+            <rect x="472" y="38" width="350" height="254" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <text x="647" y="57" text-anchor="middle" fill="#16a34a" font-size="12.5" font-weight="800">MẶT PHẲNG z = r·e^(jω) (Rời rạc)</text>
+            <!-- Unit Circle & Interior -->
+            <circle cx="647" cy="158" r="68" fill="#16a34a" fill-opacity="0.14" stroke="#ea580c" stroke-width="3.2"/>
+            <!-- Axes -->
+            <line x1="510" y1="158" x2="788" y2="158" class="svg-axis"/>
+            <polygon points="792,158 784,154 784,162" class="svg-axis-arrow"/>
+            <line x1="647" y1="248" x2="647" y2="70" class="svg-axis"/>
+            <polygon points="647,66 643,75 651,75" class="svg-axis-arrow"/>
+            <text x="794" y="173" text-anchor="end" class="svg-axis-label">Re(z)</text>
+            <text x="654" y="78" class="svg-axis-label">Im(z)</text>
+            <!-- Inner ROC dashed circle -->
+            <circle cx="647" cy="158" r="42" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Sample Poles & Zero -->
+            <line x1="672" y1="125" x2="682" y2="135" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="682" y1="125" x2="672" y2="135" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="672" y1="181" x2="682" y2="191" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="682" y1="181" x2="672" y2="191" stroke="#dc2626" stroke-width="2.6"/>
+            <circle cx="647" cy="158" r="5" fill="var(--bg-card)" stroke="#2563eb" stroke-width="2.4"/>
+            <text x="724" y="106" fill="#ea580c" font-size="10.5" font-weight="800">|z| = 1 (DTFT)</text>
+            <text x="580" y="114" text-anchor="middle" fill="#15803d" font-size="10" font-weight="800">Ổn định: |p|&lt;1</text>
+            <text x="647" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">ROC là <strong>hình tròn/vành khăn</strong>: |z|&gt;Rₘₐₓ, |z|&lt;Rₘᵢₙ, R₁&lt;|z|&lt;R₂</text>
+            <text x="647" y="283" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="700">DTFT tồn tại ⇔ ROC chứa đường tròn đơn vị |z| = 1</text>
+          </svg>
+          <figcaption class="figure-caption"><strong>Hình 2.1:</strong> Đối chiếu trực quan Mặt phẳng $s$ và Mặt phẳng $z$ qua phép ánh xạ $z = e^{sT_s}$.</figcaption>
+        </figure>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">C1. Đối chiếu 1–1 gồm 12 Cặp Biến đổi Chuẩn: Laplace ($s$) vs Biến đổi Z ($z$)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:5%;">#</th>
+                  <th style="width:45%;">Biến đổi Laplace: $x(t) \longleftrightarrow X(s)$ &amp; ROC</th>
+                  <th style="width:50%;">Biến đổi Z: $x[n] \longleftrightarrow X(z)$ (cả $z^{-1}$ &amp; $z$) &amp; ROC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch4 ch5" data-keys="delta xung don vi laplace z">
+                  <td>1</td>
+                  <td>$\delta(t) \longleftrightarrow 1$, &nbsp; ROC: $\forall s \in \mathbb{C}$</td>
+                  <td>$\delta[n] \longleftrightarrow 1$, &nbsp; ROC: $\forall z \in \mathbb{C}$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="delta dich thoi gian delay">
+                  <td>2</td>
+                  <td>$\delta(t-t_0) \longleftrightarrow e^{-st_0}$, &nbsp; ROC: $\forall s$</td>
+                  <td>$\delta[n-k] \longleftrightarrow z^{-k} = \frac{1}{z^k}$, &nbsp; ROC: $z\ne 0\;(k>0)$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="bac don vi u(t) u[n] step">
+                  <td>3</td>
+                  <td>$u(t) \longleftrightarrow \dfrac{1}{s}$, &nbsp; ROC: $\text{Re}(s) > 0$</td>
+                  <td>$u[n] \longleftrightarrow \dfrac{1}{1-z^{-1}} = \dfrac{z}{z-1}$, &nbsp; ROC: $|z| > 1$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="bac don vi phan nhan qua -u(-t) -u[-n-1]">
+                  <td>4</td>
+                  <td>$-u(-t) \longleftrightarrow \dfrac{1}{s}$, &nbsp; ROC: $\text{Re}(s) < 0$</td>
+                  <td>$-u[-n-1] \longleftrightarrow \dfrac{1}{1-z^{-1}} = \dfrac{z}{z-1}$, &nbsp; ROC: $|z| < 1$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="ham mu nhan qua e^-at u(t) a^n u[n]">
+                  <td>5</td>
+                  <td>$e^{-at}u(t) \longleftrightarrow \dfrac{1}{s+a}$, &nbsp; ROC: $\text{Re}(s) > -\text{Re}(a)$</td>
+                  <td>$a^n u[n] \longleftrightarrow \dfrac{1}{1-az^{-1}} = \dfrac{z}{z-a}$, &nbsp; ROC: $|z| > |a|$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="ham mu phan nhan qua -e^-at u(-t) -a^n u[-n-1]">
+                  <td>6</td>
+                  <td>$-e^{-at}u(-t) \longleftrightarrow \dfrac{1}{s+a}$, &nbsp; ROC: $\text{Re}(s) < -\text{Re}(a)$</td>
+                  <td>$-a^n u[-n-1] \longleftrightarrow \dfrac{1}{1-az^{-1}} = \dfrac{z}{z-a}$, &nbsp; ROC: $|z| < |a|$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="doc don vi t u(t) n u[n] ramp">
+                  <td>7</td>
+                  <td>$t\,u(t) \longleftrightarrow \dfrac{1}{s^2}$, &nbsp; ROC: $\text{Re}(s) > 0$</td>
+                  <td>$n\,u[n] \longleftrightarrow \dfrac{z^{-1}}{(1-z^{-1})^2} = \dfrac{z}{(z-1)^2}$, &nbsp; ROC: $|z| > 1$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="cuc kep t e^-at n a^n u[n]">
+                  <td>8</td>
+                  <td>$t\,e^{-at}u(t) \longleftrightarrow \dfrac{1}{(s+a)^2}$, &nbsp; ROC: $\text{Re}(s) > -\text{Re}(a)$</td>
+                  <td>$n\,a^n u[n] \longleftrightarrow \dfrac{az^{-1}}{(1-az^{-1})^2} = \dfrac{az}{(z-a)^2}$, &nbsp; ROC: $|z| > |a|$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="cuc kep (n+1) a^n u[n] t^m">
+                  <td>9</td>
+                  <td>$\dfrac{t^{m-1}}{(m-1)!}e^{-at}u(t) \longleftrightarrow \dfrac{1}{(s+a)^m}$, &nbsp; $\text{Re}(s)>-\text{Re}(a)$</td>
+                  <td>$(n+1)a^n u[n] \longleftrightarrow \dfrac{1}{(1-az^{-1})^2} = \dfrac{z^2}{(z-a)^2}$, &nbsp; ROC: $|z| > |a|$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="cos nhan qua laplace z">
+                  <td>10</td>
+                  <td>$\cos(\omega_0 t)u(t) \longleftrightarrow \dfrac{s}{s^2+\omega_0^2}$, &nbsp; ROC: $\text{Re}(s) > 0$</td>
+                  <td>$\cos(\omega_0 n)u[n] \longleftrightarrow \dfrac{1-\cos(\omega_0)z^{-1}}{1-2\cos(\omega_0)z^{-1}+z^{-2}} = \dfrac{z(z-\cos\omega_0)}{z^2-2z\cos\omega_0+1}$, $|z|>1$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="sin nhan qua laplace z">
+                  <td>11</td>
+                  <td>$\sin(\omega_0 t)u(t) \longleftrightarrow \dfrac{\omega_0}{s^2+\omega_0^2}$, &nbsp; ROC: $\text{Re}(s) > 0$</td>
+                  <td>$\sin(\omega_0 n)u[n] \longleftrightarrow \dfrac{\sin(\omega_0)z^{-1}}{1-2\cos(\omega_0)z^{-1}+z^{-2}} = \dfrac{z\sin\omega_0}{z^2-2z\cos\omega_0+1}$, $|z|>1$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="dao dong tat dan e^-at cos r^n cos">
+                  <td>12</td>
+                  <td>$e^{-at}\cos(\omega_0 t)u(t) \longleftrightarrow \dfrac{s+a}{(s+a)^2+\omega_0^2}$, $\text{Re}(s)>-a$</td>
+                  <td>$r^n\cos(\omega_0 n)u[n] \longleftrightarrow \dfrac{1-r\cos(\omega_0)z^{-1}}{1-2r\cos(\omega_0)z^{-1}+r^2 z^{-2}}$, $|z|>|r|$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">C2. Đối chiếu 10 Tính chất Song song: Laplace vs Biến đổi Z (Nhấn mạnh Một phía, IVT &amp; FVT)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:20%;">Tính chất</th>
+                  <th style="width:40%;">Biến đổi Laplace ($s$)</th>
+                  <th style="width:40%;">Biến đổi Z ($z$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch4 ch5" data-keys="tuyen tinh laplace z">
+                  <td><strong>1. Tuyến tính</strong></td>
+                  <td>$ax_1+bx_2 \leftrightarrow aX_1(s)+bX_2(s)$, $\text{ROC}\supseteq R_1\cap R_2$</td>
+                  <td>$ax_1+bx_2 \leftrightarrow aX_1(z)+bX_2(z)$, $\text{ROC}\supseteq R_1\cap R_2$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="dich thoi gian 2 phia laplace z">
+                  <td><strong>2. Dịch thời gian (2 phía)</strong></td>
+                  <td>$x(t-t_0) \leftrightarrow e^{-st_0}X(s)$ (ROC giữ nguyên)</td>
+                  <td>$x[n-k] \leftrightarrow z^{-k}X(z)$ (ROC giữ nguyên, trừ $0/\infty$)</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="dich mien s co gian mien z">
+                  <td><strong>3. Dịch miền $s$ / Co giãn $z$</strong></td>
+                  <td>$e^{s_0 t}x(t) \leftrightarrow X(s-s_0)$, ROC dịch $+\text{Re}(s_0)$</td>
+                  <td>$z_0^n x[n] \leftrightarrow X(z/z_0)$, ROC co giãn $|z_0|$ lần</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="dao thoi gian time reversal laplace z">
+                  <td><strong>4. Đảo thời gian</strong></td>
+                  <td>$x(-t) \leftrightarrow X(-s)$, ROC: $-\text{ROC}$</td>
+                  <td>$x[-n] \leftrightarrow X(z^{-1})$, ROC: $1/\text{ROC}$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="tich chap convolution laplace z">
+                  <td><strong>5. Tích chập</strong></td>
+                  <td>$x(t)*h(t) \leftrightarrow X(s)H(s)$, $\text{ROC}\supseteq R_x\cap R_h$</td>
+                  <td>$x[n]*h[n] \leftrightarrow X(z)H(z)$, $\text{ROC}\supseteq R_x\cap R_h$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="dao ham mien s mien z">
+                  <td><strong>6. Đạo hàm miền $s / z$</strong></td>
+                  <td>$-t\,x(t) \leftrightarrow \dfrac{dX(s)}{ds}$</td>
+                  <td>$n\,x[n] \leftrightarrow -z\dfrac{dX(z)}{dz}$</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="dao ham mot phia dich thoi gian mot phia dieu kien dau y(0-) y[-1]">
+                  <td><strong>7. Đạo hàm 1 phía ($\mathcal{L}^+$) / Dịch 1 phía ($\mathcal{Z}^+$) ★</strong></td>
+                  <td>
+                    $\mathcal{L}^+\{y'(t)\} = sY^+(s) - y(0^-)$<br>
+                    $\mathcal{L}^+\{y''(t)\} = s^2 Y^+(s) - s\,y(0^-) - y'(0^-)$
+                  </td>
+                  <td>
+                    $\mathcal{Z}^+\{y[n-1]\} = y[-1] + z^{-1}Y^+(z)$<br>
+                    $\mathcal{Z}^+\{y[n-2]\} = y[-2] + y[-1]z^{-1} + z^{-2}Y^+(z)$
+                  </td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="tich phan tich luy laplace z">
+                  <td><strong>8. Tích phân / Tích lũy</strong></td>
+                  <td>$\int_{-\infty}^{t} x(\tau)d\tau \leftrightarrow \dfrac{X(s)}{s}$ ($\text{ROC}\supseteq R\cap\{\text{Re}(s)>0\}$)</td>
+                  <td>$\sum_{k=-\infty}^{n}x[k] \leftrightarrow \dfrac{X(z)}{1-z^{-1}}$ ($\text{ROC}\supseteq R\cap\{|z|>1\}$)</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="IVT gia tri dau initial value theorem">
+                  <td><strong>9. Giá trị đầu (IVT)</strong></td>
+                  <td>$x(0^+) = \lim_{s\to\infty} s\,X(s)$ (khi $x$ nhân quả, không chứa $\delta(t)$)</td>
+                  <td>$x[0] = \lim_{z\to\infty} X(z)$ (khi $x[n]$ nhân quả)</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="FVT gia tri cuoi final value theorem">
+                  <td><strong>10. Giá trị cuối (FVT)</strong></td>
+                  <td>$\lim_{t\to\infty} x(t) = \lim_{s\to 0} s\,X(s)$ (mọi cực $sX(s)$ có $\text{Re}(p)<0$)</td>
+                  <td>$\lim_{n\to\infty} x[n] = \lim_{z\to 1} (1-z^{-1})X(z)$ (mọi cực $(1-z^{-1})X(z)$ có $|p|<1$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-table-group">
+          <h4 class="mini-heading">C3. Tiêu chuẩn Nhân quả, Ổn định BIBO, Tồn tại Fourier &amp; Cấu trúc Hệ thống</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:24%;">Tiêu chuẩn / Cấu trúc</th>
+                  <th style="width:38%;">Miền $s$ (Laplace – Hệ liên tục)</th>
+                  <th style="width:38%;">Miền $z$ (Biến đổi Z – Hệ rời rạc)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="ch4 ch5" data-keys="nhan qua causal ROC">
+                  <td><strong>Hệ Nhân quả</strong></td>
+                  <td>ROC là nửa mặt phẳng phải $\text{Re}(s) > \sigma_{\max}$ (và $\deg(\text{tử})\le\deg(\text{mẫu})$).</td>
+                  <td>ROC là miền ngoài $|z| > R_{\max}$ (và chứa $\infty$, tức $\deg(\text{tử})\le\deg(\text{mẫu})$ theo $z$).</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="on dinh BIBO fourier ROC">
+                  <td><strong>Ổn định BIBO &amp; Fourier</strong></td>
+                  <td>ROC chứa trục ảo $\text{Re}(s)=0$. Nếu nhân quả: <strong>mọi cực $\text{Re}(p_i) < 0$</strong>.</td>
+                  <td>ROC chứa $|z|=1$. Nếu nhân quả: <strong>mọi cực $|p_i| < 1$</strong>.</td>
+                </tr>
+                <tr data-cat="ch4 ch5" data-keys="cau truc noi tiep song song phan hoi feedback Direct Form">
+                  <td><strong>Ghép nối &amp; Phản hồi</strong></td>
+                  <td colspan="2">
+                    • <strong>Nối tiếp:</strong> $H_{\text{tot}} = H_1 \cdot H_2$. &nbsp;|&nbsp; • <strong>Song song:</strong> $H_{\text{tot}} = H_1 + H_2$.<br>
+                    • <strong>Phản hồi âm ($-$) / dương ($+$):</strong> $\mathbf{H_{\text{total}} = \dfrac{H}{1 \pm H\cdot G}}$ (phản hồi âm dùng dấu $+$, phản hồi dương dùng dấu $-$).<br>
+                    • <strong>Direct Form I vs II:</strong> DF-I dùng tối đa $M+N$ phần tử trễ/tích phân; <strong>DF-II (chính tắc)</strong> chỉ dùng $\max(M,N)$ phần tử trễ $D$ dùng chung trục giữa!
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 3: TOP 15 BẪY "CHẾT NGƯỜI" TRONG PHÒNG THI -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-3">
+        <h2 class="sec-heading"><span class="sec-num">3</span>Top 15 Bẫy "Chết người" Hay Mất Điểm Oan Nhất Trong Phòng Thi</h2>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Đọc kỹ trước khi vào phòng thi!</div>
+          <p>
+            90% sinh viên mất điểm môn Tín hiệu &amp; Hệ thống không phải vì không biết làm, mà vì dính một trong <strong>15 cái bẫy kinh điển</strong> dưới đây. Hãy rà soát từng bẫy theo đúng cặp <strong>Lỗi sai $\to$ Cách né</strong>.
+          </p>
+        </div>
+
+        <div class="trap-grid">
+          <!-- Trap 1 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">01</span>Nhầm thứ tự dịch và co giãn khi vẽ $x(at - b)$ (đặc biệt khi $a < 0$)</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Co giãn $x(t) \to x(at)$ trước rồi mới dịch đi $b$ đơn vị (ra $x(a(t-b)) = x(at-ab)$ — sai!).</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Luôn <strong>Dịch $b$ trước</strong> ($x(t-b)$) rồi <strong>Co giãn/Đảo theo $a$ sau</strong>; hoặc đặt $at-b = \tau_{\text{gốc}} \implies t_{\text{mới}} = \frac{\tau_{\text{gốc}} + b}{a}$ để tính trực tiếp từng đỉnh!</div>
+            </div>
+          </div>
+
+          <!-- Trap 2 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">02</span>Quên quy ước gán $0$ tại chỉ số không nguyên khi giãn tín hiệu rời rạc $x[n/k]$</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Nối thẳng các điểm mẫu hoặc nội suy tuyến tính khi vẽ $x[n/2]$ ở các vị trí $n$ lẻ.</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Tín hiệu rời rạc chỉ xác định tại chỉ số nguyên. Với $x[n/k]$: nếu $n$ chia hết cho $k$ lấy $x[n/k]$; nếu $n$ <strong>không chia hết cho $k$ thì gán bằng $0$</strong> (chèn $k-1$ số $0$).</div>
+            </div>
+          </div>
+
+          <!-- Trap 3 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">03</span>Kết luận sai tính tuần hoàn của $\cos(2n)$ hoặc tính nhầm chu kỳ tổng 2 sóng sin</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Thấy $\cos(2n)$ liền kết luận tuần hoàn với $N_0 = \frac{2\pi}{2} = \pi$ (vô lý vì $N_0$ phải nguyên!).</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> $\cos(\Omega_0 n)$ chỉ tuần hoàn khi $\frac{\Omega_0}{2\pi} \in \mathbb{Q}$. Với $\Omega_0 = 2$, $\frac{2}{2\pi} = \frac{1}{\pi} \notin \mathbb{Q} \implies$ <strong>KHÔNG tuần hoàn</strong>. Tổng 2 tín hiệu tuần hoàn có chu kỳ chung là $\text{LCM}$ (nếu tỷ số hữu tỷ).</div>
+            </div>
+          </div>
+
+          <!-- Trap 4 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">04</span>Bẫy hệ affine $y=ax+b$, hệ $\max$, và nhầm $y[n]=(n-1)x[n]$ là có nhớ</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Tưởng $y(t)=2x(t)+3$ là tuyến tính; tưởng $y[n]=\max(x[n],x[n+1])$ tuyến tính vì $\mathcal{T}\{0\}=0$; thấy $(n-1)$ ở ngoài tưởng có nhớ.</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> $y=ax+b\;(b\ne 0)$ <strong>phi tuyến</strong> ($\mathcal{T}\{0\}=b\ne 0$). $\mathcal{T}\{0\}=0$ chỉ là điều kiện <em>cần</em>, chưa <em>đủ</em> ($\max$ không thỏa $\mathcal{T}\{-x\}=-\mathcal{T}\{x\}$). $y[n]=(n-1)x[n]$ chỉ dùng $x[n]$ nên <strong>không nhớ</strong> (nhưng biến thiên thời gian).</div>
+            </div>
+          </div>
+
+          <!-- Trap 5 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">05</span>Kiểm tra tính bất biến thời gian (TI) sai cách</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Khi tính $y_1(t) = \mathcal{T}\{x(t-t_0)\}$ lại thay nhầm luôn biến $t$ nằm ngoài hàm $x(\cdot)$ thành $t-t_0$, khiến mọi hệ đều ra bất biến!</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Giữ nguyên công thức hệ thống, chỉ thay tín hiệu vào $x(\cdot) \to x_1(\cdot) = x(\cdot - t_0)$. VD: $y(t)=t\,x(t) \implies y_1(t) = t\,x(t-t_0) \ne y(t-t_0) = (t-t_0)x(t-t_0) \implies$ Biến thiên!</div>
+            </div>
+          </div>
+
+          <!-- Trap 6 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">06</span>Quên gốc $n=0$ (dấu `*`) khi tích chập rời rạc &amp; nhầm BIBO với tín hiệu năng lượng</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Ghi kết quả tích chập $\{2,-3,3,5,-3\}$ mà không đánh dấu `*`; hoặc kiểm tra BIBO bằng $\int |h(t)|^2 dt < \infty$.</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Luôn cộng chỉ số đầu $n_{\min} = n_{x,\min} + n_{h,\min}$ để đặt đúng dấu `*` tại $n=0$. Điều kiện <strong>BIBO là bậc 1</strong> ($\int |h(t)|dt < \infty$ hoặc $\sum |h[n]| < \infty$), KHÔNG phải bậc 2 ($\text{sinc}(t)$ có năng lượng hữu hạn nhưng KHÔNG ổn định BIBO!).</div>
+            </div>
+          </div>
+
+          <!-- Trap 7 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">07</span>Quên nhân $t$ (hoặc $n$) nâng bậc nghiệm riêng $y_p$ khi trùng nghiệm thuần nhất $y_h$</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Giải $y' + 2y = e^{-2t}$ lại đặt $y_p = K e^{-2t}$, thế vào được $0 = e^{-2t}$ rồi bí!</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Vì $e^{-2t}$ đã là nghiệm của phương trình thuần nhất $y_h = C e^{-2t}$ (bội $1$), phải nâng bậc: đặt $y_p = K\,t\,e^{-2t}$ (hoặc $K\,n\,a^n$ với PTSP).</div>
+            </div>
+          </div>
+
+          <!-- Trap 8 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">08</span>Tính sai góc pha ở góc phần tư II, III &amp; quên pha $\pm\pi$ khi $\text{sinc} < 0$</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Bấm máy $\arctan(\text{Im}/\text{Re})$ cho $-1+j$ ra $-\pi/4$ (sai lệch $\pi$!); hoặc vẽ phổ pha của $\text{sinc}$ bằng $0$ trên toàn trục.</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Luôn kiểm tra dấu phần thực $\text{Re}$: nếu $\text{Re} < 0$, phải cộng/trừ $\pi$ (với $-1+j$: pha là $\frac{3\pi}{4}$). Số thực âm có biên độ $|A|$ và pha là $\pm\pi$ (nên phổ pha của $\text{sinc}$ nhảy bước $\pm\pi$ tại các thùy âm!).</div>
+            </div>
+          </div>
+
+          <!-- Trap 9 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">09</span>Quên tính tuần hoàn chu kỳ $N$ của DTFS (chỉ số âm $k$)</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Khai triển $x[n]=\cos(\frac{2\pi}{5}n)$ ra $X[1]=\frac{1}{2}, X[-1]=\frac{1}{2}$ rồi để nguyên $k=-1$ mà quên quy đổi sang $k=4$ trong $[0, 4]$.</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Hệ số DTFS tuần hoàn chu kỳ $N$: $X[k+N] = X[k]$. Khi lập bảng trên $k \in \{0,1,\dots,N-1\}$, luôn quy đổi $X[-m] = X[N-m]$.</div>
+            </div>
+          </div>
+
+          <!-- Trap 10 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">10</span>Quên ghi Miền hội tụ (ROC) khi làm bài Biến đổi Laplace / Biến đổi Z thuận</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Chỉ viết $X(s) = \frac{1}{s+2}$ hoặc $X(z) = \frac{1}{1-0.5z^{-1}}$ mà không kèm ROC.</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Không có ROC thì không định danh được tín hiệu ($e^{-2t}u(t)$ và $-e^{-2t}u(-t)$ có cùng biểu thức $\frac{1}{s+2}$!). Luôn ghi ROC ngay bên cạnh mỗi kết quả.</div>
+            </div>
+          </div>
+
+          <!-- Trap 11 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">11</span>Dùng Laplace / Z cho tín hiệu sin/cos/hằng số chạy hai phía ($\forall t \in \mathbb{R}, \forall n \in \mathbb{Z}$)</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Gặp $x(t) = 2\cos(t) - 3$ ($\forall t \in \mathbb{R}$, không có $u(t)$) vẫn cố lấy $X(s) = \frac{2s}{s^2+1} - \frac{3}{s}$ rồi nhân $H(s)$!</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Tín hiệu chạy hai phía không có $u(t), u[n]$ có $\text{ROC} = \emptyset$ trong Laplace/Z! Bắt buộc chuyển sang <strong>Đáp ứng tần số</strong> $H(j\omega)$ hoặc $H(e^{j\omega})$ (miễn hệ ổn định BIBO).</div>
+            </div>
+          </div>
+
+          <!-- Trap 12 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">12</span>Không đồng bộ hệ số mũ khi dịch thời gian cho $e^{at}u(t-t_0)$ hay $a^n u[n-k]$</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Viết ngay $\mathcal{Z}\{a^n u[n-2]\} = \frac{z^{-2}}{1-az^{-1}}$ (thiếu hệ số $a^2$!).</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Phải biến đổi về đúng dạng $x[n-k]$ trước: $a^n u[n-2] = \mathbf{a^2}\cdot a^{n-2}u[n-2] \longleftrightarrow \dfrac{a^2 z^{-2}}{1-az^{-1}}$. Tương tự: $e^{at}u(t-t_0) = \mathbf{e^{at_0}} e^{a(t-t_0)}u(t-t_0)$.</div>
+            </div>
+          </div>
+
+          <!-- Trap 13 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">13</span>Quên chia đa thức trước khi tách phân thức tối giản khi $\deg(\text{tử}) \ge \deg(\text{mẫu})$</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Phân tích thẳng $\frac{s+3}{s+1} = \frac{A}{s+1}$ (vô lý vì thiếu hằng số $1$, dẫn đến mất xung $\delta(t)$!).</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Luôn kiểm tra bậc tử và bậc mẫu trước! Nếu $\deg(\text{tử}) \ge \deg(\text{mẫu})$, <strong>chia đa thức trước</strong> để tách phần nguyên (sinh ra $\delta(t), \delta'(t)$ hoặc $\delta[n], \delta[n-1]$) rồi mới tách phân thức thực sự.</div>
+            </div>
+          </div>
+
+          <!-- Trap 14 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">14</span>Nhầm công thức Z ngược cực kép: $n a^n u[n]$ vs $(n+1) a^n u[n]$</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Đổi ngược $\frac{1}{(1-az^{-1})^2}$ thành $n a^n u[n]$ (lệch mất $1$ bước thời gian và sai $a$!).</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Nhớ cặp vàng: $\dfrac{1}{(1-az^{-1})^2} \longleftrightarrow \mathbf{(n+1)a^n u[n]}$ (tại $n=0$ bằng $1$); còn $\dfrac{az^{-1}}{(1-az^{-1})^2} \longleftrightarrow \mathbf{n a^n u[n]}$ (tại $n=0$ bằng $0$).</div>
+            </div>
+          </div>
+
+          <!-- Trap 15 -->
+          <div class="trap-card">
+            <div class="trap-head"><span class="trap-num">15</span>Thấy cực nằm trên trục ảo / đường tròn đơn vị lại kết luận "ổn định" &amp; quên điều kiện FVT</div>
+            <div class="trap-body">
+              <div class="trap-wrong"><strong>❌ Lỗi sai:</strong> Thấy cực $s=\pm j$ hoặc $z=1$ kết luận "ổn định biên = ổn định BIBO"; hoặc bấm FVT cho $\cos(\omega_0 t)u(t)$ ra kết quả sai $0$.</div>
+              <div class="trap-right"><strong>✅ Bản chất &amp; Cách né:</strong> Cực nằm <strong>trên</strong> $\text{Re}(s)=0$ hay $|z|=1$ là <strong>KHÔNG ổn định BIBO</strong> (bất đẳng thức phải chặt: $\text{Re}(p)<0$ và $|p|<1$). FVT chỉ áp dụng khi mọi cực của $sX(s)$ (hay $(1-z^{-1})X(z)$) nằm <strong>nghiêm ngặt</strong> trong vùng ổn định!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 4: QUY TRÌNH GIẢI CHUẨN (TEMPLATES) CHO 10 DẠNG BÀI TỰ LUẬN -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-4">
+        <h2 class="sec-heading"><span class="sec-num">4</span>Quy trình Giải Chuẩn (Templates) cho 10 Dạng Bài Tự luận Kinh điển</h2>
+
+        <!-- Dạng 1 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 1 • Chương 1</span>
+            <h3 class="template-title">Vẽ biến đổi tín hiệu $y(t) = A\,x(at-b)$, tính $E_x, P_x$ &amp; Chu kỳ cơ sở</h3>
+          </div>
+          <p><strong>1. Dấu hiệu nhận diện:</strong> Đề cho đồ thị hoặc biểu thức $x(t)/x[n]$, yêu cầu vẽ $A x(at-b)$ và tính $E_x, P_x$ hoặc xét tính tuần hoàn.</p>
+          <p><strong>2. Thuật toán giải:</strong> Bước 1: Ghi tọa độ các điểm gãy $(\tau_i, x(\tau_i))$. Bước 2: Giải $at_i - b = \tau_i \implies t_i = \frac{\tau_i + b}{a}$ (hoặc Dịch $b$ trước $\to$ Co giãn/Đảo $a$ sau). Bước 3: Nhân biên độ với $A$. Bước 4: Tính $E_x = \int |x(t)|^2 dt$ theo từng đoạn (hoặc nhớ $E_{y} = \frac{A^2}{|a|}E_x$).</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ giải mẫu: Cho $x(t)$ tăng tuyến tính từ $(-1,0)$ đến $(1,2)$, giữ nguyên $2$ trên $[1,3]$ rồi rơi về $0$. Vẽ $y(t)=x(2t-3)$</div>
+            <p><strong>Giải:</strong> Các điểm gãy của $x(\tau)$: $\tau \in \{-1, 1, 3\}$ với giá trị $(0, 2, 2\to 0)$.<br>
+            • Bước 1 (Dịch phải $3$): $x_1(t) = x(t-3)$ có điểm gãy $t \in \{2, 4, 6\}$.<br>
+            • Bước 2 (Nén $2$ lần): $y(t) = x(2t-3)$ chia đôi hoành độ $\implies t \in \{1, 2, 3\}$.<br>
+            <strong>Mẹo kiểm tra:</strong> Thử trực tiếp $t=1 \implies y(1)=x(-1)=0$; $t=2 \implies y(2)=x(1)=2$; $t=3^- \implies y(3^-)=x(3^-)=2$. Khớp 100%!</p>
+          </div>
+          <!-- SVG 4: Signal Transformation x(t) -> x(t-3) -> x(2t-3) -->
+          <figure class="figure-card" style="margin:12px 0 0;">
+            <svg viewBox="0 0 820 205" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="812" height="197" rx="10" class="svg-group-box"/>
+              <!-- Panel 1: x(t) -->
+              <text x="140" y="24" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="800">1. Tín hiệu gốc x(t)</text>
+              <line x1="25" y1="158" x2="255" y2="158" class="svg-axis"/><polygon points="258,158 251,155 251,161" class="svg-axis-arrow"/>
+              <line x1="85" y1="175" x2="85" y2="38" class="svg-axis"/><polygon points="85,35 82,42 88,42" class="svg-axis-arrow"/>
+              <polygon points="55,158 115,68 175,68 175,158" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="2.5"/>
+              <text x="55" y="173" text-anchor="middle" class="svg-tick-label">−1</text>
+              <text x="85" y="173" text-anchor="middle" class="svg-tick-label">0</text>
+              <text x="115" y="173" text-anchor="middle" class="svg-tick-label">1</text>
+              <text x="175" y="173" text-anchor="middle" class="svg-tick-label">3</text>
+              <text x="76" y="72" text-anchor="end" class="svg-tick-label">2</text>
+              <text x="255" y="173" text-anchor="end" class="svg-axis-label">t</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="264" y1="110" x2="286" y2="110" stroke="#ea580c" stroke-width="2.2"/><polygon points="289,110 282,106 282,114" fill="#ea580c"/>
+              <text x="275" y="101" text-anchor="middle" fill="#ea580c" font-size="9.5" font-weight="800">Dịch +3</text>
+
+              <!-- Panel 2: x(t-3) -->
+              <text x="415" y="24" text-anchor="middle" fill="#ea580c" font-size="11.5" font-weight="800">2. Bước trung gian x(t − 3)</text>
+              <line x1="298" y1="158" x2="532" y2="158" class="svg-axis"/><polygon points="535,158 528,155 528,161" class="svg-axis-arrow"/>
+              <line x1="320" y1="175" x2="320" y2="38" class="svg-axis"/><polygon points="320,35 317,42 323,42" class="svg-axis-arrow"/>
+              <polygon points="376,158 432,68 488,68 488,158" fill="#ea580c" fill-opacity="0.16" stroke="#ea580c" stroke-width="2.5"/>
+              <text x="320" y="173" text-anchor="middle" class="svg-tick-label">0</text>
+              <text x="376" y="173" text-anchor="middle" class="svg-tick-label">2</text>
+              <text x="432" y="173" text-anchor="middle" class="svg-tick-label">4</text>
+              <text x="488" y="173" text-anchor="middle" class="svg-tick-label">6</text>
+              <text x="312" y="72" text-anchor="end" class="svg-tick-label">2</text>
+              <text x="532" y="173" text-anchor="end" class="svg-axis-label">t</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="540" y1="110" x2="562" y2="110" stroke="#16a34a" stroke-width="2.2"/><polygon points="565,110 558,106 558,114" fill="#16a34a"/>
+              <text x="551" y="101" text-anchor="middle" fill="#16a34a" font-size="9.5" font-weight="800">Nén ÷2</text>
+
+              <!-- Panel 3: x(2t-3) -->
+              <text x="690" y="24" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="800">3. Kết quả y(t) = x(2t − 3)</text>
+              <line x1="575" y1="158" x2="800" y2="158" class="svg-axis"/><polygon points="803,158 796,155 796,161" class="svg-axis-arrow"/>
+              <line x1="605" y1="175" x2="605" y2="38" class="svg-axis"/><polygon points="605,35 602,42 608,42" class="svg-axis-arrow"/>
+              <polygon points="645,158 685,68 725,68 725,158" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="2.6"/>
+              <text x="605" y="173" text-anchor="middle" class="svg-tick-label">0</text>
+              <text x="645" y="173" text-anchor="middle" class="svg-tick-label">1</text>
+              <text x="685" y="173" text-anchor="middle" class="svg-tick-label">2</text>
+              <text x="725" y="173" text-anchor="middle" class="svg-tick-label">3</text>
+              <text x="597" y="72" text-anchor="end" class="svg-tick-label">2</text>
+              <text x="800" y="173" text-anchor="end" class="svg-axis-label">t</text>
+            </svg>
+            <figcaption class="figure-caption"><strong>Hình 4.1:</strong> Minh họa chuẩn 2 bước Dịch phải $3$ $\to$ Nén $2$ lần để vẽ $y(t)=x(2t-3)$.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Dạng 2 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 2 • Chương 1</span>
+            <h3 class="template-title">Khảo sát đủ 6 tính chất hệ thống (Mẫu trình bày không mất điểm)</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Cho quan hệ vào–ra $y = \mathcal{T}\{x\}$, hỏi tuyến tính, bất biến, nhân quả, không nhớ, khả nghịch, BIBO.</p>
+          <p><strong>2. Thuật toán:</strong> Trình bày tách bạch từng gạch đầu dòng: (a) Nếu <em>đúng</em> $\to$ chứng minh tổng quát; (b) Nếu <em>sai</em> $\to$ chỉ ra 1 phản ví dụ cụ thể (nhanh và tuyệt đối chắc điểm!).</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Khảo sát $y(t) = \cos(2t)\,x(t-1)$</div>
+            <p>• <strong>Có nhớ:</strong> Vì $y(t)$ phụ thuộc $x(t-1)$ (quá khứ). • <strong>Nhân quả:</strong> Vì $t-1 \le t\;\forall t$.<br>
+            • <strong>Không khả nghịch:</strong> Tại $t=\pi/4$, $\cos(\pi/2)=0 \implies y(\pi/4)=0$ với mọi $x$, không khôi phục được $x(\pi/4-1)$.<br>
+            • <strong>Tuyến tính:</strong> $\cos(2t)[a x_1(t-1)+b x_2(t-1)] = a y_1(t)+b y_2(t)$.<br>
+            • <strong>Không bất biến (Biến thiên):</strong> $y_1(t)=\cos(2t)x(t-t_0-1) \ne y(t-t_0)=\cos(2(t-t_0))x(t-t_0-1)$.<br>
+            • <strong>Ổn định BIBO:</strong> $|x(t)|\le B \implies |y(t)| = |\cos(2t)||x(t-1)| \le 1\cdot B = B < \infty$.</p>
+          </div>
+        </div>
+
+        <!-- Dạng 3 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 3 • Chương 2</span>
+            <h3 class="template-title">Tính Tích chập Rời rạc (Kẻ bảng / Cấp số nhân) &amp; Liên tục (Tìm cận $\tau$)</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Tính $y[n] = x[n]*h[n]$ hoặc $y(t) = x(t)*h(t)$.</p>
+          <p><strong>2. Thuật toán:</strong> (a) Rời rạc hữu hạn: Kẻ bảng nhân đa thức, tính $n_{\min} = n_{x,\min}+n_{h,\min}$ để đánh dấu `*`. (b) Rời rạc vô hạn: Rút hàm bậc $u[k]u[n-k]$ thành cận $0 \le k \le n$ rồi dùng tổng cấp số nhân $\sum_{k=0}^{n} r^k = \frac{1-r^{n+1}}{1-r}$. (c) Liên tục: Giải hệ bất đẳng thức từ các hàm $u(\cdot)$ để tìm cận tích phân $\tau$.</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Tính $y(t) = e^{-t}u(t) * u(t-2)$</div>
+            <p>$y(t) = \int_{-\infty}^{\infty} e^{-\tau}u(\tau)u(t-2-\tau)d\tau$. Điều kiện khác $0$: $\tau \ge 0$ và $t-2-\tau \ge 0 \iff 0 \le \tau \le t-2$ (chỉ có nghiệm khi $t \ge 2$).<br>
+            Với $t \ge 2$: $y(t) = \int_0^{t-2} e^{-\tau}d\tau = \big[-e^{-\tau}\big]_0^{t-2} = 1 - e^{-(t-2)}$. Kết luận: $\mathbf{y(t) = \big(1 - e^{-(t-2)}\big)u(t-2)}$.<br>
+            <strong>Mẹo kiểm tra:</strong> Tại $t=2$: $y(2)=0$ (liên tục); khi $t\to\infty$: $y(\infty)=1 = \int_0^\infty e^{-\tau}d\tau$. Khớp!</p>
+          </div>
+        </div>
+
+        <!-- Dạng 4 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 4 • Chương 2 &amp; 5</span>
+            <h3 class="template-title">Vẽ Sơ đồ khối Direct Form II từ PTSP &amp; Đọc ngược PTSP từ Sơ đồ khối</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Cho PTSP dạng $y[n] + \sum_{k=1}^{N} a_k y[n-k] = \sum_{m=0}^{M} b_m x[n-m]$ (hoặc $H(z)$), yêu cầu vẽ sơ đồ khối chính tắc (Direct Form II).</p>
+          <p><strong>2. Thuật toán:</strong> Chuyển tất cả $a_k y[n-k]$ sang vế phải (nhớ <strong>đổi dấu $-a_k$</strong>!). Đặt biến trung gian $w[n]$ ở trục giữa: nhánh trái hồi tiếp $w[n] = x[n] - \sum a_k w[n-k]$; nhánh phải tiến thẳng $y[n] = \sum b_m w[n-m]$. Dùng chung $\max(N,M)$ khối trễ $D$ ($z^{-1}$).</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Vẽ Direct Form II cho $y[n] - \frac{3}{4}y[n-1] + \frac{1}{8}y[n-2] = 2x[n] - x[n-1] + 3x[n-2]$</div>
+            <p>Tách $w[n]$: $w[n] = x[n] + \frac{3}{4}w[n-1] - \frac{1}{8}w[n-2]$ (hệ số hồi tiếp $+\frac{3}{4}, -\frac{1}{8}$) và $y[n] = 2w[n] - w[n-1] + 3w[n-2]$ (hệ số tiến thẳng $2, -1, 3$). Chỉ cần $2$ khối trễ $D$!</p>
+          </div>
+          <!-- SVG 5: Direct Form II Block Diagram -->
+          <figure class="figure-card" style="margin:12px 0 0;">
+            <svg viewBox="0 0 820 250" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="812" height="242" rx="10" class="svg-group-box"/>
+              <text x="20" y="25" class="svg-badge-text" fill="#4f46e5">SƠ ĐỒ KHỐI DIRECT FORM II: y[n] − (3/4)y[n−1] + (1/8)y[n−2] = 2x[n] − x[n−1] + 3x[n−2]</text>
+
+              <!-- Input x[n] to Left Summer -->
+              <text x="35" y="66" fill="#2563eb" font-size="13" font-weight="800">x[n]</text>
+              <line x1="68" y1="62" x2="178" y2="62" stroke="#2563eb" stroke-width="2.2"/>
+              <polygon points="182,62 174,58 174,66" fill="#2563eb"/>
+              <!-- Left Summer -->
+              <circle cx="198" cy="62" r="16" fill="var(--bg-card)" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="198" y="67" text-anchor="middle" fill="#2563eb" font-size="16" font-weight="800">+</text>
+
+              <!-- Spine w[n] -->
+              <line x1="214" y1="62" x2="606" y2="62" stroke="#16a34a" stroke-width="2.2"/>
+              <polygon points="610,62 602,58 602,66" fill="#16a34a"/>
+              <circle cx="410" cy="62" r="4" fill="#4f46e5"/>
+              <text x="410" y="50" text-anchor="middle" fill="#4f46e5" font-size="11.5" font-weight="800">w[n]</text>
+              <rect x="492" y="47" width="38" height="28" rx="6" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="511" y="65" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="800">2</text>
+
+              <!-- Vertical Spine with 2 Delay Blocks D -->
+              <line x1="410" y1="62" x2="410" y2="86" stroke="#4f46e5" stroke-width="2.2"/>
+              <rect x="386" y="86" width="48" height="36" rx="7" fill="var(--c-def-bg)" stroke="#4f46e5" stroke-width="2.2"/>
+              <text x="410" y="109" text-anchor="middle" fill="#4f46e5" font-size="14" font-weight="800">D</text>
+
+              <line x1="410" y1="122" x2="410" y2="162" stroke="#4f46e5" stroke-width="2.2"/>
+              <circle cx="410" cy="142" r="4" fill="#4f46e5"/>
+              <text x="444" y="136" fill="#4f46e5" font-size="10.5" font-weight="700">w[n−1]</text>
+
+              <rect x="386" y="162" width="48" height="36" rx="7" fill="var(--c-def-bg)" stroke="#4f46e5" stroke-width="2.2"/>
+              <text x="410" y="185" text-anchor="middle" fill="#4f46e5" font-size="14" font-weight="800">D</text>
+
+              <line x1="410" y1="198" x2="410" y2="220" stroke="#4f46e5" stroke-width="2.2"/>
+              <circle cx="410" cy="220" r="4" fill="#4f46e5"/>
+              <text x="444" y="214" fill="#4f46e5" font-size="10.5" font-weight="700">w[n−2]</text>
+
+              <!-- Feedback branch 1 (+3/4) -->
+              <line x1="410" y1="142" x2="198" y2="142" stroke="#ea580c" stroke-width="2.2"/>
+              <line x1="198" y1="142" x2="198" y2="82" stroke="#ea580c" stroke-width="2.2"/>
+              <polygon points="198,78 194,86 202,86" fill="#ea580c"/>
+              <rect x="275" y="128" width="54" height="28" rx="6" fill="var(--bg-card)" stroke="#ea580c" stroke-width="1.8"/>
+              <text x="302" y="146" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="800">+3/4</text>
+
+              <!-- Feedback branch 2 (-1/8) -->
+              <line x1="410" y1="220" x2="148" y2="220" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="148" y1="220" x2="148" y2="142" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="148" y1="142" x2="198" y2="142" stroke="#dc2626" stroke-width="2.2"/>
+              <rect x="275" y="206" width="54" height="28" rx="6" fill="var(--bg-card)" stroke="#dc2626" stroke-width="1.8"/>
+              <text x="302" y="224" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="800">−1/8</text>
+
+              <!-- Feedforward branch 1 (-1) -->
+              <line x1="410" y1="142" x2="626" y2="142" stroke="#16a34a" stroke-width="2.2"/>
+              <line x1="626" y1="142" x2="626" y2="82" stroke="#16a34a" stroke-width="2.2"/>
+              <polygon points="626,78 622,86 630,86" fill="#16a34a"/>
+              <rect x="492" y="128" width="44" height="28" rx="6" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="514" y="146" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="800">−1</text>
+
+              <!-- Feedforward branch 2 (+3) -->
+              <line x1="410" y1="220" x2="672" y2="220" stroke="#16a34a" stroke-width="2.2"/>
+              <line x1="672" y1="220" x2="672" y2="142" stroke="#16a34a" stroke-width="2.2"/>
+              <line x1="672" y1="142" x2="626" y2="142" stroke="#16a34a" stroke-width="2.2"/>
+              <rect x="492" y="206" width="44" height="28" rx="6" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="514" y="224" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="800">+3</text>
+
+              <!-- Right Summer & Output y[n] -->
+              <circle cx="626" cy="62" r="16" fill="var(--bg-card)" stroke="#16a34a" stroke-width="2.2"/>
+              <text x="626" y="67" text-anchor="middle" fill="#16a34a" font-size="16" font-weight="800">+</text>
+              <line x1="642" y1="62" x2="740" y2="62" stroke="#16a34a" stroke-width="2.4"/>
+              <polygon points="744,62 736,58 736,66" fill="#16a34a"/>
+              <text x="754" y="66" fill="#16a34a" font-size="13" font-weight="800">y[n]</text>
+            </svg>
+            <figcaption class="figure-caption"><strong>Hình 4.2:</strong> Sơ đồ khối Direct Form II chỉ dùng $2$ khối trễ $D$ dùng chung trục giữa $w[n]$.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Dạng 5 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 5 • Chương 3A</span>
+            <h3 class="template-title">Tìm hệ số Chuỗi Fourier (CTFS &amp; DTFS), vẽ Phổ &amp; Tính công suất Parseval</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Tín hiệu tuần hoàn dạng tổng $\cos/\sin$ hoặc chuỗi xung vuông, yêu cầu tìm $X[k]$ và $P_x$.</p>
+          <p><strong>2. Thuật toán:</strong> Tìm $T_0$ (hay $N_0$) và $\omega_0 = \frac{2\pi}{T_0}$ ($\Omega_0 = \frac{2\pi}{N_0}$). Dùng công thức Euler tách $\cos,\sin$ thành $e^{\pm jk\omega_0 t}$ rồi đồng nhất hệ số đọc ngay $X[k]$ (không cần tính tích phân!). Tính $P_x = \sum |X[k]|^2$.</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Tìm DTFS và công suất $P_x$ của $x[n] = 1 + 2\cos\!\left(\frac{\pi}{2}n\right)$</div>
+            <p>$\frac{\Omega_0}{2\pi} = \frac{1}{4} \implies N_0 = 4$. Tách Euler: $x[n] = 1 + e^{j\frac{2\pi}{4}n} + e^{-j\frac{2\pi}{4}n} \implies X[0]=1,\; X[1]=1,\; X[-1]=X[3]=1,\; X[2]=0$.<br>
+            Công suất Parseval: $P_x = |1|^2 + |1|^2 + |0|^2 + |1|^2 = \mathbf{3}$. (Kiểm tra miền thời gian: $x=\{3,1,-1,1\} \implies P_x = \frac{9+1+1+1}{4} = 3$. Khớp!)</p>
+          </div>
+        </div>
+
+        <!-- Dạng 6 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 6 • Chương 3B</span>
+            <h3 class="template-title">Tìm $H(\omega)$ từ PTVP/PTSP, Đầu ra cho Sóng sin &amp; Nhận dạng Hệ thống</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Cho PTVP/PTSP và đầu vào $A\cos(\omega_0 t+\theta)$ ($\forall t$) hoặc cho cặp $(x(t), y(t))$ yêu cầu tìm $h(t)$.</p>
+          <p><strong>2. Thuật toán:</strong> Lấy CTFT/DTFT 2 vế tìm $H(\omega) = Y(\omega)/X(\omega)$. Với sóng sin: tính $|H(\omega_0)|$ và $\angle H(\omega_0)$ (chú ý 4 góc phần tư!) rồi áp dụng $A|H(\omega_0)|\cos(\omega_0 t+\theta+\angle H(\omega_0))$. Với nhận dạng hệ thống: lấy biến đổi ngược $h(t) = \mathcal{F}^{-1}\{Y(\omega)/X(\omega)\}$.</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Cho $y'(t) + 2y(t) = 2x(t)$ và $x(t) = 5\cos(2t)$ ($\forall t$). Tìm $y(t)$</div>
+            <p>$H(j\omega) = \frac{2}{2+j\omega}$. Tại $\omega_0=2$: $H(j2) = \frac{2}{2+j2} = \frac{1}{1+j} = \frac{1}{\sqrt{2}}e^{-j\pi/4}$.<br>
+            Vậy $\mathbf{y(t) = \frac{5}{\sqrt{2}}\cos\!\left(2t - \frac{\pi}{4}\right)}$. (Mẹo: Kiểm tra biên độ giảm $\sqrt{2}$ lần tại tần số cắt $\omega_c = 2$ — đúng chuẩn mạch lọc RC bậc 1!)</p>
+          </div>
+        </div>
+
+        <!-- Dạng 7 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 7 • Chương 3B</span>
+            <h3 class="template-title">Điều chế AM-DSB-SC &amp; Định lý Lấy mẫu Nyquist–Shannon (Tính Aliasing)</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Cho tín hiệu băng gốc có $f_M$ (hoặc $\omega_M$), nhân sóng mang $\cos(\omega_c t)$ hoặc lấy mẫu ở $f_s$ (chu kỳ $T_s$).</p>
+          <p><strong>2. Thuật toán:</strong> Tính $f_{\text{Nyquist}} = 2f_M$. So sánh $f_s$ với $2f_M$: nếu $f_s < 2f_M \implies$ có Aliasing. Với thành phần $f_0 > f_s/2$, tìm $k \in \mathbb{Z}$ sao cho $f_{\text{alias}} = |f_0 - k f_s| \in [0, f_s/2]$.</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: $x(t) = \cos(2\pi\cdot 700 t)$ được lấy mẫu với $f_s = 1000\text{ Hz}$ rồi qua LPF cắt $500\text{ Hz}$</div>
+            <p>Vì $f_0 = 700\text{ Hz} > f_s/2 = 500\text{ Hz}$ $\implies$ xảy ra Aliasing! Tần số giả trong băng $[0, 500\text{ Hz}]$ là $f_{\text{alias}} = |700 - 1000| = \mathbf{300\text{ Hz}}$. Tín hiệu khôi phục bị méo thành $x_r(t) = \cos(2\pi\cdot 300 t)$.</p>
+          </div>
+        </div>
+
+        <!-- Dạng 8 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 8 • Chương 4</span>
+            <h3 class="template-title">Biến đổi Laplace Thuận/Ngược (Cực đơn đa ROC, Cực kép, Cực phức liên hợp)</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Cho $H(s)$ hoặc $X(s)$ kèm điều kiện nhân quả / ổn định / phản nhân quả, yêu cầu tìm $h(t)$ hoặc $x(t)$.</p>
+          <p><strong>2. Thuật toán:</strong> (1) Chia đa thức nếu $\deg(\text{tử}) \ge \deg(\text{mẫu})$. (2) Phân tích mẫu tìm các cực $p_i$ và tách phân thức tối giản (Heaviside / đồng nhất). (3) Dựa vào ROC: cực bên trái ROC $\to$ vế phải $e^{p_i t}u(t)$; cực bên phải ROC $\to$ vế trái $-e^{p_i t}u(-t)$.</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Tìm $h(t)$ của $H(s) = \frac{s+2}{(s+1)(s-2)}$ biết hệ ỔN ĐỊNH BIBO</div>
+            <p>Tách phân thức: $H(s) = \frac{-1/3}{s+1} + \frac{4/3}{s-2}$. Các cực: $p_1 = -1,\; p_2 = 2$.<br>
+            Vì hệ <strong>ổn định BIBO</strong>, ROC phải chứa trục ảo $\text{Re}(s)=0 \implies \mathbf{-1 < \text{Re}(s) < 2}$ (hệ 2 phía, không nhân quả!).<br>
+            • Cực $p_1=-1$ ở bên trái ROC $\to -\frac{1}{3}e^{-t}u(t)$. • Cực $p_2=2$ ở bên phải ROC $\to -\frac{4}{3}e^{2t}u(-t)$.<br>
+            Kết luận: $\mathbf{h(t) = -\frac{1}{3}e^{-t}u(t) - \frac{4}{3}e^{2t}u(-t)}$.</p>
+          </div>
+          <!-- SVG 6: Pole-Zero & ROC map for H(s) = (s+2)/((s+1)(s-2)) -->
+          <figure class="figure-card" style="margin:12px 0 0;">
+            <svg viewBox="0 0 820 220" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="812" height="212" rx="10" class="svg-group-box"/>
+              <text x="20" y="25" class="svg-badge-text" fill="#16a34a">BẢN ĐỒ CỰC–KHÔNG &amp; 3 MIỀN ROC CỦA H(s) = (s + 2) / [(s + 1)(s − 2)]</text>
+              <!-- Shaded Middle Strip ROC (-1 < Re(s) < 2) -->
+              <rect x="270" y="42" width="180" height="156" fill="#16a34a" fill-opacity="0.16"/>
+              <!-- Axes -->
+              <line x1="90" y1="120" x2="560" y2="120" class="svg-axis"/><polygon points="564,120 556,116 556,124" class="svg-axis-arrow"/>
+              <line x1="330" y1="202" x2="330" y2="42" stroke="#ea580c" stroke-width="2.8"/><polygon points="330,38 326,46 334,46" fill="#ea580c"/>
+              <text x="564" y="136" text-anchor="end" class="svg-axis-label">Re(s)</text>
+              <text x="338" y="52" fill="#ea580c" font-size="11" font-weight="800">jω (Chứa trong ROC!)</text>
+              <!-- Dashed ROC borders at -1 and +2 -->
+              <line x1="270" y1="42" x2="270" y2="198" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <line x1="450" y1="42" x2="450" y2="198" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <!-- Zero at -2 (x=210) -->
+              <circle cx="210" cy="120" r="6" fill="var(--bg-card)" stroke="#2563eb" stroke-width="2.6"/>
+              <text x="210" y="142" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">−2 (o)</text>
+              <!-- Pole at -1 (x=270) -->
+              <line x1="264" y1="114" x2="276" y2="126" stroke="#dc2626" stroke-width="2.8"/>
+              <line x1="276" y1="114" x2="264" y2="126" stroke="#dc2626" stroke-width="2.8"/>
+              <text x="270" y="142" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">−1 (×)</text>
+              <!-- Pole at +2 (x=450) -->
+              <line x1="444" y1="114" x2="456" y2="126" stroke="#dc2626" stroke-width="2.8"/>
+              <line x1="456" y1="114" x2="444" y2="126" stroke="#dc2626" stroke-width="2.8"/>
+              <text x="450" y="142" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">+2 (×)</text>
+              <text x="390" y="92" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="800">ROC ỔN ĐỊNH</text>
+              <text x="390" y="107" text-anchor="middle" fill="#15803d" font-size="10.5">−1 &lt; Re(s) &lt; 2</text>
+
+              <!-- Right Legend Box for 3 ROCs -->
+              <rect x="580" y="48" width="222" height="144" rx="8" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+              <text x="592" y="70" fill="var(--text-main)" font-size="11.5" font-weight="800">3 Miền ROC có thể có:</text>
+              <text x="592" y="94" fill="#15803d" font-size="11" font-weight="700">1. −1 &lt; Re(s) &lt; 2: Ổn định, 2 phía</text>
+              <text x="592" y="118" fill="#dc2626" font-size="11" font-weight="700">2. Re(s) &gt; 2: Nhân quả, KHÔNG ổn</text>
+              <text x="592" y="142" fill="#2563eb" font-size="11" font-weight="700">3. Re(s) &lt; −1: Phản nhân quả</text>
+              <text x="592" y="172" fill="var(--text-muted)" font-size="10">Cực không bao giờ thuộc ROC!</text>
+            </svg>
+            <figcaption class="figure-caption"><strong>Hình 4.3:</strong> Bản đồ cực–không và miền hội tụ ROC dải giữa ổn định BIBO của $H(s)=\frac{s+2}{(s+1)(s-2)}$.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Dạng 9 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 9 • Chương 5</span>
+            <h3 class="template-title">Biến đổi Z Thuận/Ngược &amp; Ổn định hóa Hệ thống bằng Phản hồi âm</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Tìm $x[n] = \mathcal{Z}^{-1}\{X(z)\}$ theo $z^{-1}$ hoặc tìm hệ số khuếch đại phản hồi $K$ để hệ kín $H_{\text{cl}}(z)$ ổn định.</p>
+          <p><strong>2. Thuật toán:</strong> Luôn tách phân thức theo biến $z^{-1}$ (hoặc tách $X(z)/z$ theo $z$). Nếu có $z^{-k}$ trên tử, tách riêng rồi dùng dịch thời gian $n \to n-k$. Với phản hồi âm: tính $H_{\text{cl}}(z) = \frac{H(z)}{1 + K H(z)}$, giải bất đẳng thức mọi cực $|p_i(K)| < 1$.</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Hệ hở không ổn định $H(z) = \frac{1}{1 - 1.5z^{-1}}$ (cực $z=1.5$). Tìm $K$ phản hồi âm để hệ kín ổn định</div>
+            <p>$H_{\text{cl}}(z) = \dfrac{H(z)}{1 + K H(z)} = \dfrac{1}{1 - 1.5z^{-1} + K} = \dfrac{\frac{1}{1+K}}{1 - \frac{1.5}{1+K}z^{-1}}$.<br>
+            Cực hệ kín: $p = \frac{1.5}{1+K}$. Để hệ nhân quả ổn định BIBO: $|p| < 1 \iff |1+K| > 1.5 \iff \mathbf{K > 0.5}$ hoặc $\mathbf{K < -2.5}$.</p>
+          </div>
+        </div>
+
+        <!-- Dạng 10 -->
+        <div class="template-card">
+          <div class="template-head">
+            <span class="template-badge">Dạng 10 • Chương 4 &amp; 5</span>
+            <h3 class="template-title">Giải PTVP / PTSP có Điều kiện đầu khác $0$ bằng $\mathcal{L}^+$ / $\mathcal{Z}^+$</h3>
+          </div>
+          <p><strong>1. Dấu hiệu:</strong> Cho PTVP kèm $y(0^-), y'(0^-)$ hoặc PTSP kèm $y[-1], y[-2]$ và đầu vào nhân quả $x(t), x[n]$.</p>
+          <p><strong>2. Thuật toán:</strong> Áp dụng công thức đạo hàm/dịch một phía (Mục 2 – Bảng C2). Gom riêng $Y^+(s) = Y_{zi}^+(s) + Y_{zs}^+(s)$ (hoặc $Y^+(z)$). Biến đổi ngược từng phần. <strong>Bắt buộc kiểm tra lại</strong> $y[0], y[1]$ bằng cách thế trực tiếp vào PTSP!</p>
+          <div class="callout callout-example">
+            <div class="callout-title">✅ Ví dụ mẫu: Giải $y[n] - \frac{1}{2}y[n-1] = u[n]$ với $y[-1] = 4$</div>
+            <p>Lấy $\mathcal{Z}^+$: $Y^+(z) - \frac{1}{2}\big(4 + z^{-1}Y^+(z)\big) = \frac{1}{1-z^{-1}} \implies \left(1-\frac{1}{2}z^{-1}\right)Y^+(z) = 2 + \frac{1}{1-z^{-1}}$.<br>
+            • $Y_{zi}^+(z) = \frac{2}{1-\frac{1}{2}z^{-1}} \implies y_{zi}[n] = 2\left(\frac{1}{2}\right)^n u[n]$.<br>
+            • $Y_{zs}^+(z) = \frac{1}{(1-\frac{1}{2}z^{-1})(1-z^{-1})} = \frac{2}{1-z^{-1}} - \frac{1}{1-\frac{1}{2}z^{-1}} \implies y_{zs}[n] = \left[2 - \left(\frac{1}{2}\right)^n\right]u[n]$.<br>
+            • <strong>Tổng:</strong> $\mathbf{y[n] = \left[2 + \left(\frac{1}{2}\right)^n\right]u[n]}$. (Kiểm tra: $y[0] = 3 = \frac{1}{2}(4)+1$; $y[1] = 2.5 = \frac{1}{2}(3)+1$. Chuẩn xác!)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 5: BỘ 15 CÂU TRẮC NGHIỆM NHANH "CHỐNG BẪY LÝ THUYẾT" -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-5">
+        <h2 class="sec-heading"><span class="sec-num">5</span>Bộ 15 Câu Trắc nghiệm Nhanh "Chống Bẫy Lý thuyết" (Tương tác)</h2>
+
+        <p>
+          15 câu hỏi phủ đều 5 chương (3 câu/chương), đánh thẳng vào các lỗi sai kinh điển nhất trong phòng thi. Chọn đáp án để xem chấm điểm tức thì và lời giải thích chuẩn KaTeX.
+        </p>
+
+        <div class="quiz-panel" id="quizPanel">
+          <div class="quiz-scorebar">
+            <span class="quiz-score-text" id="quizScoreText">📊 Điểm hiện tại: 0 / 15 (Đã trả lời: 0/15)</span>
+            <button type="button" class="quiz-reset-btn" id="quizResetBtn">🔄 Làm lại toàn bộ 15 câu</button>
+          </div>
+          <div id="quizContainer"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 6: ĐỀ THI THỬ CUỐI KỲ TỰ LUẬN 90 PHÚT (THANG ĐIỂM 10) -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-6">
+        <h2 class="sec-heading"><span class="sec-num">6</span>Đề Thi Thử Cuối Kỳ Tự Luận 90 Phút (Chuẩn Cấu trúc – Thang điểm 10)</h2>
+
+        <!-- Interactive 90-Min Timer & Self-Grading Bar -->
+        <div class="exam-timer-bar" id="examTimerBar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-weight:800; font-size:14px;">⏱️ Đồng hồ thi thử:</span>
+            <span class="timer-display" id="examTimerDisplay">90:00</span>
+          </div>
+          <div class="exam-btn-group">
+            <button type="button" class="exam-btn primary" id="timerStartBtn">▶ Bắt đầu</button>
+            <button type="button" class="exam-btn" id="timerPauseBtn">⏸ Tạm dừng</button>
+            <button type="button" class="exam-btn" id="timerResetBtn">↺ Đặt lại 90:00</button>
+            <button type="button" class="exam-btn" id="toggleAllSolBtn">👁️ Hiện tất cả đáp án</button>
+          </div>
+          <span class="grade-summary-pill" id="totalGradePill">🎯 Tự chấm: 0.00 / 10.00 điểm</span>
+        </div>
+
+        <!-- CÂU 1 (2.0 điểm) -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Câu 1 (2.0 điểm)</span>
+            <span class="ex-tag">Chương 1 &amp; 2 • Biến đổi tín hiệu, Tính chất hệ thống &amp; Tích chập rời rạc</span>
+          </div>
+          <p>
+            <strong>(a) [0.75 điểm]</strong> Cho tín hiệu liên tục hình thang:
+            $$x(t) = \begin{cases} t + 1, & -1 \le t < 0 \\ 1, & 0 \le t < 2 \\ 3 - t, & 2 \le t \le 3 \\ 0, & \text{khác} \end{cases}$$
+            Hãy xác định đồ thị (các đỉnh gãy) của tín hiệu $y(t) = x(2t - 1)$ và tính năng lượng $E_x$ của $x(t)$.<br>
+            <strong>(b) [0.75 điểm]</strong> Khảo sát tính tuyến tính, bất biến thời gian, nhân quả và ổn định BIBO của hệ thống rời rạc $y[n] = n\,x[n] + x[n - 1]$.<br>
+            <strong>(c) [0.50 điểm]</strong> Tính tích chập rời rạc $y[n] = \{1,\; -2^*,\; 3\} * \{2^*,\; 1,\; -1\}$ (có xác định rõ gốc $n=0$ bằng dấu `*`).
+          </p>
+          <button type="button" class="sol-toggle-btn" data-target="exam-sol-1">👁️ Xem đáp án &amp; Barem Câu 1</button>
+          <div class="solution-box" id="exam-sol-1">
+            <ul>
+              <li><strong>(a) Biến đổi $y(t)=x(2t-1)$ &amp; Tính $E_x$ [0.75đ]:</strong>
+                <ul>
+                  <li>Các điểm gãy của $x(\tau)$: $\tau \in \{-1, 0, 2, 3\}$ ứng với biên độ $(0, 1, 1, 0)$.</li>
+                  <li>Giải $2t - 1 = \tau \implies t = \frac{\tau + 1}{2}$ (tức dịch phải $1$ rồi nén $2$ lần) $\implies$ Các điểm gãy của $y(t) = x(2t-1)$ là:
+                    $$t \in \{0,\; 0.5,\; 1.5,\; 2\} \quad \text{với giá trị lần lượt } (0,\; 1,\; 1,\; 0).$$
+                  </li>
+                  <li>Năng lượng của $x(t)$:
+                    $$E_x = \int_{-1}^{0}(t+1)^2 dt + \int_{0}^{2} 1^2 dt + \int_{2}^{3}(3-t)^2 dt = \frac{1}{3} + 2 + \frac{1}{3} = \mathbf{\frac{8}{3}}.$$
+                  </li>
+                </ul>
+              </li>
+              <li><strong>(b) Khảo sát hệ $y[n] = n\,x[n] + x[n-1]$ [0.75đ]:</strong>
+                <ul>
+                  <li><strong>Tuyến tính:</strong> $\mathcal{T}\{ax_1+bx_2\} = n(ax_1[n]+bx_2[n]) + (ax_1[n-1]+bx_2[n-1]) = ay_1[n]+by_2[n] \implies$ <strong>Tuyến tính</strong>.</li>
+                  <li><strong>Bất biến thời gian:</strong> $y_1[n] = \mathcal{T}\{x[n-n_0]\} = n\,x[n-n_0] + x[n-n_0-1] \ne y[n-n_0] = (n-n_0)x[n-n_0] + x[n-n_0-1] \implies$ <strong>Không bất biến (Biến thiên)</strong>.</li>
+                  <li><strong>Nhân quả:</strong> $y[n]$ chỉ phụ thuộc $x[n]$ và $x[n-1]$ $\implies$ <strong>Nhân quả</strong>.</li>
+                  <li><strong>Ổn định BIBO:</strong> Chọn đầu vào bị chặn $x[n] = u[n]$ ($|x[n]|\le 1$). Với $n \ge 1$, $y[n] = n + 1 \to \infty$ khi $n\to\infty \implies$ <strong>KHÔNG ổn định BIBO</strong>.</li>
+                </ul>
+              </li>
+              <li><strong>(c) Tích chập rời rạc [0.50đ]:</strong>
+                <ul>
+                  <li>$x[n] = \{1, -2^*, 3\}$ ($n \in [-1, 1]$), $h[n] = \{2^*, 1, -1\}$ ($n \in [0, 2]$). Chiều dài $L_y = 3+3-1 = 5$, chỉ số từ $n_{\min} = -1+0 = -1$ đến $n_{\max} = 1+2 = 3$.</li>
+                  <li>Nhân đa thức $(1 - 2D + 3D^2)(2 + D - D^2) = 2 - 3D + 3D^2 + 5D^3 - 3D^4$.</li>
+                  <li>Kết luận: $\mathbf{y[n] = \{2,\; -3^*,\; 3,\; 5,\; -3\}}$ (Kiểm tra tổng: $\sum x \cdot \sum h = 2 \times 2 = 4 = 2-3+3+5-3$. Khớp!).</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="barem-row">
+              <span><strong>Barem Câu 1 (Tối đa 2.00đ):</strong> (a) 0.75đ • (b) 0.75đ • (c) 0.50đ</span>
+              <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="2.0" min="0" max="2.0" step="0.25" value="0" /> / 2.00</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU 2 (2.5 điểm) -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Câu 2 (2.5 điểm)</span>
+            <span class="ex-tag">Chương 3A &amp; 3B • CTFS &amp; Parseval, Đáp ứng tần số $H(j\omega)$ &amp; Lấy mẫu Aliasing</span>
+          </div>
+          <p>
+            <strong>(a) [1.00 điểm]</strong> Khai triển Chuỗi Fourier (CTFS) tìm các hệ số $X[k]$ cho tín hiệu tuần hoàn $x(t) = 2 + 4\cos(\pi t) - 2\sin(2\pi t)$ và tính công suất trung bình $P_x$ bằng Định lý Parseval.<br>
+            <strong>(b) [0.75 điểm]</strong> Cho hệ LTI liên tục mô tả bởi phương trình vi phân $\dfrac{dy(t)}{dt} + 3y(t) = 3x(t)$. Tìm đáp ứng tần số $H(j\omega)$ và đầu ra $y(t)$ khi đầu vào là $x(t) = 2 + 4\cos(3t)$ ($\forall t \in \mathbb{R}$).<br>
+            <strong>(c) [0.75 điểm]</strong> Một tín hiệu băng gốc có tần số cực đại $f_M = 4\text{ kHz}$ được lấy mẫu ở tần số $f_s = 6\text{ kHz}$. Hỏi có xảy ra hiện tượng chồng phổ (Aliasing) không? Xác định tần số giả (aliasing frequency) của thành phần tín hiệu $3.5\text{ kHz}$ sau khi lọc thông thấp lý tưởng cắt ở $f_s/2$.
+          </p>
+          <button type="button" class="sol-toggle-btn" data-target="exam-sol-2">👁️ Xem đáp án &amp; Barem Câu 2</button>
+          <div class="solution-box" id="exam-sol-2">
+            <ul>
+              <li><strong>(a) CTFS &amp; Parseval [1.00đ]:</strong>
+                <ul>
+                  <li>Chu kỳ: $T_1 = \frac{2\pi}{\pi} = 2\text{ s}$, $T_2 = \frac{2\pi}{2\pi} = 1\text{ s} \implies T_0 = \text{LCM}(2,1) = 2\text{ s}$, $\omega_0 = \pi\text{ rad/s}$.</li>
+                  <li>Dùng Euler:
+                    $$x(t) = 2 + 2e^{j\pi t} + 2e^{-j\pi t} - 2\frac{e^{j2\pi t} - e^{-j2\pi t}}{2j} = 2 + 2e^{j\pi t} + 2e^{-j\pi t} + j e^{j2\pi t} - j e^{-j2\pi t}.$$
+                  </li>
+                  <li>Hệ số CTFS: $\mathbf{X[0]=2,\; X[1]=X[-1]=2,\; X[2]=j,\; X[-2]=-j}$ (các $X[k]=0$ với $|k|>2$).</li>
+                  <li>Công suất Parseval: $P_x = \sum |X[k]|^2 = |2|^2 + |2|^2 + |2|^2 + |j|^2 + |-j|^2 = 4+4+4+1+1 = \mathbf{14\text{ W}}$.</li>
+                </ul>
+              </li>
+              <li><strong>(b) Đáp ứng tần số &amp; Đầu ra sóng sin [0.75đ]:</strong>
+                <ul>
+                  <li>Lấy CTFT 2 vế: $(j\omega + 3)Y(j\omega) = 3X(j\omega) \implies \mathbf{H(j\omega) = \dfrac{3}{3 + j\omega}}$ (hệ ổn định do cực $s=-3<0$).</li>
+                  <li>Thành phần DC ($\omega=0$): $H(j0) = 1 \implies y_1(t) = 2\cdot 1 = 2$.</li>
+                  <li>Thành phần $\omega_0 = 3$: $H(j3) = \frac{3}{3+j3} = \frac{1}{1+j} = \frac{1}{\sqrt{2}}e^{-j\pi/4} \implies y_2(t) = \frac{4}{\sqrt{2}}\cos\!\left(3t - \frac{\pi}{4}\right) = 2\sqrt{2}\cos\!\left(3t - \frac{\pi}{4}\right)$.</li>
+                  <li>Kết luận: $\mathbf{y(t) = 2 + 2\sqrt{2}\cos\!\left(3t - \frac{\pi}{4}\right)}$.</li>
+                </ul>
+              </li>
+              <li><strong>(c) Lấy mẫu &amp; Aliasing [0.75đ]:</strong>
+                <ul>
+                  <li>Tần số Nyquist yêu cầu: $f_{\text{Nyquist}} = 2f_M = 2\times 4 = 8\text{ kHz}$. Vì $f_s = 6\text{ kHz} < 8\text{ kHz} \implies$ <strong>CÓ xảy ra Aliasing</strong>.</li>
+                  <li>Thành phần $f_0 = 3.5\text{ kHz} > f_s/2 = 3\text{ kHz}$ bị gập phổ vào băng cơ sở $[0, 3\text{ kHz}]$ tại tần số giả:
+                    $$f_{\text{alias}} = |f_0 - f_s| = |3.5 - 6| = \mathbf{2.5\text{ kHz}}.$$
+                  </li>
+                </ul>
+              </li>
+            </ul>
+            <div class="barem-row">
+              <span><strong>Barem Câu 2 (Tối đa 2.50đ):</strong> (a) 1.00đ • (b) 0.75đ • (c) 0.75đ</span>
+              <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="2.5" min="0" max="2.5" step="0.25" value="0" /> / 2.50</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU 3 (2.75 điểm) -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Câu 3 (2.75 điểm)</span>
+            <span class="ex-tag">Chương 4 • Biến đổi Laplace, Cực kép &amp; Bẫy Tín hiệu Hai phía</span>
+          </div>
+          <p>
+            Cho hệ thống LTI liên tục <strong>nhân quả</strong> có hàm truyền:
+            $$H(s) = \frac{s + 3}{s^2 + 3s + 2}$$
+            <strong>(a) [0.50 điểm]</strong> Tìm điểm không, điểm cực, miền hội tụ ROC và xét tính ổn định BIBO của hệ thống.<br>
+            <strong>(b) [0.75 điểm]</strong> Viết phương trình vi phân liên hệ $x(t), y(t)$ và tìm đáp ứng xung $h(t)$.<br>
+            <strong>(c) [0.75 điểm]</strong> Tìm đáp ứng đầu ra $y(t)$ khi đầu vào là $x(t) = e^{-t}u(t)$ (hệ ở trạng thái nghỉ ban đầu).<br>
+            <strong>(d) [0.75 điểm]</strong> Tìm đáp ứng đầu ra $y(t)$ khi đầu vào là $x(t) = 2\cos(t) - 3$ ($\forall t \in \mathbb{R}$).
+          </p>
+          <button type="button" class="sol-toggle-btn" data-target="exam-sol-3">👁️ Xem đáp án &amp; Barem Câu 3</button>
+          <div class="solution-box" id="exam-sol-3">
+            <ul>
+              <li><strong>(a) Cực–không, ROC &amp; Ổn định [0.50đ]:</strong>
+                $H(s) = \dfrac{s+3}{(s+1)(s+2)} \implies$ Điểm không: $z_1 = -3$; Điểm cực: $p_1 = -1,\; p_2 = -2$.<br>
+                Vì hệ nhân quả: $\mathbf{\text{ROC}: \text{Re}(s) > -1}$. Do ROC chứa trục ảo $\text{Re}(s)=0$ (mọi cực có $\text{Re}(p) < 0$) $\implies$ <strong>Hệ ỔN ĐỊNH BIBO</strong>.
+              </li>
+              <li><strong>(b) PTVP &amp; Đáp ứng xung $h(t)$ [0.75đ]:</strong>
+                <ul>
+                  <li>PTVP: $(s^2+3s+2)Y(s)=(s+3)X(s) \implies \mathbf{\dfrac{d^2y(t)}{dt^2} + 3\dfrac{dy(t)}{dt} + 2y(t) = \dfrac{dx(t)}{dt} + 3x(t)}$.</li>
+                  <li>Tách phân thức: $H(s) = \dfrac{2}{s+1} - \dfrac{1}{s+2}$ ($\text{Re}(s)>-1$) $\implies \mathbf{h(t) = \left(2e^{-t} - e^{-2t}\right)u(t)}$.</li>
+                </ul>
+              </li>
+              <li><strong>(c) Đầu vào $x(t) = e^{-t}u(t)$ (rơi vào cực kép $s=-1$) [0.75đ]:</strong>
+                $$X(s) = \frac{1}{s+1}\;(\text{Re}(s)>-1) \implies Y(s) = H(s)X(s) = \frac{s+3}{(s+1)^2(s+2)} = \frac{2}{(s+1)^2} - \frac{1}{s+1} + \frac{1}{s+2}$$
+                Biến đổi Laplace ngược với $\text{Re}(s) > -1$:
+                $$\mathbf{y(t) = \left(2t\,e^{-t} - e^{-t} + e^{-2t}\right)u(t)}.$$
+              </li>
+              <li><strong>(d) Đầu vào $x(t) = 2\cos(t) - 3$ ($\forall t \in \mathbb{R}$) [0.75đ]:</strong>
+                Vì $x(t)$ chạy hai phía (không có $u(t)$) và hệ ổn định, ta dùng <strong>Đáp ứng tần số</strong> $H(j\omega) = \dfrac{3+j\omega}{(2-\omega^2)+j3\omega}$:
+                <ul>
+                  <li>Với DC $-3$ ($\omega=0$): $H(j0) = \frac{3}{2} \implies y_{\text{DC}}(t) = -3\cdot\frac{3}{2} = -\frac{9}{2}$.</li>
+                  <li>Với $2\cos(t)$ ($\omega=1$): $H(j1) = \dfrac{3+j}{1+3j} = \dfrac{(3+j)(1-3j)}{10} = 0.6 - 0.8j \implies |H(j1)| = 1,\; \angle H(j1) = -\arctan\!\left(\frac{4}{3}\right)$.</li>
+                  <li>Kết luận: $\mathbf{y(t) = -\dfrac{9}{2} + 2\cos\!\left(t - \arctan\frac{4}{3}\right)}$.</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="barem-row">
+              <span><strong>Barem Câu 3 (Tối đa 2.75đ):</strong> (a) 0.50đ • (b) 0.75đ • (c) 0.75đ • (d) 0.75đ</span>
+              <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="2.75" min="0" max="2.75" step="0.25" value="0" /> / 2.75</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU 4 (2.75 điểm) -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Câu 4 (2.75 điểm)</span>
+            <span class="ex-tag">Chương 5 • Biến đổi Z, Sơ đồ khối Direct Form II &amp; Giải PTSP ĐK đầu ($\mathcal{Z}^+$)</span>
+          </div>
+          <p>
+            Cho hệ thống LTI rời rạc <strong>nhân quả</strong> mô tả bởi phương trình sai phân:
+            $$y[n] - \frac{5}{6}y[n - 1] + \frac{1}{6}y[n - 2] = x[n] + 2x[n - 1]$$
+            <strong>(a) [0.50 điểm]</strong> Tìm hàm truyền $H(z)$, các điểm cực/không, miền hội tụ ROC và xét tính ổn định BIBO.<br>
+            <strong>(b) [0.50 điểm]</strong> Vẽ sơ đồ khối thực hiện hệ thống theo dạng chính tắc <strong>Direct Form II</strong>.<br>
+            <strong>(c) [0.75 điểm]</strong> Tìm đáp ứng xung $h[n]$ của hệ thống.<br>
+            <strong>(d) [1.00 điểm]</strong> Giải tìm đáp ứng toàn phần $y[n]$ ($n \ge 0$) khi hệ có điều kiện đầu $y[-1] = 6,\; y[-2] = 0$ và đầu vào $x[n] = \left(\frac{1}{2}\right)^n u[n]$ bằng <strong>Biến đổi Z một phía</strong> (chỉ rõ $y_{zi}[n], y_{zs}[n]$ và kiểm chứng lại $y[0]$ bằng thế trực tiếp vào PTSP!).
+          </p>
+          <button type="button" class="sol-toggle-btn" data-target="exam-sol-4">👁️ Xem đáp án &amp; Barem Câu 4</button>
+          <div class="solution-box" id="exam-sol-4">
+            <ul>
+              <li><strong>(a) Hàm truyền $H(z)$, Cực–không, ROC &amp; Ổn định [0.50đ]:</strong>
+                $$H(z) = \frac{1 + 2z^{-1}}{1 - \frac{5}{6}z^{-1} + \frac{1}{6}z^{-2}} = \frac{1 + 2z^{-1}}{\left(1 - \frac{1}{2}z^{-1}\right)\left(1 - \frac{1}{3}z^{-1}\right)} = \frac{z(z+2)}{\left(z-\frac{1}{2}\right)\left(z-\frac{1}{3}\right)}$$
+                Điểm không: $z=0,\; z=-2$. Điểm cực: $p_1 = \frac{1}{2},\; p_2 = \frac{1}{3}$.<br>
+                Vì hệ nhân quả: $\mathbf{\text{ROC}: |z| > \frac{1}{2}}$. Do ROC chứa $|z|=1$ (mọi cực $|p_i| < 1$) $\implies$ <strong>Hệ ỔN ĐỊNH BIBO</strong>.
+              </li>
+              <li><strong>(b) Sơ đồ khối Direct Form II [0.50đ]:</strong>
+                Đặt trục giữa $w[n]$: hồi tiếp $w[n] = x[n] + \frac{5}{6}w[n-1] - \frac{1}{6}w[n-2]$; tiến thẳng $y[n] = w[n] + 2w[n-1]$.
+                <!-- SVG 7: Direct Form II for Mock Exam Q4b -->
+                <figure class="figure-card" style="margin:10px 0;">
+                  <svg viewBox="0 0 760 220" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="752" height="212" rx="9" class="svg-group-box"/>
+                    <text x="18" y="23" class="svg-badge-text" fill="#16a34a">DIRECT FORM II: w[n] = x[n] + (5/6)w[n−1] − (1/6)w[n−2]; y[n] = w[n] + 2w[n−1]</text>
+                    <text x="32" y="60" fill="#2563eb" font-size="12.5" font-weight="800">x[n]</text>
+                    <line x1="64" y1="56" x2="164" y2="56" stroke="#2563eb" stroke-width="2.2"/><polygon points="168,56 160,52 160,60" fill="#2563eb"/>
+                    <circle cx="182" cy="56" r="14" fill="var(--bg-card)" stroke="#2563eb" stroke-width="2"/><text x="182" y="61" text-anchor="middle" fill="#2563eb" font-size="15" font-weight="800">+</text>
+                    <line x1="196" y1="56" x2="554" y2="56" stroke="#16a34a" stroke-width="2.2"/><polygon points="558,56 550,52 550,60" fill="#16a34a"/>
+                    <circle cx="380" cy="56" r="3.8" fill="#4f46e5"/><text x="380" y="45" text-anchor="middle" fill="#4f46e5" font-size="11" font-weight="800">w[n]</text>
+                    <rect x="454" y="43" width="32" height="24" rx="5" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.6"/><text x="470" y="59" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="800">1</text>
+                    <!-- Delay 1 -->
+                    <line x1="380" y1="56" x2="380" y2="78" stroke="#4f46e5" stroke-width="2"/>
+                    <rect x="358" y="78" width="44" height="32" rx="6" fill="var(--c-def-bg)" stroke="#4f46e5" stroke-width="2"/><text x="380" y="99" text-anchor="middle" fill="#4f46e5" font-size="13" font-weight="800">D</text>
+                    <line x1="380" y1="110" x2="380" y2="146" stroke="#4f46e5" stroke-width="2"/>
+                    <circle cx="380" cy="128" r="3.8" fill="#4f46e5"/>
+                    <!-- Delay 2 -->
+                    <rect x="358" y="146" width="44" height="32" rx="6" fill="var(--c-def-bg)" stroke="#4f46e5" stroke-width="2"/><text x="380" y="167" text-anchor="middle" fill="#4f46e5" font-size="13" font-weight="800">D</text>
+                    <line x1="380" y1="178" x2="380" y2="198" stroke="#4f46e5" stroke-width="2"/>
+                    <!-- Feedback +5/6 and -1/6 -->
+                    <line x1="380" y1="128" x2="182" y2="128" stroke="#ea580c" stroke-width="2"/><line x1="182" y1="128" x2="182" y2="74" stroke="#ea580c" stroke-width="2"/><polygon points="182,70 178,78 186,78" fill="#ea580c"/>
+                    <rect x="252" y="115" width="52" height="25" rx="5" fill="var(--bg-card)" stroke="#ea580c" stroke-width="1.6"/><text x="278" y="131" text-anchor="middle" fill="#ea580c" font-size="11.5" font-weight="800">+5/6</text>
+                    <line x1="380" y1="198" x2="138" y2="198" stroke="#dc2626" stroke-width="2"/><line x1="138" y1="198" x2="138" y2="128" stroke="#dc2626" stroke-width="2"/><line x1="138" y1="128" x2="182" y2="128" stroke="#dc2626" stroke-width="2"/>
+                    <rect x="252" y="185" width="52" height="25" rx="5" fill="var(--bg-card)" stroke="#dc2626" stroke-width="1.6"/><text x="278" y="201" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="800">−1/6</text>
+                    <!-- Feedforward +2 -->
+                    <line x1="380" y1="128" x2="572" y2="128" stroke="#16a34a" stroke-width="2"/><line x1="572" y1="128" x2="572" y2="74" stroke="#16a34a" stroke-width="2"/><polygon points="572,70 568,78 576,78" fill="#16a34a"/>
+                    <rect x="454" y="115" width="38" height="25" rx="5" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.6"/><text x="473" y="131" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="800">+2</text>
+                    <!-- Output Summer -->
+                    <circle cx="572" cy="56" r="14" fill="var(--bg-card)" stroke="#16a34a" stroke-width="2"/><text x="572" y="61" text-anchor="middle" fill="#16a34a" font-size="15" font-weight="800">+</text>
+                    <line x1="586" y1="56" x2="682" y2="56" stroke="#16a34a" stroke-width="2.2"/><polygon points="686,56 678,52 678,60" fill="#16a34a"/>
+                    <text x="694" y="60" fill="#16a34a" font-size="12.5" font-weight="800">y[n]</text>
+                  </svg>
+                </figure>
+              </li>
+              <li><strong>(c) Đáp ứng xung $h[n]$ [0.75đ]:</strong>
+                $$H(z) = \frac{15}{1 - \frac{1}{2}z^{-1}} - \frac{14}{1 - \frac{1}{3}z^{-1}}\;\left(|z|>\frac{1}{2}\right) \implies \mathbf{h[n] = \left[15\left(\frac{1}{2}\right)^n - 14\left(\frac{1}{3}\right)^n\right]u[n]}.$$
+              </li>
+              <li><strong>(d) Giải PTSP bằng Biến đổi Z một phía ($\mathcal{Z}^+$) [1.00đ]:</strong>
+                <ul>
+                  <li>Lấy $\mathcal{Z}^+$ hai vế với $y[-1]=6, y[-2]=0, x[-1]=0$ và $X^+(z) = \frac{1}{1-\frac{1}{2}z^{-1}}$:
+                    $$Y^+(z) - \frac{5}{6}\big(6 + z^{-1}Y^+(z)\big) + \frac{1}{6}\big(0 + 6z^{-1} + z^{-2}Y^+(z)\big) = \frac{1+2z^{-1}}{1-\frac{1}{2}z^{-1}}$$
+                    $$\left(1-\frac{1}{2}z^{-1}\right)\left(1-\frac{1}{3}z^{-1}\right)Y^+(z) = (5 - z^{-1}) + \frac{1+2z^{-1}}{1-\frac{1}{2}z^{-1}}$$
+                  </li>
+                  <li><strong>Đáp ứng không đầu vào ($y_{zi}$):</strong>
+                    $$Y_{zi}^+(z) = \frac{5-z^{-1}}{\left(1-\frac{1}{2}z^{-1}\right)\left(1-\frac{1}{3}z^{-1}\right)} = \frac{9}{1-\frac{1}{2}z^{-1}} - \frac{4}{1-\frac{1}{3}z^{-1}} \implies \mathbf{y_{zi}[n] = \left[9\left(\frac{1}{2}\right)^n - 4\left(\frac{1}{3}\right)^n\right]u[n]}.$$
+                  </li>
+                  <li><strong>Đáp ứng trạng thái nghỉ ($y_{zs}$):</strong>
+                    $$Y_{zs}^+(z) = \frac{1+2z^{-1}}{\left(1-\frac{1}{2}z^{-1}\right)^2\left(1-\frac{1}{3}z^{-1}\right)} = \frac{15}{\left(1-\frac{1}{2}z^{-1}\right)^2} - \frac{42}{1-\frac{1}{2}z^{-1}} + \frac{28}{1-\frac{1}{3}z^{-1}}$$
+                    Dùng $\frac{1}{(1-az^{-1})^2} \leftrightarrow (n+1)a^n u[n]$:
+                    $$\mathbf{y_{zs}[n] = \left[(15n - 27)\left(\frac{1}{2}\right)^n + 28\left(\frac{1}{3}\right)^n\right]u[n]}.$$
+                  </li>
+                  <li><strong>Đáp ứng toàn phần:</strong>
+                    $$\mathbf{y[n] = y_{zi}[n] + y_{zs}[n] = \left[(15n - 18)\left(\frac{1}{2}\right)^n + 24\left(\frac{1}{3}\right)^n\right]u[n]}.$$
+                  </li>
+                  <li><strong>Kiểm chứng trực tiếp:</strong> Từ công thức: $y[0] = -18 + 24 = 6$; $y[1] = -\frac{3}{2} + 8 = 6.5$. Từ PTSP: $y[0] = \frac{5}{6}(6) - 0 + 1 + 0 = 6$; $y[1] = \frac{5}{6}(6) - \frac{1}{6}(6) + \frac{1}{2} + 2(1) = 6.5$. <strong>Khớp 100%!</strong></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="barem-row">
+              <span><strong>Barem Câu 4 (Tối đa 2.75đ):</strong> (a) 0.50đ • (b) 0.50đ • (c) 0.75đ • (d) 1.00đ</span>
+              <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="2.75" min="0" max="2.75" step="0.25" value="0" /> / 2.75</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Chapter Hub & 2-Way Footer Navigation -->
+      <footer class="chapter-footer">
+        <div class="chapter-hub" style="margin-bottom:0; border:none; box-shadow:none; padding:0;">
+          <div class="chapter-hub-title">📚 Chuyển nhanh tới bất kỳ tập nào trong bộ 8 tập tài liệu</div>
+          <div class="chapter-hub-grid">
+            <a href="01_Chuong1_TinHieu.html" class="hub-pill">01. Tín hiệu</a>
+            <a href="02_Chuong1_HeThong.html" class="hub-pill">02. Hệ thống</a>
+            <a href="03_Chuong2_LTI_MienThoiGian.html" class="hub-pill">03. LTI &amp; Tích chập</a>
+            <a href="04_Chuong3A_ChuoiFourier.html" class="hub-pill">04. Chuỗi Fourier</a>
+            <a href="05_Chuong3B_BienDoiFourier_Loc_LayMau.html" class="hub-pill">05. Biến đổi Fourier &amp; Lấy mẫu</a>
+            <a href="06_Chuong4_BienDoiLaplace.html" class="hub-pill">06. Biến đổi Laplace</a>
+            <a href="07_Chuong5_BienDoiZ.html" class="hub-pill">07. Biến đổi Z</a>
+            <a href="08_PhuLuc_BangCongThuc_DangBaiThi.html" class="hub-pill active">08. Phụ lục &amp; Ôn thi ★</a>
+          </div>
+        </div>
+        <div class="footer-nav-row">
+          <a href="07_Chuong5_BienDoiZ.html" class="nav-btn prev-btn">
+            <span>←</span>
+            <span>Bài trước: 07_Chuong5_BienDoiZ.html</span>
+          </a>
+          <a href="01_Chuong1_TinHieu.html" class="nav-btn next-btn">
+            <span>Về đầu bộ tài liệu: 01_Chuong1_TinHieu.html</span>
+            <span>↺</span>
+          </a>
+        </div>
+        <div class="footer-meta">
+          Tài liệu hiện tại: <span class="file-chip">08_PhuLuc_BangCongThuc_DangBaiThi.html</span> • Hoàn thành trọn bộ 8 tập Tín hiệu và Hệ thống (Chuẩn Haykin &amp; Van Veen)
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- INLINE JAVASCRIPT: KaTeX, Theme, ScrollSpy, Filter, Quiz, Exam -->
+  <!-- ================================================================== -->
+  <script>
+    (function () {
+      // 1. KaTeX auto-render helper
+      function renderAllMath(rootEl) {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(rootEl || document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      // 2. Theme Toggle (synced across files 01-08 via ss_theme)
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        try { localStorage.setItem("ss_theme", theme); } catch (e) {}
+        if (themeBtn) themeBtn.textContent = theme === "dark" ? "☀️ Light Mode" : "🌓 Dark Mode";
+      }
+      const savedTheme = (function () {
+        try { return localStorage.getItem("ss_theme"); } catch (e) { return null; }
+      })() || "light";
+      applyTheme(savedTheme);
+      function toggleTheme() {
+        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      }
+      if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+      if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
+
+      // 3. Mobile Sidebar & ScrollSpy
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const progressBar = document.getElementById("reading-progress");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+
+      function closeSidebar() {
+        if (sidebar) sidebar.classList.remove("open");
+        if (overlay) overlay.classList.remove("open");
+      }
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener("click", () => {
+          sidebar.classList.toggle("open");
+          overlay.classList.toggle("open");
+        });
+      }
+      if (overlay) overlay.addEventListener("click", closeSidebar);
+      tocLinks.forEach(a => a.addEventListener("click", () => { if (window.innerWidth <= 1024) closeSidebar(); }));
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docH > 0) {
+          progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / docH) * 100)) + "%";
+        }
+        let currentId = sections[0] ? sections[0].id : "";
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= 130) currentId = sections[i].id;
+        }
+        tocLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 4. Live Formula Filter (Section 2)
+      const searchInput = document.getElementById("formulaSearchInput");
+      const catPills = Array.from(document.querySelectorAll("#formulaCatPills .filter-pill"));
+      const formulaRows = Array.from(document.querySelectorAll("#muc-2 tbody tr[data-cat]"));
+      const tableGroups = Array.from(document.querySelectorAll("#muc-2 .formula-table-group"));
+      const formulaCount = document.getElementById("formulaCount");
+      const formulaResetBtn = document.getElementById("formulaResetBtn");
+      const noMatchMsg = document.getElementById("noMatchMsg");
+      let activeCat = "all";
+
+      function applyFormulaFilter() {
+        const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        let shown = 0;
+        formulaRows.forEach(row => {
+          const cats = (row.getAttribute("data-cat") || "").split(/\s+/);
+          const keys = (row.getAttribute("data-keys") || "").toLowerCase();
+          const txt = row.textContent.toLowerCase();
+          const catOk = (activeCat === "all") || cats.includes(activeCat);
+          const textOk = (!q) || keys.includes(q) || txt.includes(q);
+          const vis = catOk && textOk;
+          row.classList.toggle("formula-row-hidden", !vis);
+          if (vis) shown++;
+        });
+        tableGroups.forEach(grp => {
+          const anyVisible = grp.querySelector("tbody tr:not(.formula-row-hidden)") !== null;
+          grp.classList.toggle("formula-group-hidden", !anyVisible);
+        });
+        if (formulaCount) {
+          formulaCount.textContent = "Đang hiện " + shown + " / " + formulaRows.length + " nhóm công thức";
+        }
+        if (noMatchMsg) noMatchMsg.style.display = (shown === 0) ? "block" : "none";
+      }
+
+      if (searchInput) searchInput.addEventListener("input", applyFormulaFilter);
+      catPills.forEach(btn => {
+        btn.addEventListener("click", () => {
+          catPills.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-filter");
+          applyFormulaFilter();
+        });
+      });
+      if (formulaResetBtn) {
+        formulaResetBtn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          activeCat = "all";
+          catPills.forEach(b => b.classList.toggle("active", b.getAttribute("data-filter") === "all"));
+          applyFormulaFilter();
+        });
+      }
+      applyFormulaFilter();
+
+      // 5. Interactive 15-Question Anti-Trap Quiz (Section 5)
+      const QUIZ_DATA = [
+        {
+          ch: "Ch.1",
+          q: "Tín hiệu rời rạc $x[n] = \\cos(2n)$ có tuần hoàn hay không?",
+          opts: ["Tuần hoàn với $N_0 = \\pi$", "Tuần hoàn với $N_0 = 2$", "Không tuần hoàn", "Tuần hoàn với $N_0 = 4\\pi$"],
+          ans: 2,
+          exp: "Điều kiện tuần hoàn rời rạc là $\\frac{\\Omega_0}{2\\pi} \\in \\mathbb{Q}$. Ở đây $\\frac{2}{2\\pi} = \\frac{1}{\\pi} \\notin \\mathbb{Q}$ nên $x[n]$ <strong>KHÔNG tuần hoàn</strong>."
+        },
+        {
+          ch: "Ch.1",
+          q: "Hệ thống $y[n] = (n - 1)\\,x[n]$ có các tính chất nào sau đây?",
+          opts: ["Có nhớ và bất biến thời gian", "Không nhớ và biến thiên thời gian", "Phi tuyến và không nhớ", "Có nhớ và biến thiên thời gian"],
+          ans: 1,
+          exp: "$y[n]$ chỉ phụ thuộc $x[n]$ tại đúng thời điểm $n$ nên <strong>không nhớ</strong>; hệ số $(n-1)$ phụ thuộc tường minh vào $n$ nên <strong>biến thiên thời gian</strong>."
+        },
+        {
+          ch: "Ch.1",
+          q: "Giá trị của $\\delta(2t - 4)$ bằng biểu thức nào sau đây?",
+          opts: ["$\\delta(t - 2)$", "$2\\delta(t - 2)$", "$\\frac{1}{2}\\delta(t - 2)$", "$\\frac{1}{2}\\delta(t - 4)$"],
+          ans: 2,
+          exp: "Theo tính chất co giãn xung Dirac: $\\delta(at - b) = \\frac{1}{|a|}\\delta\\!\\left(t - \\frac{b}{a}\\right) \\implies \\delta(2t - 4) = \\frac{1}{2}\\delta(t - 2)$."
+        },
+        {
+          ch: "Ch.2",
+          q: "Điều kiện cần và đủ để hệ LTI liên tục có đáp ứng xung $h(t)$ <strong>ổn định BIBO</strong> là gì?",
+          opts: ["$\\int_{-\\infty}^{\\infty} |h(t)|^2 dt < \\infty$", "$\\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$", "$h(t) = 0$ với mọi $t < 0$", "$\\lim_{t\\to\\infty} h(t) = 0$"],
+          ans: 1,
+          exp: "Ổn định BIBO đòi hỏi $h(t)$ khả tích tuyệt đối (bậc 1): $\\int_{-\\infty}^{\\infty}|h(t)|dt < \\infty$. Tín hiệu năng lượng hữu hạn (bậc 2) như $\\text{sinc}(t)$ KHÔNG ổn định BIBO!"
+        },
+        {
+          ch: "Ch.2",
+          q: "Tích chập của dãy $x[n]$ dài $4$ mẫu ($n \\in [-1, 2]$) với $h[n]$ dài $3$ mẫu ($n \\in [0, 2]$) có chiều dài và miền chỉ số nào?",
+          opts: ["Dài $6$, $n \\in [-1, 4]$", "Dài $7$, $n \\in [-1, 5]$", "Dài $6$, $n \\in [0, 5]$", "Dài $5$, $n \\in [-1, 3]$"],
+          ans: 0,
+          exp: "$L_y = L_x + L_h - 1 = 4 + 3 - 1 = 6$, với $n_{\\min} = -1 + 0 = -1$ và $n_{\\max} = 2 + 2 = 4$."
+        },
+        {
+          ch: "Ch.2",
+          q: "Khi giải PTVP $y'(t) + 3y(t) = e^{-3t}$ ($t \\ge 0$), dạng nghiệm riêng $y_p(t)$ đúng là:",
+          opts: ["$K e^{-3t}$", "$K t e^{-3t}$", "$K t^2 e^{-3t}$", "$K_1 + K_2 e^{-3t}$"],
+          ans: 1,
+          exp: "Nghiệm thuần nhất là $y_h = C e^{-3t}$ (nghiệm đặc trưng $r = -3$ bội 1 trùng với kích thích $e^{-3t}$), nên phải nâng bậc nhân thêm $t$: $y_p(t) = K t e^{-3t}$."
+        },
+        {
+          ch: "Ch.3A",
+          q: "Với tín hiệu thực bất kỳ $x(t)$, tính đối xứng của phổ Fourier $X(j\\omega)$ là:",
+          opts: ["$|X(j\\omega)|$ lẻ, $\\angle X(j\\omega)$ chẵn", "$|X(j\\omega)|$ chẵn, $\\angle X(j\\omega)$ lẻ", "$X(j\\omega)$ luôn thực và chẵn", "$X(j\\omega)$ luôn tuần hoàn chu kỳ $2\\pi$"],
+          ans: 1,
+          exp: "Do $X(-j\\omega) = X^*(j\\omega)$ nên phổ biên độ $|X(j\\omega)|$ là hàm <strong>chẵn</strong> và phổ pha $\\angle X(j\\omega)$ là hàm <strong>lẻ</strong>."
+        },
+        {
+          ch: "Ch.3A",
+          q: "Số phức $z = -1 + j$ có góc pha chính $\\angle z \\in (-\\pi, \\pi]$ bằng bao nhiêu?",
+          opts: ["$-\\frac{\\pi}{4}$", "$\\frac{\\pi}{4}$", "$\\frac{3\\pi}{4}$", "$-\\frac{3\\pi}{4}$"],
+          ans: 2,
+          exp: "$z = -1 + j$ nằm ở góc phần tư II ($\\text{Re}<0, \\text{Im}>0$), nên $\\angle z = \\arctan(-1) + \\pi = -\\frac{\\pi}{4} + \\pi = \\frac{3\\pi}{4}$."
+        },
+        {
+          ch: "Ch.3A",
+          q: "Hệ số chuỗi Fourier rời rạc (DTFS) $X[k]$ của tín hiệu tuần hoàn chu kỳ $N$ có đặc điểm nào?",
+          opts: ["Liên tục, không tuần hoàn", "Rời rạc, không tuần hoàn", "Rời rạc, tuần hoàn chu kỳ $N$", "Liên tục, tuần hoàn chu kỳ $2\\pi$"],
+          ans: 2,
+          exp: "Quy luật đối ngẫu: Rời rạc & tuần hoàn trong thời gian $\\longleftrightarrow$ Rời rạc & tuần hoàn cùng chu kỳ $N$ trong tần số ($X[k+N]=X[k]$)."
+        },
+        {
+          ch: "Ch.3B",
+          q: "Phổ DTFT $X(e^{j\\omega})$ của một dãy rời rạc $x[n]$ luôn tuần hoàn theo $\\omega$ với chu kỳ:",
+          opts: ["$\\pi$", "$2\\pi$", "$N$", "Không tuần hoàn"],
+          ans: 1,
+          exp: "Vì $e^{-j(\\omega + 2\\pi)n} = e^{-j\\omega n}$ với mọi $n \\in \\mathbb{Z}$ nên mọi DTFT luôn tuần hoàn chu kỳ $2\\pi$."
+        },
+        {
+          ch: "Ch.3B",
+          q: "Tín hiệu $x(t) = \\cos(2\\pi\\cdot 700t)$ được lấy mẫu ở $f_s = 1000\\text{ Hz}$ rồi qua LPF lý tưởng cắt $500\\text{ Hz}$. Tần số khôi phục là:",
+          opts: ["$700\\text{ Hz}$", "$500\\text{ Hz}$", "$300\\text{ Hz}$", "$200\\text{ Hz}$"],
+          ans: 2,
+          exp: "Do $f_0 = 700\\text{ Hz} > f_s/2 = 500\\text{ Hz}$ nên xảy ra Aliasing: $f_{\\text{alias}} = |700 - 1000| = 300\\text{ Hz}$."
+        },
+        {
+          ch: "Ch.3B",
+          q: "Để tìm đầu ra $y(t)$ của hệ LTI ổn định $H(s)=\\frac{1}{s+2}$ với đầu vào $x(t)=\\cos(3t)$ ($\\forall t \\in \\mathbb{R}$, không có $u(t)$), ta PHẢI dùng:",
+          opts: ["Biến đổi Laplace $Y(s) = H(s)\\frac{s}{s^2+9}$", "Đáp ứng tần số $H(j\\omega)$ tại $\\omega_0 = 3$", "Biến đổi Laplace một phía $\\mathcal{L}^+$", "Định lý Giá trị cuối (FVT)"],
+          ans: 1,
+          exp: "$\\cos(3t)$ chạy hai phía ($\\forall t \\in \\mathbb{R}$) có $\\text{ROC} = \\emptyset$ trong Laplace! Bắt buộc dùng đáp ứng tần số $H(j3)$."
+        },
+        {
+          ch: "Ch.4",
+          q: "Hệ LTI liên tục nhân quả có cực $p_1 = -2$ và $p_2 = 0$ (nằm trên trục ảo). Hệ có ổn định BIBO không?",
+          opts: ["Có, vì không có cực ở nửa mặt phẳng phải", "Có, gọi là ổn định biên nên vẫn ổn định BIBO", "KHÔNG ổn định BIBO", "Tùy thuộc vào vị trí điểm không"],
+          ans: 2,
+          exp: "Ổn định BIBO cho hệ nhân quả đòi hỏi chặt $\\text{Re}(p_i) < 0$. Cực $p_2 = 0$ nằm ngay trên trục ảo nên ROC $\\text{Re}(s) > 0$ KHÔNG chứa trục ảo $\\implies$ KHÔNG ổn định BIBO!"
+        },
+        {
+          ch: "Ch.5",
+          q: "Biến đổi Z ngược của $X(z) = \\dfrac{1}{(1 - 0.5z^{-1})^2}$ với ROC $|z| > 0.5$ là:",
+          opts: ["$n(0.5)^n u[n]$", "$(n + 1)(0.5)^n u[n]$", "$(n - 1)(0.5)^n u[n]$", "$0.5\\,n(0.5)^n u[n]$"],
+          ans: 1,
+          exp: "Nhớ Bẫy #14: $\\frac{1}{(1 - az^{-1})^2} \\longleftrightarrow (n+1)a^n u[n]$ (tại $n=0$ bằng $1$), còn $\\frac{az^{-1}}{(1 - az^{-1})^2} \\longleftrightarrow n a^n u[n]$."
+        },
+        {
+          ch: "Ch.5",
+          q: "Theo tính chất dịch thời gian một phía ($\\mathcal{Z}^+$), biểu thức đúng của $\\mathcal{Z}^+\\{y[n - 1]\\}$ là:",
+          opts: ["$z^{-1}Y^+(z)$", "$z^{-1}Y^+(z) - y[-1]$", "$y[-1] + z^{-1}Y^+(z)$", "$y[0] + z^{-1}Y^+(z)$"],
+          ans: 2,
+          exp: "$\\mathcal{Z}^+\\{y[n-1]\\} = \\sum_{n=0}^{\\infty} y[n-1]z^{-n} = y[-1] + z^{-1}\\sum_{m=0}^{\\infty} y[m]z^{-m} = y[-1] + z^{-1}Y^+(z)$."
+        }
+      ];
+
+      const quizContainer = document.getElementById("quizContainer");
+      const quizScoreText = document.getElementById("quizScoreText");
+      const quizResetBtn = document.getElementById("quizResetBtn");
+      let quizState = [];
+
+      function updateQuizScore() {
+        const answered = quizState.filter(x => x !== null).length;
+        const correct = quizState.filter((x, idx) => x === QUIZ_DATA[idx].ans).length;
+        if (quizScoreText) {
+          quizScoreText.textContent = "📊 Điểm hiện tại: " + correct + " / " + QUIZ_DATA.length + " (Đã trả lời: " + answered + "/" + QUIZ_DATA.length + ")";
+        }
+      }
+
+      function buildQuiz() {
+        if (!quizContainer) return;
+        quizState = new Array(QUIZ_DATA.length).fill(null);
+        quizContainer.innerHTML = "";
+        const labels = ["A", "B", "C", "D"];
+        QUIZ_DATA.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "quiz-q-card";
+          const title = document.createElement("div");
+          title.className = "quiz-q-title";
+          title.innerHTML = '<span class="quiz-ch-tag">' + item.ch + '</span>Câu ' + (idx + 1) + ': ' + item.q;
+          card.appendChild(title);
+
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "quiz-opts";
+          const expBox = document.createElement("div");
+          expBox.className = "quiz-exp";
+
+          item.opts.forEach((optText, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-opt-btn";
+            btn.innerHTML = "<strong>" + labels[oIdx] + ".</strong> " + optText;
+            btn.addEventListener("click", () => {
+              if (quizState[idx] !== null) return;
+              quizState[idx] = oIdx;
+              const allBtns = optsWrap.querySelectorAll(".quiz-opt-btn");
+              allBtns.forEach((b, bi) => {
+                b.disabled = true;
+                if (bi === item.ans) b.classList.add("opt-correct");
+                else if (bi === oIdx && oIdx !== item.ans) b.classList.add("opt-wrong");
+              });
+              const isOk = (oIdx === item.ans);
+              expBox.style.borderLeftColor = isOk ? "var(--sig-res)" : "var(--sig-acc)";
+              expBox.innerHTML = (isOk ? "<strong>✅ Chính xác!</strong> " : "<strong>❌ Chưa đúng (Đáp án: " + labels[item.ans] + ").</strong> ") + item.exp;
+              expBox.classList.add("show");
+              renderAllMath(expBox);
+              updateQuizScore();
+            });
+            optsWrap.appendChild(btn);
+          });
+
+          card.appendChild(optsWrap);
+          card.appendChild(expBox);
+          quizContainer.appendChild(card);
+        });
+        updateQuizScore();
+        renderAllMath(quizContainer);
+      }
+
+      if (quizResetBtn) quizResetBtn.addEventListener("click", buildQuiz);
+      buildQuiz();
+
+      // 6. Interactive 90-Min Mock Exam Timer, Solutions & Self-Grading (Section 6)
+      const timerDisplay = document.getElementById("examTimerDisplay");
+      const timerStartBtn = document.getElementById("timerStartBtn");
+      const timerPauseBtn = document.getElementById("timerPauseBtn");
+      const timerResetBtn = document.getElementById("timerResetBtn");
+      const toggleAllSolBtn = document.getElementById("toggleAllSolBtn");
+      const totalGradePill = document.getElementById("totalGradePill");
+      const scoreInputs = Array.from(document.querySelectorAll(".self-score-input"));
+      const solBtns = Array.from(document.querySelectorAll(".sol-toggle-btn"));
+
+      let remainingSec = 90 * 60;
+      let timerInterval = null;
+
+      function renderTimer() {
+        if (!timerDisplay) return;
+        const m = Math.floor(remainingSec / 60);
+        const s = remainingSec % 60;
+        timerDisplay.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        timerDisplay.classList.toggle("urgent", remainingSec <= 600);
+      }
+      if (timerStartBtn) {
+        timerStartBtn.addEventListener("click", () => {
+          if (timerInterval !== null) return;
+          timerInterval = setInterval(() => {
+            if (remainingSec > 0) {
+              remainingSec--;
+              renderTimer();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              alert("⏰ Hết giờ 90 phút! Hãy mở đáp án và tự chấm điểm theo Barem.");
+            }
+          }, 1000);
+        });
+      }
+      if (timerPauseBtn) {
+        timerPauseBtn.addEventListener("click", () => {
+          if (timerInterval !== null) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        });
+      }
+      if (timerResetBtn) {
+        timerResetBtn.addEventListener("click", () => {
+          if (timerInterval !== null) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+          remainingSec = 90 * 60;
+          renderTimer();
+        });
+      }
+      renderTimer();
+
+      // Individual Solution Toggle
+      solBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-target"));
+          if (!target) return;
+          const isOpen = target.classList.toggle("open");
+          btn.textContent = isOpen ? "🙈 Ẩn đáp án & Barem" : "👁️ Xem đáp án & Barem";
+          if (isOpen) renderAllMath(target);
+        });
+      });
+
+      // Toggle All Solutions
+      let allOpen = false;
+      if (toggleAllSolBtn) {
+        toggleAllSolBtn.addEventListener("click", () => {
+          allOpen = !allOpen;
+          solBtns.forEach(btn => {
+            const target = document.getElementById(btn.getAttribute("data-target"));
+            if (!target) return;
+            target.classList.toggle("open", allOpen);
+            btn.textContent = allOpen ? "🙈 Ẩn đáp án & Barem" : "👁️ Xem đáp án & Barem";
+            if (allOpen) renderAllMath(target);
+          });
+          toggleAllSolBtn.textContent = allOpen ? "🙈 Ẩn tất cả đáp án" : "👁️ Hiện tất cả đáp án";
+        });
+      }
+
+      // Auto-sum Self-Grading
+      function updateTotalGrade() {
+        let sum = 0;
+        scoreInputs.forEach(inp => {
+          const maxV = parseFloat(inp.getAttribute("data-max")) || 10;
+          let v = parseFloat(inp.value);
+          if (isNaN(v) || v < 0) v = 0;
+          if (v > maxV) { v = maxV; inp.value = maxV; }
+          sum += v;
+        });
+        if (totalGradePill) {
+          let rank = "";
+          if (sum >= 8.5) rank = " (Xuất sắc A/A+)";
+          else if (sum >= 7.0) rank = " (Khá/Giỏi B/B+)";
+          else if (sum >= 5.0) rank = " (Đạt C)";
+          totalGradePill.textContent = "🎯 Tự chấm: " + sum.toFixed(2) + " / 10.00 điểm" + rank;
+        }
+      }
+      scoreInputs.forEach(inp => inp.addEventListener("input", updateTotalGrade));
+      updateTotalGrade();
+
+      // Initial full-page KaTeX render
+      window.addEventListener("load", () => {
+        renderAllMath(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>

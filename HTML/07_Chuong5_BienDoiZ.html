@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 5 – Biến đổi Z &amp; Hệ LTI Rời rạc Miền z | Tín hiệu và Hệ thống</title>
+
+  <!-- KaTeX CDN (Synchronized 0.16.11) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-sidebar: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --sig-orig: #2563eb;
+      --sig-mid: #ea580c;
+      --sig-res: #16a34a;
+      --sig-acc: #dc2626;
+      --accent-indigo: #4f46e5;
+
+      /* Callout backgrounds */
+      --c-intuition-bg: #eff6ff;
+      --c-intuition-border: #2563eb;
+      --c-intuition-title: #1d4ed8;
+
+      --c-def-bg: #eef2ff;
+      --c-def-border: #4f46e5;
+      --c-def-title: #4338ca;
+
+      --c-ex-bg: #f0fdf4;
+      --c-ex-border: #16a34a;
+      --c-ex-title: #15803d;
+
+      --c-warn-bg: #fef2f2;
+      --c-warn-border: #dc2626;
+      --c-warn-title: #b91c1c;
+
+      /* SVG theme colors */
+      --svg-grid-color: #e2e8f0;
+      --svg-axis-color: #334155;
+      --svg-text-color: #334155;
+      --svg-group-bg: #f8fafc;
+      --svg-group-border: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 290px;
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-sidebar: #0f172a;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --c-intuition-bg: rgba(37, 99, 235, 0.14);
+      --c-intuition-border: #60a5fa;
+      --c-intuition-title: #93c5fd;
+
+      --c-def-bg: rgba(79, 70, 229, 0.16);
+      --c-def-border: #818cf8;
+      --c-def-title: #a5b4fc;
+
+      --c-ex-bg: rgba(22, 163, 74, 0.14);
+      --c-ex-border: #4ade80;
+      --c-ex-title: #86efac;
+
+      --c-warn-bg: rgba(220, 38, 38, 0.15);
+      --c-warn-border: #f87171;
+      --c-warn-title: #fca5a5;
+
+      --svg-grid-color: #1e293b;
+      --svg-axis-color: #cbd5e1;
+      --svg-text-color: #e2e8f0;
+      --svg-group-bg: #0f172a;
+      --svg-group-border: #334155;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sig-orig), var(--accent-indigo), var(--sig-res));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sticky Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+    }
+    .sidebar-brand {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .sidebar-brand .course-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .sidebar-brand h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+    .sidebar-brand p { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .toolbar-actions { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tool-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tool-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 4px 0 8px 6px;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { margin-bottom: 2px; }
+    .toc-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover { background: var(--bg-subtle); color: var(--sig-orig); }
+    .toc-link.active {
+      background: var(--c-intuition-bg);
+      color: var(--sig-orig);
+      border-left-color: var(--sig-orig);
+    }
+    .toc-sub {
+      list-style: none;
+      margin: 2px 0 6px 12px;
+      padding: 0 0 0 8px;
+      border-left: 1px dashed var(--border-strong);
+    }
+    .toc-sub .toc-link { font-size: 12.5px; font-weight: 500; padding: 4px 8px; border-left: none; }
+    .toc-sub .toc-link.active { font-weight: 700; }
+
+    /* Mobile header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mobile-menu-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 45;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 40px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 34px 36px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hero-badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 29px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.9); max-width: 820px; }
+
+    .color-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      align-items: center;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    section.chapter-sec { margin-bottom: 46px; scroll-margin-top: 20px; }
+    h2.sec-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding-bottom: 10px;
+      border-bottom: 2.5px solid var(--sig-orig);
+      margin: 0 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: var(--sig-orig);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3.sub-heading {
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--text-main);
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent-indigo);
+      scroll-margin-top: 20px;
+    }
+    h4.mini-heading { font-size: 16px; font-weight: 700; color: var(--text-main); margin: 18px 0 8px; }
+    p { margin: 0 0 12px; color: var(--text-secondary); }
+    ul, ol { margin: 0 0 14px; padding-left: 24px; color: var(--text-secondary); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text-main); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 18px 0;
+      border-left: 5px solid;
+      box-shadow: var(--shadow-sm);
+    }
+    .callout-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .callout > :last-child { margin-bottom: 0; }
+    .callout-intuition { background: var(--c-intuition-bg); border-left-color: var(--c-intuition-border); }
+    .callout-intuition .callout-title { color: var(--c-intuition-title); }
+    .callout-def { background: var(--c-def-bg); border-left-color: var(--c-def-border); }
+    .callout-def .callout-title { color: var(--c-def-title); }
+    .callout-example { background: var(--c-ex-bg); border-left-color: var(--c-ex-border); }
+    .callout-example .callout-title { color: var(--c-ex-title); }
+    .callout-warning { background: var(--c-warn-bg); border-left-color: var(--c-warn-border); }
+    .callout-warning .callout-title { color: var(--c-warn-title); }
+
+    .math-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Figures & SVGs */
+    .figure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 22px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .sig-svg { width: 100%; height: auto; display: block; }
+    .svg-grid { stroke: var(--svg-grid-color); stroke-width: 1; }
+    .svg-axis { stroke: var(--svg-axis-color); stroke-width: 1.5; }
+    .svg-axis-arrow { fill: var(--svg-axis-color); }
+    .svg-axis-label { fill: var(--svg-text-color); font-size: 11.5px; font-weight: 700; }
+    .svg-tick-label { fill: var(--text-muted); font-size: 10px; font-weight: 600; }
+    .svg-title { fill: var(--text-main); font-size: 11.5px; font-weight: 700; }
+    .svg-group-box { fill: var(--svg-group-bg); stroke: var(--svg-group-border); stroke-width: 1.1; }
+    .svg-badge-text { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; }
+
+    .figure-caption {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .figure-caption strong { color: var(--text-main); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 14.3px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); color: var(--text-main); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(37, 99, 235, 0.03); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0; }
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mini-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--sig-orig); }
+
+    /* Interactive z-Plane Pole-Zero Lab */
+    .lab-box {
+      background: var(--bg-card);
+      border: 2px solid var(--sig-orig);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 26px 0;
+      box-shadow: var(--shadow-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lab-header h4 { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--sig-orig); }
+
+    .status-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .status-ok { background: var(--c-ex-bg); color: var(--c-ex-title); border: 1.5px solid var(--c-ex-border); }
+    .status-bad { background: var(--c-warn-bg); color: var(--c-warn-title); border: 1.5px solid var(--c-warn-border); }
+
+    .lab-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .lab-pill {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lab-pill:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+    .lab-pill.active { background: var(--sig-orig); color: #fff; border-color: var(--sig-orig); }
+
+    .lab-sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--bg-subtle);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .ctrl-item { display: flex; flex-direction: column; gap: 4px; }
+    .ctrl-label-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .val-badge {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sig-orig);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--sig-orig); cursor: pointer; }
+
+    .zplane-lab-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .canvas-wrap {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .right-canvas-stack { display: flex; flex-direction: column; gap: 10px; }
+    canvas.lab-canvas { width: 100%; display: block; border-radius: 6px; }
+    #zPlaneCanvas { height: 390px; cursor: grab; touch-action: none; }
+    #zPlaneCanvas:active { cursor: grabbing; }
+    #hnCanvas, #hjwCanvas { height: 182px; }
+
+    .lab-readout {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--c-def-bg);
+      border: 1px solid var(--c-def-border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    /* Exercises */
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ex-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .ex-badge {
+      display: inline-block;
+      background: var(--accent-indigo);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .ex-tag { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .sol-toggle-btn {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--sig-res);
+      background: var(--c-ex-bg);
+      color: var(--c-ex-title);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sol-toggle-btn:hover { background: var(--sig-res); color: #fff; }
+    .solution-box {
+      display: none;
+      margin-top: 14px;
+      padding: 15px 18px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--sig-res);
+      border-radius: 8px;
+    }
+    .solution-box.open { display: block; }
+
+    /* Footer Navigation */
+    .chapter-footer {
+      margin-top: 48px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .footer-nav-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-btn.prev-btn { background: var(--bg-subtle); color: var(--text-main); border: 1.5px solid var(--border-strong); }
+    .nav-btn.prev-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); transform: translateY(-1px); }
+    .nav-btn.next-btn {
+      background: linear-gradient(135deg, var(--sig-orig), var(--accent-indigo));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .nav-btn.next-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
+    .footer-meta { font-size: 13px; color: var(--text-muted); text-align: center; padding-top: 10px; border-top: 1px solid var(--border); }
+    .file-chip {
+      display: inline-block;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-header { display: flex; }
+      .sidebar { position: fixed; left: -310px; top: 0; transition: left 0.25s ease; box-shadow: var(--shadow-md); }
+      .sidebar.open { left: 0; }
+      .sidebar-overlay.open { display: block; }
+      .main-content { padding: 24px 20px 56px; }
+      .grid-2, .lab-sliders-grid, .zplane-lab-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      #reading-progress, .sidebar, .mobile-header, .sidebar-overlay, .toolbar-actions, .sol-toggle-btn, .lab-mode-bar, .lab-sliders-grid {
+        display: none !important;
+      }
+      body, [data-theme="dark"] { background: #ffffff !important; color: #0f172a !important; }
+      .main-content { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .callout, .figure-card, .exercise-card, .table-wrap, .lab-box { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; }
+      .solution-box { display: block !important; }
+      h2.sec-heading, h3.sub-heading { break-after: avoid; page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress"></div>
+
+  <!-- Mobile Top Header -->
+  <div class="mobile-header">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰ Mục lục</button>
+    <strong style="font-size:14px;">Chương 5 – Biến đổi Z</strong>
+    <button class="mobile-menu-btn" id="mobileThemeBtn">🌓</button>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="course-tag">Tín hiệu &amp; Hệ thống</span>
+        <h2>Chương 5: Biến đổi Z</h2>
+        <p>Giáo trình S. Haykin &amp; B. Van Veen</p>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="tool-btn" id="themeToggleBtn" title="Chuyển chế độ Sáng / Tối">🌓 Dark Mode</button>
+        <button class="tool-btn" onclick="window.print()" title="In hoặc lưu thành file PDF">🖨️ In PDF</button>
+      </div>
+
+      <div class="toc-title">Mục lục bài giảng</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#muc-1" class="toc-link">1. Định nghĩa, $|z|=1$ &amp; Ánh xạ $s \to z$</a></li>
+        <li><a href="#muc-2" class="toc-link">2. Cực–Không &amp; 8 Tính chất ROC</a></li>
+        <li><a href="#muc-lab" class="toc-link">🔬 Phòng Lab Mặt phẳng $z$ &amp; Điểm cực</a></li>
+        <li>
+          <a href="#muc-3" class="toc-link">3. 10 Tính chất &amp; Bảng Cặp chuẩn</a>
+          <ul class="toc-sub">
+            <li><a href="#muc-3-1" class="toc-link">3.1. Bảng 10 Tính chất &amp; 2 Ví dụ</a></li>
+            <li><a href="#muc-3-2" class="toc-link">3.2. Bảng Cặp Biến đổi Z chuẩn</a></li>
+          </ul>
+        </li>
+        <li><a href="#muc-4" class="toc-link">4. Biến đổi Z Ngược (3 Phương pháp)</a></li>
+        <li>
+          <a href="#muc-5" class="toc-link">5. Phân tích Hệ LTI Rời rạc qua $H(z)$</a>
+          <ul class="toc-sub">
+            <li><a href="#muc-5-1" class="toc-link">5.1. Ổn định BIBO &amp; Phản hồi âm</a></li>
+            <li><a href="#muc-5-2" class="toc-link">5.2. Giải PTSP điều kiện đầu &amp; Sơ đồ khối</a></li>
+          </ul>
+        </li>
+        <li><a href="#muc-6" class="toc-link">6. So sánh Laplace–Z &amp; 5 Bài tập</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <header class="hero">
+        <div class="hero-badges">
+          <span class="hero-badge">📘 Tập 07 / Bộ tài liệu chuẩn đại học kỹ thuật</span>
+          <span class="hero-badge">📖 Chuẩn Haykin &amp; Van Veen</span>
+          <span class="hero-badge">⚡ 6 Đồ thị SVG + Phòng Lab Kéo-Thả Điểm cực Mặt phẳng $z$</span>
+        </div>
+        <h1>Chương 5: Biến đổi Z và Phân tích Hệ thống LTI Rời rạc trong Miền $z$</h1>
+        <p>
+          Làm chủ công cụ phân tích hệ thống số mạnh nhất: Biến đổi Z hai phía &amp; một phía, đường tròn đơn vị $|z|=1$ &amp; ánh xạ $z = e^{sT_s}$, 8 tính chất ROC hình tròn/vành khăn, 10 tính chất + bảng cặp chuẩn, đủ 3 phương pháp Biến đổi Z ngược, ổn định hóa bằng phản hồi âm, giải PTSP điều kiện đầu và sơ đồ khối Direct Form II.
+        </p>
+      </header>
+
+      <!-- Color Legend -->
+      <div class="color-legend">
+        <span style="font-weight:700; color:var(--text-main);">Quy ước màu Mặt phẳng $z$ &amp; Sơ đồ:</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>Điểm không `○` / Tín hiệu vào</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>Điểm cực `×` / Biên nét đứt / Mất ổn định</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span>Đường tròn đơn vị $|z| = 1$ (DTFT)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>Miền hội tụ ROC / Hệ ổn định</span>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 1 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-1">
+        <h2 class="sec-heading"><span class="sec-num">1</span>Động lực, Định nghĩa, Đường tròn đơn vị &amp; Ánh xạ $s \to z$</h2>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">💡 Tại sao cần Biến đổi Z?</div>
+          <p>
+            Biến đổi Fourier thời gian rời rạc (DTFT) chỉ hội tụ khi dãy khả tổng tuyệt đối ($\sum |x[n]| < \infty$). Với các dãy tăng trưởng (như $2^n u[n]$) hoặc hệ số không ổn định, DTFT không tồn tại! Biến đổi Z thay $e^{j\omega}$ bằng số phức tổng quát <strong>$z = r e^{j\omega}$</strong> — tức nhân thêm hệ số dập tắt $r^{-n}$ để ép dãy hội tụ.
+          </p>
+        </div>
+
+        <div class="callout callout-def">
+          <div class="callout-title">📘 Định nghĩa Biến đổi Z Hai phía &amp; Một phía</div>
+          <div class="math-block">
+            $$\textbf{Biến đổi Z Hai phía (Bilateral):}\qquad X(z) = \mathcal{Z}\{x[n]\} = \sum_{n=-\infty}^{+\infty} x[n]\,z^{-n}, \qquad \text{ROC} = \{z \in \mathbb{C} \mid |X(z)| < \infty\}$$
+            $$\textbf{Công thức ngược (Tích phân vòng):}\qquad x[n] = \mathcal{Z}^{-1}\{X(z)\} = \frac{1}{2\pi j}\oint_{C} X(z)\,z^{n-1}\,dz \quad (C \subset \text{ROC})$$
+            $$\textbf{Biến đổi Z Một phía (Unilateral):}\qquad X^+(z) = \mathcal{Z}^+\{x[n]\} = \sum_{n=0}^{+\infty} x[n]\,z^{-n}$$
+          </div>
+          <ul>
+            <li><strong>Liên hệ DTFT:</strong> $X(\omega) = \left.X(z)\right|_{z = e^{j\omega}}$ tồn tại khi và chỉ khi <strong>ROC chứa đường tròn đơn vị $|z| = 1$</strong>.</li>
+            <li><strong>Ánh xạ lấy mẫu $s \to z$:</strong> Với chu kỳ lấy mẫu $T_s$, đặt $z = e^{sT_s} = e^{\sigma T_s}e^{j\omega T_s} \implies |z| = e^{\sigma T_s}$ và $\angle z = \omega T_s$. Do đó trục ảo $\sigma = 0$ biến thành đường tròn $|z| = 1$, nửa trái $\sigma < 0$ biến thành bên trong $|z| < 1$, và nửa phải $\sigma > 0$ biến thành bên ngoài $|z| > 1$!</li>
+          </ul>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 275" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="4" width="808" height="266" rx="10" class="svg-group-box"/>
+<text x="20" y="24" class="svg-badge-text" fill="#ea580c">MẶT PHẲNG PHỨC z = r·e^(jω) VÀ ĐƯỜNG TRÒN ĐƠN VỊ |z| = 1 (NƠI TỒN TẠI DTFT)</text>
+<line x1="62.0" y1="146.0" x2="376.8" y2="146.0" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="382.0,146.0 373.9,149.2 373.9,142.8" fill="var(--svg-axis-color)"/>
+<line x1="215.0" y1="256.0" x2="215.0" y2="43.2" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="215.0,38.0 218.2,46.1 211.8,46.1" fill="var(--svg-axis-color)"/>
+<text x="386" y="161" class="svg-axis-label" text-anchor="end" font-style="italic">Re(z)</text>
+<text x="223" y="46" class="svg-axis-label" text-anchor="start" font-style="italic">Im(z)</text>
+<text x="209" y="160" class="svg-tick-label" text-anchor="end">O</text>
+<circle cx="215" cy="146" r="86" fill="#16a34a" fill-opacity="0.08" stroke="#ea580c" stroke-width="3.0"/>
+<line x1="215.0" y1="146.0" x2="268.6" y2="86.4" stroke="#2563eb" stroke-width="2.4"/><polygon points="272.5,82.1 269.1,91.2 263.8,86.5" fill="#2563eb"/>
+<circle cx="272.5" cy="82.1" r="4.2" fill="#2563eb"/>
+<text x="280.5" y="77.1" fill="#2563eb" font-size="12" font-weight="800">z = e^(jω)</text>
+<text x="231.8" y="110.0" fill="#2563eb" font-size="11.5" font-weight="800">r=1</text>
+<path d="M 247.0,146.0 A 32,32 0 0,0 236.4,122.2" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+<text x="257.0" y="137.0" fill="#16a34a" font-size="12" font-weight="800" font-style="italic">ω</text>
+<circle cx="301" cy="146" r="4.2" fill="#dc2626"/>
+<text x="308" y="140" fill="#dc2626" font-size="10.5" font-weight="800">z = 1 (ω = 0)</text>
+<circle cx="215" cy="60" r="4.2" fill="#dc2626"/>
+<text x="207" y="54" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="end">z = j (ω = π/2)</text>
+<circle cx="129" cy="146" r="4.2" fill="#dc2626"/>
+<text x="122" y="140" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="end">z = -1 (ω = ±π)</text>
+<circle cx="215" cy="232" r="4.2" fill="#dc2626"/>
+<text x="223" y="245" fill="#dc2626" font-size="10.5" font-weight="800">z = -j (ω = -π/2)</text>
+<rect x="424" y="42" width="374" height="210" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.3"/>
+<text x="611" y="66" class="svg-title" text-anchor="middle" fill="#ea580c">Ý nghĩa của Đường tròn đơn vị |z| = 1</text>
+<text x="442" y="94" fill="var(--text-main)" font-size="12" font-weight="700">1. Khi thay z = e^(jω) (r = 1): X(z)|_(z=e^jω) = X(ω) (DTFT)</text>
+<text x="442" y="120" fill="var(--text-main)" font-size="12" font-weight="700">2. Đi 1 vòng tròn (ω: 0 → 2π) quay lại đúng điểm cũ</text>
+<text x="454" y="138" fill="#ea580c" font-size="11.2" font-weight="700">⇒ Giải thích trực quan tính tuần hoàn 2π của DTFT!</text>
+<text x="442" y="166" fill="var(--text-main)" font-size="12" font-weight="700">3. Tần số thấp ở gần z = +1 (ω = 0);</text>
+<text x="454" y="184" fill="#2563eb" font-size="11.2" font-weight="700">Tần số cao nhất (đan dấu (-1)^n) ở z = -1 (ω = ±π).</text>
+<rect x="440" y="200" width="342" height="38" rx="7" fill="#16a34a" fill-opacity="0.12"/>
+<text x="611" y="216" fill="#16a34a" font-size="11" font-weight="800" text-anchor="middle">DTFT tồn tại ⇔ Hệ ổn định BIBO</text>
+<text x="611" y="232" fill="#16a34a" font-size="11" font-weight="800" text-anchor="middle">⇔ ROC của X(z) / H(z) CHỨA đường tròn |z| = 1!</text>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 1.1:</strong> Mặt phẳng $z$ với đường tròn đơn vị $|z| = 1$ (màu cam) là nơi tồn tại DTFT và 4 mốc tần số đặc biệt $1, j, -1, -j$.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 265" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="4" width="808" height="256" rx="10" class="svg-group-box"/>
+<text x="20" y="23" class="svg-badge-text" fill="#4f46e5">ÁNH XẠ MẶT PHẲNG s  ───( z = e^(sT_s) )──▶  MẶT PHẲNG z (CẦU NỐI LIÊN TỤC ↔ RỜI RẠC)</text>
+<rect x="34" y="42" width="151" height="196" fill="#16a34a" fill-opacity="0.16"/>
+<rect x="185" y="42" width="150" height="196" fill="#dc2626" fill-opacity="0.10"/>
+<line x1="28.0" y1="145.0" x2="338.8" y2="145.0" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="344.0,145.0 335.9,148.2 335.9,141.8" fill="var(--svg-axis-color)"/>
+<line x1="185.0" y1="244.0" x2="185.0" y2="43.2" stroke="#ea580c" stroke-width="3.0"/><polygon points="185.0,38.0 188.2,46.1 181.8,46.1" fill="#ea580c"/>
+<text x="346" y="160" class="svg-axis-label" text-anchor="end" font-style="italic">Re(s)=σ</text>
+<text x="193" y="48" fill="#ea580c" font-size="11.5" font-weight="800" font-style="italic">jω (CTFT)</text>
+<text x="110" y="92" fill="#16a34a" font-size="11.5" font-weight="800" text-anchor="middle">Nửa trái σ &lt; 0</text>
+<text x="110" y="109" fill="#16a34a" font-size="10.2" font-weight="700" text-anchor="middle">(Ổn định CT)</text>
+<text x="260" y="198" fill="#dc2626" font-size="11.5" font-weight="800" text-anchor="middle">Nửa phải σ &gt; 0</text>
+<text x="260" y="214" fill="#dc2626" font-size="10.2" font-weight="700" text-anchor="middle">(Mất ổn định CT)</text>
+<rect x="492" y="42" width="276" height="196" rx="8" fill="#dc2626" fill-opacity="0.09"/>
+<circle cx="625" cy="145" r="72" fill="var(--bg-card)"/>
+<circle cx="625" cy="145" r="72" fill="#16a34a" fill-opacity="0.18" stroke="#ea580c" stroke-width="3.0"/>
+<line x1="492.0" y1="145.0" x2="768.8" y2="145.0" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="774.0,145.0 765.9,148.2 765.9,141.8" fill="var(--svg-axis-color)"/>
+<line x1="625.0" y1="244.0" x2="625.0" y2="43.2" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="625.0,38.0 628.2,46.1 621.8,46.1" fill="var(--svg-axis-color)"/>
+<text x="776" y="160" class="svg-axis-label" text-anchor="end" font-style="italic">Re(z)</text>
+<text x="633" y="48" class="svg-axis-label" text-anchor="start" font-style="italic">Im(z)</text>
+<text x="625" y="127" fill="#16a34a" font-size="11" font-weight="800" text-anchor="middle">|z| &lt; 1</text>
+<text x="625" y="142" fill="#16a34a" font-size="9.8" font-weight="700" text-anchor="middle">(Ổn định DT)</text>
+<text x="728" y="64" fill="#dc2626" font-size="11" font-weight="800" text-anchor="middle">|z| &gt; 1</text>
+<text x="728" y="79" fill="#dc2626" font-size="9.6" font-weight="700" text-anchor="middle">(Mất ổn định)</text>
+<text x="530" y="62" fill="#ea580c" font-size="10.5" font-weight="800" text-anchor="middle">|z| = 1 (DTFT)</text>
+<rect x="358" y="48" width="120" height="34" rx="7" fill="#4f46e5" fill-opacity="0.12" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="418" y="69" fill="#4f46e5" font-size="12.5" font-weight="800" text-anchor="middle">z = e^(s·T_s)</text>
+<line x1="345.0" y1="114.0" x2="482.8" y2="114.0" stroke="#16a34a" stroke-width="2.4"/><polygon points="488.0,114.0 479.9,117.2 479.9,110.8" fill="#16a34a"/>
+<text x="416" y="106" fill="#16a34a" font-size="10" font-weight="800" text-anchor="middle">σ &lt; 0  →  |z| &lt; 1</text>
+<line x1="345.0" y1="152.0" x2="482.8" y2="152.0" stroke="#ea580c" stroke-width="2.4"/><polygon points="488.0,152.0 479.9,155.2 479.9,148.8" fill="#ea580c"/>
+<text x="416" y="144" fill="#ea580c" font-size="10" font-weight="800" text-anchor="middle">σ = 0  →  |z| = 1</text>
+<line x1="345.0" y1="190.0" x2="482.8" y2="190.0" stroke="#dc2626" stroke-width="2.4"/><polygon points="488.0,190.0 479.9,193.2 479.9,186.8" fill="#dc2626"/>
+<text x="416" y="182" fill="#dc2626" font-size="10" font-weight="800" text-anchor="middle">σ &gt; 0  →  |z| &gt; 1</text>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 1.2:</strong> Ánh xạ $z = e^{sT_s}$ từ mặt phẳng $s$ (liên tục) sang mặt phẳng $z$ (rời rạc): vùng ổn định chuyển từ nửa mặt phẳng trái ($\sigma < 0$) thành bên trong đường tròn đơn vị ($|z| < 1$).
+          </figcaption>
+        </figure>
+
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Giải tay 6 Ví dụ Định nghĩa Nền tảng &amp; 1 Cảnh báo Bẫy kinh điển</div>
+          <ol>
+            <li><strong>Dãy hữu hạn hai phía $x[n] = \{1, 2, 3^*, 4, 5, 6\}$:</strong>
+              $$X(z) = z^2 + 2z + 3 + 4z^{-1} + 5z^{-2} + 6z^{-3}, \qquad \text{ROC: }\forall z \ne 0, \infty$$
+            </li>
+            <li><strong>Dãy mũ nhân quả $x[n] = a^n u[n]$:</strong> Dùng tổng cấp số nhân $\sum_{n=0}^{N} r^n = \frac{1 - r^{N+1}}{1 - r}$:
+              $$X(z) = \sum_{n=0}^{+\infty} (a z^{-1})^n = \mathbf{\frac{1}{1 - az^{-1}} = \frac{z}{z - a}}, \qquad \text{hội tụ khi }|az^{-1}| < 1 \iff \mathbf{|z| > |a|}$$
+            </li>
+            <li><strong>Dãy mũ phản nhân quả $x[n] = a^n u[-n - 1]$:</strong>
+              $$X(z) = \sum_{n=-\infty}^{-1} (az^{-1})^n = \sum_{m=1}^{+\infty} (a^{-1}z)^m = \frac{a^{-1}z}{1 - a^{-1}z} = \mathbf{-\frac{1}{1 - az^{-1}}}, \qquad \text{ROC: }\mathbf{|z| < |a|}$$
+              <em>(Viết dạng chuẩn tra bảng: $-a^n u[-n-1] \leftrightarrow \dfrac{1}{1 - az^{-1}}$, $|z| < |a|$).</em>
+            </li>
+            <li><strong>Dãy mũ hai phía $x[n] = a^n$:</strong> Đòi hỏi đồng thời $|z| < |a|$ và $|z| > |a| \implies \mathbf{\text{ROC} = \emptyset}$ (Không tồn tại biến đổi Z!).</li>
+            <li><strong>Tổng hai dãy ngược phía $x[n] = a^n u[n] - b^n u[-n - 1]$:</strong>
+              $$X(z) = \frac{1}{1 - az^{-1}} + \frac{1}{1 - bz^{-1}}, \qquad \text{ROC: }\begin{cases} \mathbf{|a| < |z| < |b|} \text{ (vành khăn)}, & \text{nếu }|a| < |b| \\ \mathbf{\emptyset} \text{ (không hội tụ)}, & \text{nếu }|a| \ge |b| \end{cases}$$
+            </li>
+            <li><strong>Tín hiệu hình cos nhân quả &amp; phản nhân quả:</strong> Dùng Euler $\cos(\omega_0 n)u[n] = \frac{1}{2}(e^{j\omega_0})^n u[n] + \frac{1}{2}(e^{-j\omega_0})^n u[n]$:
+              $$X(z) = \frac{1}{2}\left(\frac{1}{1 - e^{j\omega_0}z^{-1}} + \frac{1}{1 - e^{-j\omega_0}z^{-1}}\right) = \mathbf{\frac{1 - \cos(\omega_0)z^{-1}}{1 - 2\cos(\omega_0)z^{-1} + z^{-2}}}, \qquad |z| > 1$$
+              Tương tự: $\cos(\omega_0 n)u[-n-1] \leftrightarrow -\dfrac{1 - \cos(\omega_0)z^{-1}}{1 - 2\cos(\omega_0)z^{-1} + z^{-2}}$, $|z| < 1$.
+            </li>
+          </ol>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Cảnh báo Bẫy thi kinh điển: $\cos(\omega_0 n)$ không có $u[n]$!</div>
+          <p>
+            Nếu đầu vào là $x[n] = \cos(\omega_0 n)$ hay $\sin(\omega_0 n)$ chạy trên toàn $\mathbb{Z}$ (không có $u[n]$), thì $\text{ROC} = \emptyset \implies$ <strong>KHÔNG dùng Biến đổi Z!</strong> Phải chuyển sang dùng <strong>Đáp ứng tần số DTFT</strong> $H(\omega) = \left.H(z)\right|_{z = e^{j\omega}}$ (khi hệ ổn định)!
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 2 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-2">
+        <h2 class="sec-heading"><span class="sec-num">2</span>Điểm cực, Điểm không &amp; 8 Tính chất ROC trên Mặt phẳng $z$</h2>
+
+        <p>
+          Tương tự biến đổi Laplace, Biến đổi Z là <strong>ánh xạ 1–1</strong> giữa dãy $x[n]$ và cặp <strong>$(X(z),\, \text{ROC})$</strong>. Khi làm bài thi tính biến đổi Z thuận, <strong>luôn luôn phải ghi kèm ROC ngay bên cạnh $X(z)$!</strong>
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:44px;">#</th><th>Tính chất của ROC trên Mặt phẳng $z$</th><th>Ý nghĩa / Cách áp dụng nhanh</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td><strong>Dạng hình tròn / vành khăn tâm gốc $O$</strong></td><td>$0 \le R_1 < |z| < R_2 \le \infty$ (chỉ phụ thuộc mô-đun $|z|$).</td></tr>
+              <tr><td><strong>2</strong></td><td><strong>Không bao giờ chứa điểm cực</strong></td><td>Tại cực $z = p_k$ thì $X(z) = \infty$ (nhưng ROC có thể chứa điểm không `○`).</td></tr>
+              <tr><td><strong>3</strong></td><td><strong>Tín hiệu dài hữu hạn</strong></td><td>ROC là toàn mặt phẳng $z$, có thể trừ $z=0$ (nếu có $z^{-k}$, mẫu tại $n>0$) và/hoặc trừ $z=\infty$ (nếu có $z^{+k}$, mẫu tại $n<0$).</td></tr>
+              <tr><td><strong>4</strong></td><td><strong>Tín hiệu bên phải (gồm Nhân quả)</strong></td><td>ROC là <strong>miền ngoài điểm cực xa gốc nhất</strong>: $|z| > R_{\max} = \max_k |p_k|$ (chứa $z=\infty$ nếu nhân quả).</td></tr>
+              <tr><td><strong>5</strong></td><td><strong>Tín hiệu bên trái (Phản nhân quả)</strong></td><td>ROC là <strong>miền trong điểm cực gần gốc nhất</strong>: $|z| < R_{\min} = \min_k |p_k|$ (chứa $z=0$ nếu $x[n]=0\;\forall n>0$).</td></tr>
+              <tr><td><strong>6</strong></td><td><strong>Tín hiệu hai phía</strong></td><td>ROC là <strong>hình vành khăn</strong> $R_1 < |z| < R_2$ giữa hai cực (hoặc $\emptyset$).</td></tr>
+              <tr><td><strong>7</strong></td><td><strong>Tính liên thông</strong></td><td>ROC luôn là một miền liên thông duy nhất, không đứt thành 2 vành khăn rời nhau.</td></tr>
+              <tr><td><strong>8</strong></td><td><strong>Biên tròn đi qua điểm cực</strong></td><td>Với $X(z)$ hữu tỷ, đường tròn biên của ROC luôn đi qua các điểm cực hoặc chạm $0 / \infty$.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 265" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="4" width="808" height="256" rx="10" class="svg-group-box"/>
+<text x="144" y="24" class="svg-title" text-anchor="middle">3a. Bên phải (Nhân quả): |z| > |b|</text>
+<rect x="34" y="34" width="220" height="184" rx="8" fill="#16a34a" fill-opacity="0.18"/>
+<circle cx="144" cy="126" r="68" fill="var(--bg-card)"/>
+<circle cx="144" cy="126" r="36" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<circle cx="144" cy="126" r="68" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<line x1="38.0" y1="126.0" x2="246.8" y2="126.0" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="252.0,126.0 243.9,129.2 243.9,122.8" fill="var(--svg-axis-color)"/>
+<line x1="144.0" y1="216.0" x2="144.0" y2="41.2" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="144.0,36.0 147.2,44.1 140.8,44.1" fill="var(--svg-axis-color)"/>
+<text x="252" y="139" class="svg-axis-label" text-anchor="end" font-style="italic">Re</text>
+<text x="150" y="44" class="svg-axis-label" font-style="italic">Im</text>
+<line x1="175.5" y1="121.5" x2="184.5" y2="130.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="175.5" y1="130.5" x2="184.5" y2="121.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="207.5" y1="121.5" x2="216.5" y2="130.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="207.5" y1="130.5" x2="216.5" y2="121.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<text x="180" y="141" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">a</text>
+<text x="212" y="141" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">b</text>
+<text x="224" y="58" fill="#16a34a" font-size="11" font-weight="800" text-anchor="middle">ROC</text>
+<rect x="28" y="224" width="232" height="24" rx="6" fill="#16a34a" fill-opacity="0.12"/>
+<text x="144" y="240" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">Miền ngoài hình tròn |b|</text>
+<text x="410" y="24" class="svg-title" text-anchor="middle">3b. Hai phía (Vành khăn): |a| < |z| < |b|</text>
+<circle cx="410" cy="126" r="68" fill="#16a34a" fill-opacity="0.18"/>
+<circle cx="410" cy="126" r="36" fill="var(--bg-card)"/>
+<circle cx="410" cy="126" r="36" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<circle cx="410" cy="126" r="68" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<line x1="304.0" y1="126.0" x2="512.8" y2="126.0" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="518.0,126.0 509.9,129.2 509.9,122.8" fill="var(--svg-axis-color)"/>
+<line x1="410.0" y1="216.0" x2="410.0" y2="41.2" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="410.0,36.0 413.2,44.1 406.8,44.1" fill="var(--svg-axis-color)"/>
+<text x="518" y="139" class="svg-axis-label" text-anchor="end" font-style="italic">Re</text>
+<text x="416" y="44" class="svg-axis-label" font-style="italic">Im</text>
+<line x1="441.5" y1="121.5" x2="450.5" y2="130.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="441.5" y1="130.5" x2="450.5" y2="121.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="473.5" y1="121.5" x2="482.5" y2="130.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="473.5" y1="130.5" x2="482.5" y2="121.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<text x="446" y="141" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">a</text>
+<text x="478" y="141" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">b</text>
+<text x="410" y="79" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">ROC</text>
+<rect x="294" y="224" width="232" height="24" rx="6" fill="#4f46e5" fill-opacity="0.12"/>
+<text x="410" y="240" fill="#4f46e5" font-size="10.5" font-weight="800" text-anchor="middle">Hình vành khăn giữa |a| và |b|</text>
+<text x="676" y="24" class="svg-title" text-anchor="middle">3c. Bên trái (Phản nhân quả): |z| < |a|</text>
+<circle cx="676" cy="126" r="36" fill="#16a34a" fill-opacity="0.18"/>
+<circle cx="676" cy="126" r="36" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<circle cx="676" cy="126" r="68" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<line x1="570.0" y1="126.0" x2="778.8" y2="126.0" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="784.0,126.0 775.9,129.2 775.9,122.8" fill="var(--svg-axis-color)"/>
+<line x1="676.0" y1="216.0" x2="676.0" y2="41.2" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="676.0,36.0 679.2,44.1 672.8,44.1" fill="var(--svg-axis-color)"/>
+<text x="784" y="139" class="svg-axis-label" text-anchor="end" font-style="italic">Re</text>
+<text x="682" y="44" class="svg-axis-label" font-style="italic">Im</text>
+<line x1="707.5" y1="121.5" x2="716.5" y2="130.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="707.5" y1="130.5" x2="716.5" y2="121.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="739.5" y1="121.5" x2="748.5" y2="130.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="739.5" y1="130.5" x2="748.5" y2="121.5" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<text x="712" y="141" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">a</text>
+<text x="744" y="141" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">b</text>
+<text x="676" y="114" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">ROC</text>
+<rect x="560" y="224" width="232" height="24" rx="6" fill="#2563eb" fill-opacity="0.12"/>
+<text x="676" y="240" fill="#2563eb" font-size="10.5" font-weight="800" text-anchor="middle">Miền trong hình tròn |a|</text>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 2.1:</strong> 3 dạng miền hội tụ ROC (ngoài hình tròn, vành khăn giữa, trong hình tròn) của cùng một hàm hữu tỷ có 2 cực $|a| < |b|$.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 395" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="4" width="808" height="387" rx="10" class="svg-group-box"/>
+<text x="20" y="23" class="svg-badge-text" fill="#2563eb">BẢN ĐỒ VỊ TRÍ ĐIỂM CỰC TRÊN MẶT PHẲNG z  ↔  DẠNG DÃY ĐÁP ỨNG XUNG h[n] (HỆ NHÂN QUẢ)</text>
+<circle cx="410" cy="206" r="86" fill="#16a34a" fill-opacity="0.11" stroke="#ea580c" stroke-width="2.8"/>
+<line x1="248.0" y1="206.0" x2="568.8" y2="206.0" stroke="var(--svg-axis-color)" stroke-width="1.5"/><polygon points="574.0,206.0 565.9,209.2 565.9,202.8" fill="var(--svg-axis-color)"/>
+<line x1="410.0" y1="358.0" x2="410.0" y2="47.2" stroke="var(--svg-axis-color)" stroke-width="1.5"/><polygon points="410.0,42.0 413.2,50.1 406.8,50.1" fill="var(--svg-axis-color)"/>
+<text x="572" y="221" class="svg-axis-label" text-anchor="end" font-style="italic">Re(z)</text>
+<text x="417" y="52" class="svg-axis-label" font-style="italic">Im(z)</text>
+<text x="410" y="374" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">|p| &lt; 1: Tắt dần (Ổn định)  |  |p| = 1: Biên giới  |  |p| &gt; 1: Bùng nổ</text>
+<line x1="361.0" y1="159.0" x2="371.0" y2="169.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><line x1="361.0" y1="169.0" x2="371.0" y2="159.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="361.0" y1="243.0" x2="371.0" y2="253.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><line x1="361.0" y1="253.0" x2="371.0" y2="243.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="358.0" y1="160.0" x2="226.6" y2="88.5" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="222.0,86.0 230.7,87.1 227.6,92.7" fill="#16a34a"/>
+<rect x="16" y="42" width="200" height="88" rx="8" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.4"/>
+<g transform="translate(16,42)">
+<text x="100.0" y="14" class="svg-title" text-anchor="middle">1. Phức |p|<1: Dao động tắt dần</text>
+<line x1="12" y1="50.2" x2="192" y2="50.2" class="svg-axis"/>
+<line x1="20.0" y1="50.2" x2="20.0" y2="26.7" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="20.0" cy="26.7" r="2.6" fill="#16a34a"/>
+<line x1="36.2" y1="50.2" x2="36.2" y2="39.2" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="36.2" cy="39.2" r="2.6" fill="#16a34a"/>
+<line x1="52.4" y1="50.2" x2="52.4" y2="55.0" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="52.4" cy="55.0" r="2.6" fill="#16a34a"/>
+<line x1="68.6" y1="50.2" x2="68.6" y2="61.7" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="68.6" cy="61.7" r="2.6" fill="#16a34a"/>
+<line x1="84.8" y1="50.2" x2="84.8" y2="57.8" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="84.8" cy="57.8" r="2.6" fill="#16a34a"/>
+<line x1="101.0" y1="50.2" x2="101.0" y2="49.9" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="101.0" cy="49.9" r="2.6" fill="#16a34a"/>
+<line x1="117.2" y1="50.2" x2="117.2" y2="45.0" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="117.2" cy="45.0" r="2.6" fill="#16a34a"/>
+<line x1="133.4" y1="50.2" x2="133.4" y2="45.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="133.4" cy="45.6" r="2.6" fill="#16a34a"/>
+<line x1="149.6" y1="50.2" x2="149.6" y2="49.2" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="149.6" cy="49.2" r="2.6" fill="#16a34a"/>
+<line x1="165.8" y1="50.2" x2="165.8" y2="52.2" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="165.8" cy="52.2" r="2.6" fill="#16a34a"/>
+<line x1="182.0" y1="50.2" x2="182.0" y2="52.7" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="182.0" cy="52.7" r="2.6" fill="#16a34a"/>
+</g>
+<line x1="349.0" y1="201.0" x2="359.0" y2="211.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><line x1="349.0" y1="211.0" x2="359.0" y2="201.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="346.0" y1="206.0" x2="227.2" y2="198.3" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="222.0,198.0 230.3,195.3 229.9,201.7" fill="#16a34a"/>
+<rect x="16" y="154" width="200" height="88" rx="8" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.4"/>
+<g transform="translate(16,154)">
+<text x="100.0" y="14" class="svg-title" text-anchor="middle">2. -1 < p < 0: Tắt dần ĐAN DẤU</text>
+<line x1="12" y1="50.2" x2="192" y2="50.2" class="svg-axis"/>
+<line x1="20.0" y1="50.2" x2="20.0" y2="26.7" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="20.0" cy="26.7" r="2.6" fill="#16a34a"/>
+<line x1="38.0" y1="50.2" x2="38.0" y2="67.1" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="38.0" cy="67.1" r="2.6" fill="#16a34a"/>
+<line x1="56.0" y1="50.2" x2="56.0" y2="38.0" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="56.0" cy="38.0" r="2.6" fill="#16a34a"/>
+<line x1="74.0" y1="50.2" x2="74.0" y2="58.9" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="74.0" cy="58.9" r="2.6" fill="#16a34a"/>
+<line x1="92.0" y1="50.2" x2="92.0" y2="43.9" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="92.0" cy="43.9" r="2.6" fill="#16a34a"/>
+<line x1="110.0" y1="50.2" x2="110.0" y2="54.7" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="110.0" cy="54.7" r="2.6" fill="#16a34a"/>
+<line x1="128.0" y1="50.2" x2="128.0" y2="46.9" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="128.0" cy="46.9" r="2.6" fill="#16a34a"/>
+<line x1="146.0" y1="50.2" x2="146.0" y2="52.5" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="146.0" cy="52.5" r="2.6" fill="#16a34a"/>
+<line x1="164.0" y1="50.2" x2="164.0" y2="48.5" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="164.0" cy="48.5" r="2.6" fill="#16a34a"/>
+<line x1="182.0" y1="50.2" x2="182.0" y2="51.4" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="182.0" cy="51.4" r="2.6" fill="#16a34a"/>
+</g>
+<line x1="457.0" y1="201.0" x2="467.0" y2="211.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><line x1="457.0" y1="211.0" x2="467.0" y2="201.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="458.0" y1="214.0" x2="226.8" y2="306.1" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="222.0,308.0 228.4,302.0 230.7,308.0" fill="#16a34a"/>
+<rect x="16" y="266" width="200" height="88" rx="8" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.4"/>
+<g transform="translate(16,266)">
+<text x="100.0" y="14" class="svg-title" text-anchor="middle">3. 0 < p < 1: Tắt dần cùng dấu</text>
+<line x1="12" y1="68.3" x2="192" y2="68.3" class="svg-axis"/>
+<line x1="20.0" y1="68.3" x2="20.0" y2="29.7" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="20.0" cy="29.7" r="2.6" fill="#16a34a"/>
+<line x1="38.0" y1="68.3" x2="38.0" y2="40.5" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="38.0" cy="40.5" r="2.6" fill="#16a34a"/>
+<line x1="56.0" y1="68.3" x2="56.0" y2="48.3" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="56.0" cy="48.3" r="2.6" fill="#16a34a"/>
+<line x1="74.0" y1="68.3" x2="74.0" y2="53.9" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="74.0" cy="53.9" r="2.6" fill="#16a34a"/>
+<line x1="92.0" y1="68.3" x2="92.0" y2="57.9" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="92.0" cy="57.9" r="2.6" fill="#16a34a"/>
+<line x1="110.0" y1="68.3" x2="110.0" y2="60.8" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="110.0" cy="60.8" r="2.6" fill="#16a34a"/>
+<line x1="128.0" y1="68.3" x2="128.0" y2="62.9" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="128.0" cy="62.9" r="2.6" fill="#16a34a"/>
+<line x1="146.0" y1="68.3" x2="146.0" y2="64.4" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="146.0" cy="64.4" r="2.6" fill="#16a34a"/>
+<line x1="164.0" y1="68.3" x2="164.0" y2="65.5" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="164.0" cy="65.5" r="2.6" fill="#16a34a"/>
+<line x1="182.0" y1="68.3" x2="182.0" y2="66.3" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="182.0" cy="66.3" r="2.6" fill="#16a34a"/>
+</g>
+<line x1="487.0" y1="119.0" x2="497.0" y2="129.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="487.0" y1="129.0" x2="497.0" y2="119.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="487.0" y1="283.0" x2="497.0" y2="293.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="487.0" y1="293.0" x2="497.0" y2="283.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="500.0" y1="120.0" x2="593.1" y2="87.7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="598.0,86.0 591.4,91.7 589.3,85.6" fill="#dc2626"/>
+<rect x="604" y="42" width="200" height="88" rx="8" fill="var(--bg-card)" stroke="#dc2626" stroke-width="1.4"/>
+<g transform="translate(604,42)">
+<text x="100.0" y="14" class="svg-title" text-anchor="middle">4. Phức |p|>1: Dao động bùng nổ</text>
+<line x1="12" y1="50.2" x2="192" y2="50.2" class="svg-axis"/>
+<line x1="20.0" y1="50.2" x2="20.0" y2="45.0" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="20.0" cy="45.0" r="2.6" fill="#dc2626"/>
+<line x1="38.0" y1="50.2" x2="38.0" y2="46.5" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="38.0" cy="46.5" r="2.6" fill="#dc2626"/>
+<line x1="56.0" y1="50.2" x2="56.0" y2="52.7" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="56.0" cy="52.7" r="2.6" fill="#dc2626"/>
+<line x1="74.0" y1="50.2" x2="74.0" y2="59.2" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="74.0" cy="59.2" r="2.6" fill="#dc2626"/>
+<line x1="92.0" y1="50.2" x2="92.0" y2="59.2" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="92.0" cy="59.2" r="2.6" fill="#dc2626"/>
+<line x1="110.0" y1="50.2" x2="110.0" y2="49.6" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="110.0" cy="49.6" r="2.6" fill="#dc2626"/>
+<line x1="128.0" y1="50.2" x2="128.0" y2="36.0" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="128.0" cy="36.0" r="2.6" fill="#dc2626"/>
+<line x1="146.0" y1="50.2" x2="146.0" y2="30.8" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="146.0" cy="30.8" r="2.6" fill="#dc2626"/>
+<line x1="164.0" y1="50.2" x2="164.0" y2="43.8" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="164.0" cy="43.8" r="2.6" fill="#dc2626"/>
+<line x1="182.0" y1="50.2" x2="182.0" y2="70.0" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="182.0" cy="70.0" r="2.6" fill="#dc2626"/>
+</g>
+<line x1="531.0" y1="201.0" x2="541.0" y2="211.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="531.0" y1="211.0" x2="541.0" y2="201.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="544.0" y1="206.0" x2="592.8" y2="198.8" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="598.0,198.0 590.4,202.3 589.5,196.0" fill="#dc2626"/>
+<rect x="604" y="154" width="200" height="88" rx="8" fill="var(--bg-card)" stroke="#dc2626" stroke-width="1.4"/>
+<g transform="translate(604,154)">
+<text x="100.0" y="14" class="svg-title" text-anchor="middle">5. Thực p > 1: Bùng nổ cùng dấu</text>
+<line x1="12" y1="68.3" x2="192" y2="68.3" class="svg-axis"/>
+<line x1="20.0" y1="68.3" x2="20.0" y2="62.1" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="20.0" cy="62.1" r="2.6" fill="#dc2626"/>
+<line x1="40.2" y1="68.3" x2="40.2" y2="60.5" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="40.2" cy="60.5" r="2.6" fill="#dc2626"/>
+<line x1="60.5" y1="68.3" x2="60.5" y2="58.5" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="60.5" cy="58.5" r="2.6" fill="#dc2626"/>
+<line x1="80.8" y1="68.3" x2="80.8" y2="55.9" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="80.8" cy="55.9" r="2.6" fill="#dc2626"/>
+<line x1="101.0" y1="68.3" x2="101.0" y2="52.7" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="101.0" cy="52.7" r="2.6" fill="#dc2626"/>
+<line x1="121.2" y1="68.3" x2="121.2" y2="48.7" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="121.2" cy="48.7" r="2.6" fill="#dc2626"/>
+<line x1="141.5" y1="68.3" x2="141.5" y2="43.6" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="141.5" cy="43.6" r="2.6" fill="#dc2626"/>
+<line x1="161.8" y1="68.3" x2="161.8" y2="37.2" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="161.8" cy="37.2" r="2.6" fill="#dc2626"/>
+<line x1="182.0" y1="68.3" x2="182.0" y2="29.1" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="182.0" cy="29.1" r="2.6" fill="#dc2626"/>
+</g>
+<line x1="458.0" y1="134.0" x2="468.0" y2="144.0" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/><line x1="458.0" y1="144.0" x2="468.0" y2="134.0" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="458.0" y1="268.0" x2="468.0" y2="278.0" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/><line x1="458.0" y1="278.0" x2="468.0" y2="268.0" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="471.0" y1="277.0" x2="592.9" y2="306.8" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="598.0,308.0 589.4,309.2 590.9,303.0" fill="#ea580c"/>
+<rect x="604" y="266" width="200" height="88" rx="8" fill="var(--bg-card)" stroke="#ea580c" stroke-width="1.4"/>
+<g transform="translate(604,266)">
+<text x="100.0" y="14" class="svg-title" text-anchor="middle">6. |p| = 1: Dao động biên giới</text>
+<line x1="12" y1="50.2" x2="192" y2="50.2" class="svg-axis"/>
+<line x1="20.0" y1="50.2" x2="20.0" y2="29.0" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="20.0" cy="29.0" r="2.6" fill="#ea580c"/>
+<line x1="36.2" y1="50.2" x2="36.2" y2="37.0" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="36.2" cy="37.0" r="2.6" fill="#ea580c"/>
+<line x1="52.4" y1="50.2" x2="52.4" y2="55.0" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="52.4" cy="55.0" r="2.6" fill="#ea580c"/>
+<line x1="68.6" y1="50.2" x2="68.6" y2="69.3" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="68.6" cy="69.3" r="2.6" fill="#ea580c"/>
+<line x1="84.8" y1="50.2" x2="84.8" y2="69.1" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="84.8" cy="69.1" r="2.6" fill="#ea580c"/>
+<line x1="101.0" y1="50.2" x2="101.0" y2="54.6" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="101.0" cy="54.6" r="2.6" fill="#ea580c"/>
+<line x1="117.2" y1="50.2" x2="117.2" y2="36.8" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="117.2" cy="36.8" r="2.6" fill="#ea580c"/>
+<line x1="133.4" y1="50.2" x2="133.4" y2="29.0" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="133.4" cy="29.0" r="2.6" fill="#ea580c"/>
+<line x1="149.6" y1="50.2" x2="149.6" y2="37.3" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="149.6" cy="37.3" r="2.6" fill="#ea580c"/>
+<line x1="165.8" y1="50.2" x2="165.8" y2="55.3" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="165.8" cy="55.3" r="2.6" fill="#ea580c"/>
+<line x1="182.0" y1="50.2" x2="182.0" y2="69.4" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="182.0" cy="69.4" r="2.6" fill="#ea580c"/>
+</g>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 2.2:</strong> Bản đồ vị trí điểm cực trên mặt phẳng $z$ quyết định trực tiếp dạng dãy đáp ứng xung $h[n]$ của hệ nhân quả: bán kính $|p|$ quyết định tắt dần/bùng nổ, còn góc pha $\omega_0$ quyết định tần số dao động (bán trục âm $p < 0$ làm dãy đan dấu!).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PHÒNG LAB MẶT PHẲNG z & ĐIỂM CỰC TƯƠNG TÁC -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-lab">
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4>🔬 Phòng thí nghiệm Mặt phẳng $z$ &amp; Điểm cực (Interactive $z$-Plane Pole-Zero Lab)</h4>
+            <span class="status-pill status-ok" id="zpStatusBadge">✓ ỔN ĐỊNH BIBO (|p| &lt; 1, ROC chứa |z|=1)</span>
+          </div>
+
+          <div class="lab-mode-bar">
+            <span style="font-size:13px; font-weight:700; color:var(--text-muted);">Chế độ điểm cực:</span>
+            <button class="lab-pill active" data-mode="complex">Cặp cực phức liên hợp ($r e^{\pm j\omega_0}$)</button>
+            <button class="lab-pill" data-mode="single">1 Cực thực đơn ($p = r\cos\omega_0$)</button>
+            <button class="lab-pill" data-mode="double">Cực kép thực ($(1 - p z^{-1})^2$)</button>
+          </div>
+
+          <div class="lab-sliders-grid">
+            <div class="ctrl-item">
+              <div class="ctrl-label-row">
+                <span>Bán kính điểm cực $r = |p|$ (kéo trực tiếp trên mặt phẳng $z$!)</span>
+                <span class="val-badge" id="zpRVal">r = 0.80</span>
+              </div>
+              <input type="range" id="zpRSlider" min="0.05" max="1.45" step="0.02" value="0.80">
+            </div>
+            <div class="ctrl-item" id="zpWWrap">
+              <div class="ctrl-label-row">
+                <span>Góc pha $\omega_0 \in [0, \pi]$ (kéo tới $\pi$ để thấy dãy đan dấu!)</span>
+                <span class="val-badge" id="zpWVal">ω₀ = 0.25π</span>
+              </div>
+              <input type="range" id="zpWSlider" min="0" max="3.1416" step="0.05" value="0.7854">
+            </div>
+          </div>
+
+          <div class="zplane-lab-grid">
+            <div class="canvas-wrap">
+              <canvas id="zPlaneCanvas" class="lab-canvas"></canvas>
+            </div>
+            <div class="right-canvas-stack">
+              <div class="canvas-wrap"><canvas id="hnCanvas" class="lab-canvas"></canvas></div>
+              <div class="canvas-wrap"><canvas id="hjwCanvas" class="lab-canvas"></canvas></div>
+            </div>
+          </div>
+          <div class="lab-readout" id="zpReadout"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 3 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-3">
+        <h2 class="sec-heading"><span class="sec-num">3</span>Trọn bộ 10 Tính chất &amp; Bảng Cặp Biến đổi Z Chuẩn</h2>
+
+        <h3 class="sub-heading" id="muc-3-1">3.1. Bảng 10 Tính chất cốt lõi (kèm Quy tắc biến đổi ROC)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tính chất</th>
+                <th>Miền Thời gian $\leftrightarrow$ Miền $z$</th>
+                <th>Quy tắc ROC &amp; Mẹo tránh bẫy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tuyến tính</strong></td>
+                <td>$a_1 x_1[n] + a_2 x_2[n] \leftrightarrow a_1 X_1(z) + a_2 X_2(z)$</td>
+                <td>$\text{ROC} \supseteq \text{ROC}_1 \cap \text{ROC}_2$.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Dịch thời gian</strong><br><small>(Hai phía vs Một phía!)</small></td>
+                <td><em>Hai phía:</em> $x[n - n_0] \leftrightarrow z^{-n_0}X(z)$<br><em>Một phía ($\mathcal{Z}^+$):</em><br>$\mathcal{Z}^+\{x[n-1]\} = x[-1] + z^{-1}X^+(z)$<br>$\mathcal{Z}^+\{x[n-2]\} = x[-2] + x[-1]z^{-1} + z^{-2}X^+(z)$<br>$\mathcal{Z}^+\{x[n-k]\} = z^{-k}\!\left[X^+(z) + \sum_{m=1}^{k} x[-m]z^m\right]$<br><small>(Dịch sớm: $\mathcal{Z}^+\{x[n+1]\} = zX^+(z) - zx[0]$)</small></td>
+                <td>$\text{ROC}' = \text{ROC}$ (có thể thêm/bớt $0, \infty$).<br><strong>Mẹo bẫy:</strong> $a^n u[n-k] = a^k\cdot a^{n-k}u[n-k] \leftrightarrow a^k z^{-k}\frac{1}{1-az^{-1}}$!</td>
+              </tr>
+              <tr>
+                <td><strong>3. Co giãn miền $z$</strong><br><small>(Nhân $a^n$)</small></td>
+                <td>$a^n x[n] \leftrightarrow X(a^{-1}z)$</td>
+                <td>Thay $z \to a^{-1}z$: $|a|R_- < |z| < |a|R_+$. Suy nhanh $r^n\cos(\omega_0 n)u[n]$, $r^n\sin(\omega_0 n)u[n]$.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Đảo thời gian</strong></td>
+                <td>$x[-n] \leftrightarrow X(z^{-1})$</td>
+                <td>$\dfrac{1}{R_+} < |z| < \dfrac{1}{R_-}$ (thay $z \to z^{-1}$).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Đạo hàm miền $z$</strong></td>
+                <td>$n\,x[n] \leftrightarrow -z\dfrac{dX(z)}{dz}$</td>
+                <td>$\text{ROC}' = \text{ROC}$. Suy ra $n a^n u[n] \leftrightarrow \dfrac{az^{-1}}{(1-az^{-1})^2}$!</td>
+              </tr>
+              <tr>
+                <td><strong>6. Tích chập</strong></td>
+                <td>$x_1[n] * x_2[n] \leftrightarrow X_1(z)X_2(z)$</td>
+                <td>$\text{ROC} \supseteq \text{ROC}_1 \cap \text{ROC}_2$.</td>
+              </tr>
+              <tr>
+                <td><strong>7. Liên hợp phức</strong></td>
+                <td>$x^*[n] \leftrightarrow X^*(z^*)$</td>
+                <td>$\text{ROC}' = \text{ROC}$.</td>
+              </tr>
+              <tr>
+                <td><strong>8. Tổng tích lũy</strong></td>
+                <td>$\displaystyle\sum_{k=-\infty}^{n} x[k] \leftrightarrow \frac{1}{1 - z^{-1}}X(z)$</td>
+                <td>$\text{ROC}' \supseteq \text{ROC} \cap \{|z| > 1\}$.</td>
+              </tr>
+              <tr>
+                <td><strong>9. Giá trị đầu (IVT)</strong></td>
+                <td>$x[0] = \displaystyle\lim_{z \to \infty} X(z)$</td>
+                <td>Chỉ áp dụng cho tín hiệu nhân quả ($x[n] = 0\;\forall n < 0$).</td>
+              </tr>
+              <tr>
+                <td><strong>10. Giá trị cuối (FVT)</strong></td>
+                <td>$\displaystyle\lim_{n \to \infty} x[n] = \lim_{z \to 1} (1 - z^{-1})X(z)$</td>
+                <td><strong>Điều kiện:</strong> Mọi cực của $(1-z^{-1})X(z)$ phải nằm hẳn trong $|z| < 1$!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ 2 Cạm bẫy kinh điển dễ mất điểm nhất Chương 5</div>
+          <ul>
+            <li><strong>Bẫy 1 ($u[-n]$ vs $u[-n-1]$):</strong> Dùng phép lật $x[-n] \leftrightarrow X(z^{-1})$ từ $a^n u[n]$ ta được $a^{-n}u[-n] \leftrightarrow \dfrac{1}{1 - az}$ ($|z| < \frac{1}{|a|}$). Còn $-a^n u[-n-1] \leftrightarrow \dfrac{1}{1 - az^{-1}}$ ($|z| < |a|$). Khác nhau vì $u[-n]$ <strong>có chứa $n=0$</strong> còn $u[-n-1]$ không chứa $n=0$!</li>
+            <li><strong>Bẫy 2 (Cực kép có hay không có $az^{-1}$ trên tử):</strong>
+              $$\frac{az^{-1}}{(1 - az^{-1})^2} \longleftrightarrow \mathbf{n\,a^n u[n]}, \qquad\text{NHƯNG}\qquad \frac{1}{(1 - az^{-1})^2} \longleftrightarrow \mathbf{(n + 1)a^n u[n] = a^n u[n] + n a^n u[n]}$$
+            </li>
+          </ul>
+        </div>
+
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Giải tay 2 Ví dụ Vận dụng Kết hợp nhiều Tính chất</div>
+          <p><strong>Ví dụ A (Tổng hợp tính chất):</strong> Tìm $X(z)$ và ROC của $x[n] = n\!\left(-\frac{1}{2}\right)^n u[n] * \left(\frac{1}{4}\right)^{-n}u[-n] + \left(\frac{1}{2}\right)^n u[n - 2]$.</p>
+          <ul>
+            <li>$x_1[n] = n(-\frac{1}{2})^n u[n] \leftrightarrow \dfrac{-\frac{1}{2}z^{-1}}{(1 + \frac{1}{2}z^{-1})^2}$, $\;|z| > \frac{1}{2}$.</li>
+            <li>$x_2[n] = (\frac{1}{4})^{-n}u[-n]$ (lật từ $(\frac{1}{4})^n u[n]$) $\leftrightarrow \dfrac{1}{1 - \frac{1}{4}z}$, $\;|z^{-1}| > \frac{1}{4} \iff |z| < 4$.</li>
+            <li>$x_3[n] = (\frac{1}{2})^n u[n-2] = \frac{1}{4}(\frac{1}{2})^{n-2}u[n-2] \leftrightarrow \dfrac{1}{4}\dfrac{z^{-2}}{1 - \frac{1}{2}z^{-1}}$, $\;|z| > \frac{1}{2}$.</li>
+            <li>Tổng hợp (tích chập $\to$ nhân, cộng $\to$ cộng, giao các ROC):
+              $$\mathbf{X(z) = \frac{-\frac{1}{2}z^{-1}}{\left(1 + \frac{1}{2}z^{-1}\right)^2}\cdot\frac{1}{1 - \frac{1}{4}z} + \frac{1}{4}\frac{z^{-2}}{1 - \frac{1}{2}z^{-1}}}, \qquad \mathbf{\text{ROC: }\frac{1}{2} < |z| < 4}$$
+            </li>
+          </ul>
+          <hr style="border:none; border-top:1px dashed var(--border-strong); margin:12px 0;">
+          <p><strong>Ví dụ B (Tính tích chập bằng Biến đổi Z):</strong> Tính $x[n] * y[n]$ với $x[n] = (\frac{1}{3})^n u[n-1]$ và $y[n] = (\frac{1}{2})^n u[n+1]$.</p>
+          <ul>
+            <li>Đồng bộ hệ số: $x[n] = \frac{1}{3}(\frac{1}{3})^{n-1}u[n-1] \leftrightarrow \frac{1}{3}\frac{z^{-1}}{1 - \frac{1}{3}z^{-1}}$ ($|z|>\frac{1}{3}$); $\;y[n] = 2(\frac{1}{2})^{n+1}u[n+1] \leftrightarrow \frac{2z}{1 - \frac{1}{2}z^{-1}}$ ($|z|>\frac{1}{2}$).</li>
+            <li>Nhân lại ($z^{-1}\cdot z = 1$ triệt tiêu gọn!):
+              $$X(z)Y(z) = \frac{2}{3}\cdot\frac{1}{(1 - \frac{1}{3}z^{-1})(1 - \frac{1}{2}z^{-1})} = \frac{2}{3}\left(\frac{3}{1 - \frac{1}{2}z^{-1}} - \frac{2}{1 - \frac{1}{3}z^{-1}}\right), \quad |z| > \frac{1}{2}$$
+              $$\implies \mathbf{x[n] * y[n] = \frac{2}{3}\left[3\left(\frac{1}{2}\right)^n - 2\left(\frac{1}{3}\right)^n\right]u[n]}$$
+            </li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading" id="muc-3-2">3.2. Bảng Cặp Biến đổi Z Chuẩn (Đủ cả dạng $z^{-1}$ và $z$)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tín hiệu $x[n]$</th><th>Dạng biến $z^{-1}$</th><th>Dạng biến $z$</th><th>ROC</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$\delta[n]$</td><td>$1$</td><td>$1$</td><td>Mọi $z \in \mathbb{C}$</td></tr>
+              <tr><td>$\delta[n - m]$</td><td>$z^{-m}$</td><td>$\dfrac{1}{z^m}$</td><td>$z \ne 0$ ($m>0$); $z \ne \infty$ ($m<0$)</td></tr>
+              <tr><td>$u[n]$</td><td>$\dfrac{1}{1 - z^{-1}}$</td><td>$\dfrac{z}{z - 1}$</td><td>$|z| > 1$</td></tr>
+              <tr><td>$-u[-n - 1]$</td><td>$\dfrac{1}{1 - z^{-1}}$</td><td>$\dfrac{z}{z - 1}$</td><td>$|z| < 1$</td></tr>
+              <tr><td>$a^n u[n]$</td><td>$\dfrac{1}{1 - az^{-1}}$</td><td>$\dfrac{z}{z - a}$</td><td>$|z| > |a|$</td></tr>
+              <tr><td>$-a^n u[-n - 1]$</td><td>$\dfrac{1}{1 - az^{-1}}$</td><td>$\dfrac{z}{z - a}$</td><td>$|z| < |a|$</td></tr>
+              <tr><td>$n a^n u[n]$</td><td>$\dfrac{az^{-1}}{(1 - az^{-1})^2}$</td><td>$\dfrac{az}{(z - a)^2}$</td><td>$|z| > |a|$</td></tr>
+              <tr><td>$-n a^n u[-n - 1]$</td><td>$\dfrac{az^{-1}}{(1 - az^{-1})^2}$</td><td>$\dfrac{az}{(z - a)^2}$</td><td>$|z| < |a|$</td></tr>
+              <tr><td>$(n + 1)a^n u[n]$</td><td>$\dfrac{1}{(1 - az^{-1})^2}$</td><td>$\dfrac{z^2}{(z - a)^2}$</td><td>$|z| > |a|$</td></tr>
+              <tr><td>$a^n\;(0 \le n \le N-1)$</td><td>$\dfrac{1 - a^N z^{-N}}{1 - az^{-1}}$</td><td>$\dfrac{z^N - a^N}{z^{N-1}(z - a)}$</td><td>$|z| > 0$</td></tr>
+              <tr><td>$\cos(\omega_0 n)u[n]$</td><td>$\dfrac{1 - \cos(\omega_0)z^{-1}}{1 - 2\cos(\omega_0)z^{-1} + z^{-2}}$</td><td>$\dfrac{z(z - \cos\omega_0)}{z^2 - 2z\cos\omega_0 + 1}$</td><td>$|z| > 1$</td></tr>
+              <tr><td>$\sin(\omega_0 n)u[n]$</td><td>$\dfrac{\sin(\omega_0)z^{-1}}{1 - 2\cos(\omega_0)z^{-1} + z^{-2}}$</td><td>$\dfrac{z\sin\omega_0}{z^2 - 2z\cos\omega_0 + 1}$</td><td>$|z| > 1$</td></tr>
+              <tr><td>$r^n\cos(\omega_0 n)u[n]$</td><td>$\dfrac{1 - r\cos(\omega_0)z^{-1}}{1 - 2r\cos(\omega_0)z^{-1} + r^2 z^{-2}}$</td><td>$\dfrac{z(z - r\cos\omega_0)}{z^2 - 2rz\cos\omega_0 + r^2}$</td><td>$|z| > r$</td></tr>
+              <tr><td>$r^n\sin(\omega_0 n)u[n]$</td><td>$\dfrac{r\sin(\omega_0)z^{-1}}{1 - 2r\cos(\omega_0)z^{-1} + r^2 z^{-2}}$</td><td>$\dfrac{rz\sin\omega_0}{z^2 - 2rz\cos\omega_0 + r^2}$</td><td>$|z| > r$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 4 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-4">
+        <h2 class="sec-heading"><span class="sec-num">4</span>Biến đổi Z Ngược (Đầy đủ 3 Phương pháp)</h2>
+
+        <h3 class="sub-heading">4.1. Phương pháp 1 (Trọng tâm thi) – Phân tích Phân thức Tối giản</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Cách A: Phân tích theo biến $z^{-1}$ (Chuẩn bài giảng)</h4>
+            <p>Viết $X(z)$ theo $z^{-1}$. Nếu tử có thừa số $z^{-k}$ thì <strong>tạm tách $z^{-k}$ ra ngoài</strong>, biến đổi ngược phần còn lại thành $f[n]$, cuối cùng dịch $n \to n - k$. Nếu $\deg(\text{tử}) \ge \deg(\text{mẫu})$ theo $z^{-1}$, chia đa thức trước để tách các xung $c_m\delta[n-m]$.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Cách B: Phân tích theo $\dfrac{X(z)}{z}$ (Chuẩn sách Haykin)</h4>
+            <p>Rất tiện khi đề cho $X(z)$ theo lũy thừa dương của $z$: tách $\dfrac{X(z)}{z} = \sum\dfrac{A_i}{z - p_i} + \dots$, sau đó nhân lại $z$ để tra ngay bảng $\dfrac{z}{z - p_i}$ và $\dfrac{az}{(z - a)^2}$!</p>
+          </div>
+        </div>
+
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Giải tay 3 Ví dụ Kinh điển về Biến đổi Z Ngược</div>
+          <p><strong>Ví dụ (a) – ROC vành khăn:</strong> $X(z) = \dfrac{z(z - 4)}{(z - 1)(z - 2)}$ với ROC: $1 < |z| < 2$.</p>
+          <ul>
+            <li>Viết theo $z^{-1}$: $X(z) = \dfrac{1 - 4z^{-1}}{(1 - z^{-1})(1 - 2z^{-1})} = \dfrac{A}{1 - z^{-1}} + \dfrac{B}{1 - 2z^{-1}}$.</li>
+            <li>Che tay Heaviside: $A = \left.\frac{1-4z^{-1}}{1-2z^{-1}}\right|_{z^{-1}=1} = 3$; $\;B = \left.\frac{1-4z^{-1}}{1-z^{-1}}\right|_{z^{-1}=1/2} = -2$.</li>
+            <li>Đối chiếu ROC $1 < |z| < 2$: $|z|>1 \Rightarrow \frac{3}{1-z^{-1}} \leftrightarrow 3u[n]$; $|z|<2 \Rightarrow \frac{-2}{1-2z^{-1}} \leftrightarrow +2\cdot 2^n u[-n-1]$:
+              $$\implies \mathbf{x[n] = 3u[n] + 2\cdot 2^n u[-n - 1]}$$
+            </li>
+          </ul>
+          <hr style="border:none; border-top:1px dashed var(--border-strong); margin:12px 0;">
+          <p><strong>Ví dụ (b) – Tách nhân tử trễ $z^{-1}$ &amp; Biện luận đủ 3 ROC:</strong> $X(z) = \dfrac{z - 1}{(z - 2)(z - 3)}$.</p>
+          <ul>
+            <li>Đưa về $z^{-1}$ và tách $z^{-1}$ ra ngoài: $X(z) = z^{-1}\dfrac{1 - z^{-1}}{(1 - 2z^{-1})(1 - 3z^{-1})} = z^{-1}\!\left(\dfrac{-1}{1 - 2z^{-1}} + \dfrac{2}{1 - 3z^{-1}}\right)$.</li>
+            <li>Gọi $f[n]$ là biến đổi ngược của phần trong ngoặc; sau khi dịch $n \to n - 1$ (chú ý $u[-(n-1)-1] = u[-n]$!):
+              <ul>
+                <li><strong>$|z| > 3$:</strong> $x[n] = \big[-2^{n-1} + 2\cdot 3^{n-1}\big]u[n - 1]$.</li>
+                <li><strong>$2 < |z| < 3$:</strong> $x[n] = -2^{n-1}u[n - 1] - 2\cdot 3^{n-1}u[-n]$.</li>
+                <li><strong>$|z| < 2$:</strong> $x[n] = \big[2^{n-1} - 2\cdot 3^{n-1}\big]u[-n]$.</li>
+              </ul>
+            </li>
+          </ul>
+          <hr style="border:none; border-top:1px dashed var(--border-strong); margin:12px 0;">
+          <p><strong>Ví dụ (c) – Cực kép &amp; Cực phức liên hợp:</strong> Với mẫu phức bậc $2$ dạng $1 - 2r\cos(\omega_0)z^{-1} + r^2 z^{-2}$, tìm $r$ từ hệ số $z^{-2}$, tìm $\cos\omega_0$ từ hệ số $z^{-1}$, rồi tách tử số thành $A[1 - r\cos(\omega_0)z^{-1}] + B[r\sin(\omega_0)z^{-1}]$ để đọc thẳng $r^n(A\cos\omega_0 n + B\sin\omega_0 n)u[n]$!</p>
+        </div>
+
+        <h3 class="sub-heading">4.2. Phương pháp 2 (Chia đa thức trực tiếp) &amp; Phương pháp 3 (Thặng dư)</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">📘 Quy tắc Khai triển Chuỗi Lũy thừa &amp; Định lý Thặng dư</div>
+          <ul>
+            <li><strong>Phương pháp 2 – Chia đa thức trực tiếp (Long Division):</strong>
+              <ul>
+                <li>Nếu ROC là <strong>miền ngoài $|z| > R_{\max}$</strong> (dãy bên phải): Sắp xếp tử &amp; mẫu theo <strong>lũy thừa tăng dần của $z^{-1}$</strong> rồi chia để thu các hệ số $n \ge 0$.</li>
+                <li>Nếu ROC là <strong>miền trong $|z| < R_{\min}$</strong> (dãy bên trái): Sắp xếp tử &amp; mẫu theo <strong>lũy thừa tăng dần của $z$</strong> rồi chia để thu các hệ số $n \le 0$.</li>
+              </ul>
+              <em>Ví dụ với $X(z) = \dfrac{1}{1 - 1.5z^{-1} + 0.5z^{-2}}$:</em>
+              <ul>
+                <li>Với $|z| > 1$: chia $1$ cho $(1 - 1.5z^{-1} + 0.5z^{-2}) = 1 + \frac{3}{2}z^{-1} + \frac{7}{4}z^{-2} + \frac{15}{8}z^{-3} + \dots \implies x[n] = \{1^*, 1.5, 1.75, 1.875, \dots\}$.</li>
+                <li>Với $|z| < 0.5$: viết $X(z) = \dfrac{z^2}{0.5 - 1.5z + z^2}$, chia tăng dần theo $z$: $2z^2 + 6z^3 + 14z^4 + 30z^5 + \dots \implies x[-2]=2, x[-3]=6, x[-4]=14, x[-5]=30\dots$</li>
+              </ul>
+            </li>
+            <li><strong>Phương pháp 3 – Định lý Thặng dư (Residue Theorem):</strong>
+              $$x[n] = \sum_{p_k \text{ nằm trong } C} \text{Res}\big[X(z)z^{n-1},\, p_k\big], \qquad \text{với cực bội }m:\; \text{Res} = \frac{1}{(m-1)!}\lim_{z\to p_k}\frac{d^{m-1}}{dz^{m-1}}\!\Big[(z - p_k)^m X(z)z^{n-1}\Big]$$
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 5 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-5">
+        <h2 class="sec-heading"><span class="sec-num">5</span>Phân tích &amp; Thiết kế Hệ LTI Rời rạc bằng Hàm truyền $H(z)$</h2>
+
+        <h3 class="sub-heading" id="muc-5-1">5.1. Nhân quả, Ổn định BIBO &amp; Ổn định hóa bằng Phản hồi âm</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">📘 Định lý Vàng về Nhân quả &amp; Ổn định trên Mặt phẳng $z$</div>
+          <ul>
+            <li><strong>Hàm truyền từ PTSP:</strong> $\sum_{k=0}^{N} a_k y[n-k] = \sum_{m=0}^{M} b_m x[n-m] \Longleftrightarrow H(z) = \dfrac{Y(z)}{X(z)} = \dfrac{\sum_{m=0}^{M} b_m z^{-m}}{\sum_{k=0}^{N} a_k z^{-k}}$.</li>
+            <li><strong>Nhân quả:</strong> ROC dạng $|z| > R_{\max}$ VÀ chứa $z = \infty$ (tức $\deg(\text{tử}) \le \deg(\text{mẫu})$ theo biến $z$).</li>
+            <li><strong>Ổn định BIBO:</strong> ROC chứa đường tròn đơn vị $|z| = 1$.</li>
+            <li><strong>⭐ ĐỊNH LÝ VÀNG (Hệ LTI rời rạc nhân quả hữu tỷ):</strong> Hệ ổn định BIBO <strong>khi và chỉ khi TẤT CẢ các điểm cực nằm hẳn bên trong đường tròn đơn vị</strong>:
+              $$|p_k| < 1, \qquad \forall k = 1, \dots, N$$
+            </li>
+          </ul>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Ví dụ Cảnh báo cực nằm NGAY TRÊN đường tròn đơn vị $|z| = 1$</div>
+          <p>
+            Xét hệ nhân quả $H(z) = \dfrac{1 - 2z^{-1} + 2z^{-2}}{(1 - z^{-1})(1 - 0.5z^{-1})(1 - 0.2z^{-1})}$. Các điểm cực là $z = 1, 0.5, 0.2 \implies$ ROC nhân quả là $|z| > 1$. Vì cực $z = 1$ nằm <strong>ngay trên đường tròn đơn vị</strong> (ROC $|z|>1$ không chứa $|z|=1$) $\implies$ hệ thống <strong>KHÔNG ỔN ĐỊNH BIBO!</strong>
+          </p>
+        </div>
+
+        <div class="callout callout-example">
+          <div class="callout-title">🛠️ Ứng dụng thực tiễn: Phản hồi âm Ổn định hóa Hệ thống</div>
+          <p>
+            Hệ gốc nhân quả $H(z) = \dfrac{1}{1 + 2z^{-1}}$ có cực tại $z = -2$ ($|-2| = 2 > 1 \Rightarrow$ không ổn định). Ta mắc thêm nhánh phản hồi âm với hệ số $G(z) = k > 0$:
+            $$H_{\text{total}}(z) = \frac{H(z)}{1 + H(z)G(z)} = \frac{1}{1 + k + 2z^{-1}} = \frac{\frac{1}{1+k}}{1 + \frac{2}{1+k}z^{-1}}$$
+            Cực mới dịch về $p_{\text{mới}} = \dfrac{-2}{1 + k}$. Để hệ mới ổn định BIBO cần $\left|\dfrac{-2}{1+k}\right| < 1 \iff 1 + k > 2 \iff \mathbf{k > 1}$!
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 235" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="4" width="808" height="226" rx="10" class="svg-group-box"/>
+<text x="20" y="23" class="svg-badge-text" fill="#4f46e5">ỨNG DỤNG PHẢN HỒI ÂM ỔN ĐỊNH HÓA HỆ THỐNG: KÉO ĐIỂM CỰC z = -2/(1+k) VÀO TRONG |z| = 1</text>
+<text x="26" y="96" fill="#2563eb" font-size="12.5" font-weight="800" font-style="italic">X(z)</text>
+<line x1="52.0" y1="92.0" x2="90.8" y2="92.0" stroke="#2563eb" stroke-width="1.8"/><polygon points="96.0,92.0 87.9,95.2 87.9,88.8" fill="#2563eb"/>
+<circle cx="108.0" cy="92.0" r="12" fill="var(--bg-card)" stroke="#2563eb" stroke-width="1.9"/><text x="108.0" y="96.5" fill="#2563eb" font-size="14" font-weight="800" text-anchor="middle">+</text>
+<text x="92" y="114" fill="#dc2626" font-size="13" font-weight="900">−</text>
+<line x1="120.0" y1="92.0" x2="172.8" y2="92.0" stroke="#2563eb" stroke-width="1.8"/><polygon points="178.0,92.0 169.9,95.2 169.9,88.8" fill="#2563eb"/>
+<rect x="180.0" y="66.0" width="152.0" height="52.0" rx="8" fill="#dc2626" fill-opacity="0.11" stroke="#dc2626" stroke-width="2"/>
+<text x="256.0" y="88.0" fill="var(--text-main)" font-size="12" font-weight="800" text-anchor="middle">H(z) = 1 / (1 + 2z⁻¹)</text>
+<text x="256.0" y="104.0" fill="#dc2626" font-size="10" font-weight="700" text-anchor="middle">Cực gốc z = -2 (Không ổn định)</text>
+<line x1="332.0" y1="92.0" x2="406.8" y2="92.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="412.0,92.0 403.9,95.2 403.9,88.8" fill="#16a34a"/>
+<circle cx="372" cy="92" r="3.5" fill="#16a34a"/>
+<text x="424" y="96" fill="#16a34a" font-size="12.5" font-weight="800" font-style="italic">Y(z)</text>
+<polyline points="372,92 372,168 308,168" fill="none" stroke="#4f46e5" stroke-width="1.9"/>
+<line x1="320.0" y1="168.0" x2="311.2" y2="168.0" stroke="#4f46e5" stroke-width="1.8"/><polygon points="306.0,168.0 314.1,164.8 314.1,171.2" fill="#4f46e5"/>
+<rect x="206.0" y="146.0" width="98.0" height="44.0" rx="8" fill="#4f46e5" fill-opacity="0.11" stroke="#4f46e5" stroke-width="2"/>
+<text x="255.0" y="164.0" fill="var(--text-main)" font-size="12.5" font-weight="800" text-anchor="middle">G(z) = k</text>
+<text x="255.0" y="180.0" fill="#4f46e5" font-size="10" font-weight="700" text-anchor="middle">Phản hồi âm</text>
+<polyline points="206,168 108,168 108,105" fill="none" stroke="#4f46e5" stroke-width="1.9"/>
+<line x1="108.0" y1="124.0" x2="108.0" y2="110.2" stroke="#4f46e5" stroke-width="1.8"/><polygon points="108.0,105.0 111.2,113.1 104.8,113.1" fill="#4f46e5"/>
+<text x="225" y="214" fill="#16a34a" font-size="11.5" font-weight="800" text-anchor="middle">H_tổng(z) = 1 / (1 + k + 2z⁻¹)  ⇒  Ổn định khi k &gt; 1!</text>
+<circle cx="650" cy="128" r="48" fill="#16a34a" fill-opacity="0.14" stroke="#ea580c" stroke-width="2.4"/>
+<line x1="495.0" y1="128.0" x2="784.8" y2="128.0" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="790.0,128.0 781.9,131.2 781.9,124.8" fill="var(--svg-axis-color)"/>
+<line x1="650.0" y1="206.0" x2="650.0" y2="49.2" stroke="var(--svg-axis-color)" stroke-width="1.4"/><polygon points="650.0,44.0 653.2,52.1 646.8,52.1" fill="var(--svg-axis-color)"/>
+<text x="790" y="142" class="svg-axis-label" text-anchor="end" font-style="italic">Re</text>
+<text x="656" y="52" class="svg-axis-label" font-style="italic">Im</text>
+<line x1="549.0" y1="123.0" x2="559.0" y2="133.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><line x1="549.0" y1="133.0" x2="559.0" y2="123.0" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<text x="554" y="146" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">-2 (k=0)</text>
+<line x1="619.0" y1="123.0" x2="629.0" y2="133.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><line x1="619.0" y1="133.0" x2="629.0" y2="123.0" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+<text x="624" y="146" fill="#16a34a" font-size="10" font-weight="800" text-anchor="middle">k &gt; 1 ✓</text>
+<line x1="562.0" y1="114.0" x2="614.8" y2="114.0" stroke="#4f46e5" stroke-width="2.4"/><polygon points="620.0,114.0 611.9,117.2 611.9,110.8" fill="#4f46e5"/>
+<text x="592" y="106" fill="#4f46e5" font-size="10" font-weight="800" text-anchor="middle">Tăng k &gt; 1</text>
+<text x="706" y="122" fill="#ea580c" font-size="10" font-weight="800">1</text>
+<text x="592" y="122" fill="#ea580c" font-size="10" font-weight="800">-1</text>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 5.1:</strong> Sơ đồ mạch phản hồi âm $G(z) = k$ kéo điểm cực từ $z = -2$ chui vào bên trong đường tròn đơn vị $|z| < 1$ khi $k > 1$ để ổn định hóa hệ thống.
+          </figcaption>
+        </figure>
+
+        <h3 class="sub-heading" id="muc-5-2">5.2. Giải PTSP có Điều kiện đầu bằng Z Một phía &amp; Sơ đồ khối</h3>
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Ví dụ chuẩn thi: Giải PTSP có điều kiện đầu $y[-1], y[-2] \ne 0$</div>
+          <p>
+            Giải PTSP $y[n] - 5y[n - 1] + 6y[n - 2] = x[n] + x[n - 1]$ với $y[-1] = 2$, $y[-2] = 3$ và $x[n] = 5^n u[n]$.
+          </p>
+          <ol>
+            <li><strong>Lấy $\mathcal{Z}^+$ hai vế (vì $x[n]$ nhân quả nên $x[-1] = 0$, $X^+(z) = \frac{1}{1 - 5z^{-1}}$):</strong>
+              $$Y^+(z) - 5\big[2 + z^{-1}Y^+(z)\big] + 6\big[3 + 2z^{-1} + z^{-2}Y^+(z)\big] = (1 + z^{-1})\frac{1}{1 - 5z^{-1}}$$
+              $$(1 - 5z^{-1} + 6z^{-2})Y^+(z) + 8 + 12z^{-1} = \frac{1 + z^{-1}}{1 - 5z^{-1}}$$
+            </li>
+            <li><strong>Tách $Y^+(z) = Y_{zi}^+(z) + Y_{zs}^+(z)$ (mẫu $1 - 5z^{-1} + 6z^{-2} = (1 - 2z^{-1})(1 - 3z^{-1})$):</strong>
+              <ul>
+                <li><strong>Đáp ứng tự nhiên / đầu vào không:</strong> $Y_{zi}^+(z) = \dfrac{-8 - 12z^{-1}}{(1 - 2z^{-1})(1 - 3z^{-1})} = \dfrac{28}{1 - 2z^{-1}} - \dfrac{36}{1 - 3z^{-1}} \implies \mathbf{y_{zi}[n] = (28\cdot 2^n - 36\cdot 3^n)u[n]}$.</li>
+                <li><strong>Đáp ứng trạng thái không:</strong> $Y_{zs}^+(z) = \dfrac{1 + z^{-1}}{(1 - 5z^{-1})(1 - 2z^{-1})(1 - 3z^{-1})} = \dfrac{5}{1 - 5z^{-1}} - \dfrac{6}{1 - 3z^{-1}} + \dfrac{2}{1 - 2z^{-1}} \implies \mathbf{y_{zs}[n] = (5\cdot 5^n - 6\cdot 3^n + 2\cdot 2^n)u[n]}$.</li>
+              </ul>
+            </li>
+            <li><strong>Đáp ứng toàn phần &amp; Kiểm tra ngược trực tiếp từ PTSP:</strong>
+              $$\mathbf{y[n] = \big(30\cdot 2^n - 42\cdot 3^n + 5\cdot 5^n\big)u[n]}$$
+              <em>Kiểm chứng bằng PTSP gốc:</em> $y[0] = 5(2) - 6(3) + 1 + 0 = \mathbf{-7}$ (công thức: $30 - 42 + 5 = -7$ ✓); $y[1] = 5(-7) - 6(2) + 5 + 1 = \mathbf{-41}$ (công thức: $60 - 126 + 25 = -41$ ✓). Chính xác tuyệt đối!
+            </li>
+          </ol>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 390" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="4" width="424" height="380" rx="10" class="svg-group-box"/>
+<text x="218" y="24" class="svg-title" text-anchor="middle" fill="#16a34a">1. DIRECT FORM II / CHÍNH TẮC (Dùng 2 khối trễ D / z⁻¹)</text>
+<text x="218" y="41" fill="var(--text-muted)" font-size="10.2" font-weight="600" text-anchor="middle">H(z) = (β₀ + β₁z⁻¹ + β₂z⁻²) / (1 + α₁z⁻¹ + α₂z⁻²)</text>
+<text x="24" y="88" fill="#2563eb" font-size="12" font-weight="800" font-style="italic">x[n]</text>
+<line x1="46.0" y1="84.0" x2="70.8" y2="84.0" stroke="#2563eb" stroke-width="1.8"/><polygon points="76.0,84.0 67.9,87.2 67.9,80.8" fill="#2563eb"/>
+<circle cx="88.0" cy="84.0" r="11" fill="var(--bg-card)" stroke="#2563eb" stroke-width="1.9"/><text x="88.0" y="88.5" fill="#2563eb" font-size="14" font-weight="800" text-anchor="middle">+</text>
+<line x1="99.0" y1="84.0" x2="242.8" y2="84.0" stroke="#ea580c" stroke-width="1.8"/><polygon points="248.0,84.0 239.9,87.2 239.9,80.8" fill="#ea580c"/>
+<circle cx="212" cy="84" r="3.2" fill="#ea580c"/>
+<text x="212" y="73" fill="#ea580c" font-size="11" font-weight="800" text-anchor="middle" font-style="italic">w[n]</text>
+<polygon points="251.0,76.0 269.0,84.0 251.0,92.0" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a" stroke-width="1.7"/><text x="260.0" y="73.0" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">β₀</text>
+<line x1="270.0" y1="84.0" x2="308.8" y2="84.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="314.0,84.0 305.9,87.2 305.9,80.8" fill="#16a34a"/>
+<circle cx="326.0" cy="84.0" r="11" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.9"/><text x="326.0" y="88.5" fill="#16a34a" font-size="14" font-weight="800" text-anchor="middle">+</text>
+<line x1="337.0" y1="84.0" x2="380.8" y2="84.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="386.0,84.0 377.9,87.2 377.9,80.8" fill="#16a34a"/>
+<text x="404" y="88" fill="#16a34a" font-size="12" font-weight="800" font-style="italic">y[n]</text>
+<line x1="212.0" y1="84.0" x2="212.0" y2="120.8" stroke="#ea580c" stroke-width="1.8"/><polygon points="212.0,126.0 208.8,117.9 215.2,117.9" fill="#ea580c"/>
+<rect x="188.0" y="128.0" width="48.0" height="34.0" rx="8" fill="#ea580c" fill-opacity="0.11" stroke="#ea580c" stroke-width="2"/>
+<text x="212.0" y="141.0" fill="var(--text-main)" font-size="12.5" font-weight="800" text-anchor="middle">z⁻¹</text>
+<text x="212.0" y="157.0" fill="#ea580c" font-size="10" font-weight="700" text-anchor="middle">D</text>
+<line x1="212" y1="162" x2="212" y2="192" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="212" cy="192" r="3.2" fill="#ea580c"/>
+<line x1="212.0" y1="192.0" x2="165.2" y2="192.0" stroke="#dc2626" stroke-width="1.8"/><polygon points="160.0,192.0 168.1,188.8 168.1,195.2" fill="#dc2626"/>
+<polygon points="157.0,184.0 139.0,192.0 157.0,200.0" fill="#dc2626" fill-opacity="0.15" stroke="#dc2626" stroke-width="1.7"/><text x="148.0" y="181.0" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">-α₁</text>
+<line x1="138.0" y1="192.0" x2="105.2" y2="192.0" stroke="#dc2626" stroke-width="1.8"/><polygon points="100.0,192.0 108.1,188.8 108.1,195.2" fill="#dc2626"/>
+<circle cx="88.0" cy="192.0" r="11" fill="var(--bg-card)" stroke="#2563eb" stroke-width="1.9"/><text x="88.0" y="196.5" fill="#2563eb" font-size="14" font-weight="800" text-anchor="middle">+</text>
+<line x1="88.0" y1="181.0" x2="88.0" y2="101.2" stroke="#2563eb" stroke-width="1.8"/><polygon points="88.0,96.0 91.2,104.1 84.8,104.1" fill="#2563eb"/>
+<line x1="212.0" y1="192.0" x2="242.8" y2="192.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="248.0,192.0 239.9,195.2 239.9,188.8" fill="#16a34a"/>
+<polygon points="251.0,184.0 269.0,192.0 251.0,200.0" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a" stroke-width="1.7"/><text x="260.0" y="181.0" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">β₁</text>
+<line x1="270.0" y1="192.0" x2="308.8" y2="192.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="314.0,192.0 305.9,195.2 305.9,188.8" fill="#16a34a"/>
+<circle cx="326.0" cy="192.0" r="11" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.9"/><text x="326.0" y="196.5" fill="#16a34a" font-size="14" font-weight="800" text-anchor="middle">+</text>
+<line x1="326.0" y1="181.0" x2="326.0" y2="101.2" stroke="#16a34a" stroke-width="1.8"/><polygon points="326.0,96.0 329.2,104.1 322.8,104.1" fill="#16a34a"/>
+<line x1="212.0" y1="192.0" x2="212.0" y2="228.8" stroke="#ea580c" stroke-width="1.8"/><polygon points="212.0,234.0 208.8,225.9 215.2,225.9" fill="#ea580c"/>
+<rect x="188.0" y="236.0" width="48.0" height="34.0" rx="8" fill="#ea580c" fill-opacity="0.11" stroke="#ea580c" stroke-width="2"/>
+<text x="212.0" y="249.0" fill="var(--text-main)" font-size="12.5" font-weight="800" text-anchor="middle">z⁻¹</text>
+<text x="212.0" y="265.0" fill="#ea580c" font-size="10" font-weight="700" text-anchor="middle">D</text>
+<line x1="212" y1="270" x2="212" y2="302" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="212" cy="302" r="3.2" fill="#ea580c"/>
+<line x1="212.0" y1="302.0" x2="165.2" y2="302.0" stroke="#dc2626" stroke-width="1.8"/><polygon points="160.0,302.0 168.1,298.8 168.1,305.2" fill="#dc2626"/>
+<polygon points="157.0,294.0 139.0,302.0 157.0,310.0" fill="#dc2626" fill-opacity="0.15" stroke="#dc2626" stroke-width="1.7"/><text x="148.0" y="291.0" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">-α₂</text>
+<polyline points="138,302 88,302 88,204" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="88.0" y1="220.0" x2="88.0" y2="209.2" stroke="#dc2626" stroke-width="1.8"/><polygon points="88.0,204.0 91.2,212.1 84.8,212.1" fill="#dc2626"/>
+<line x1="212.0" y1="302.0" x2="242.8" y2="302.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="248.0,302.0 239.9,305.2 239.9,298.8" fill="#16a34a"/>
+<polygon points="251.0,294.0 269.0,302.0 251.0,310.0" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a" stroke-width="1.7"/><text x="260.0" y="291.0" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">β₂</text>
+<polyline points="270,302 326,302 326,204" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="326.0" y1="220.0" x2="326.0" y2="209.2" stroke="#16a34a" stroke-width="1.8"/><polygon points="326.0,204.0 329.2,212.1 322.8,212.1" fill="#16a34a"/>
+<text x="218" y="360" fill="#ea580c" font-size="10.8" font-weight="700" text-anchor="middle">Đệ quy (mẫu số, đổi dấu -α_k) ở bên trái • Tử số (β_m) ở bên phải</text>
+<rect x="444" y="4" width="370" height="174" rx="10" class="svg-group-box"/>
+<text x="629" y="24" class="svg-title" text-anchor="middle" fill="#2563eb">2. KẾT NỐI NỐI TIẾP (CASCADE): H(z) = H₁(z) · H₂(z)</text>
+<text x="466" y="96" fill="#2563eb" font-size="12" font-weight="800" font-style="italic">X(z)</text>
+<line x1="490.0" y1="92.0" x2="514.8" y2="92.0" stroke="#2563eb" stroke-width="1.8"/><polygon points="520.0,92.0 511.9,95.2 511.9,88.8" fill="#2563eb"/>
+<rect x="522.0" y="68.0" width="86.0" height="48.0" rx="8" fill="#ea580c" fill-opacity="0.11" stroke="#ea580c" stroke-width="2"/>
+<text x="565.0" y="88.0" fill="var(--text-main)" font-size="13" font-weight="800" text-anchor="middle">H₁(z)</text>
+<text x="565.0" y="104.0" fill="#ea580c" font-size="10" font-weight="700" text-anchor="middle">Bậc 1 / 2</text>
+<line x1="608.0" y1="92.0" x2="640.8" y2="92.0" stroke="#ea580c" stroke-width="1.8"/><polygon points="646.0,92.0 637.9,95.2 637.9,88.8" fill="#ea580c"/>
+<rect x="648.0" y="68.0" width="86.0" height="48.0" rx="8" fill="#ea580c" fill-opacity="0.11" stroke="#ea580c" stroke-width="2"/>
+<text x="691.0" y="88.0" fill="var(--text-main)" font-size="13" font-weight="800" text-anchor="middle">H₂(z)</text>
+<text x="691.0" y="104.0" fill="#ea580c" font-size="10" font-weight="700" text-anchor="middle">Bậc 1 / 2</text>
+<line x1="734.0" y1="92.0" x2="762.8" y2="92.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="768.0,92.0 759.9,95.2 759.9,88.8" fill="#16a34a"/>
+<text x="790" y="96" fill="#16a34a" font-size="12" font-weight="800" font-style="italic">Y(z)</text>
+<text x="629" y="152" fill="var(--text-muted)" font-size="10.5" font-weight="700" text-anchor="middle">Ghép nối tiếp các khối lọc số bậc 1 / bậc 2 (SOS - Second-Order Sections)</text>
+<rect x="444" y="190" width="370" height="194" rx="10" class="svg-group-box"/>
+<text x="629" y="210" class="svg-title" text-anchor="middle" fill="#4f46e5">3. KẾT NỐI SONG SONG (PARALLEL): H(z) = H₁(z) + H₂(z)</text>
+<text x="466" y="294" fill="#2563eb" font-size="12" font-weight="800" font-style="italic">X(z)</text>
+<line x1="490" y1="290" x2="520" y2="290" stroke="#2563eb" stroke-width="2"/>
+<circle cx="520" cy="290" r="3" fill="#2563eb"/>
+<polyline points="520,290 520,254 568,254" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="554.0" y1="254.0" x2="568.8" y2="254.0" stroke="#2563eb" stroke-width="1.8"/><polygon points="574.0,254.0 565.9,257.2 565.9,250.8" fill="#2563eb"/>
+<polyline points="520,290 520,326 568,326" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="554.0" y1="326.0" x2="568.8" y2="326.0" stroke="#2563eb" stroke-width="1.8"/><polygon points="574.0,326.0 565.9,329.2 565.9,322.8" fill="#2563eb"/>
+<rect x="576.0" y="234.0" width="102.0" height="40.0" rx="8" fill="#4f46e5" fill-opacity="0.11" stroke="#4f46e5" stroke-width="2"/>
+<text x="627.0" y="250.0" fill="var(--text-main)" font-size="12.5" font-weight="800" text-anchor="middle">H₁(z)</text>
+<text x="627.0" y="266.0" fill="#4f46e5" font-size="10" font-weight="700" text-anchor="middle">A/(1 - p₁z⁻¹)</text>
+<rect x="576.0" y="306.0" width="102.0" height="40.0" rx="8" fill="#4f46e5" fill-opacity="0.11" stroke="#4f46e5" stroke-width="2"/>
+<text x="627.0" y="322.0" fill="var(--text-main)" font-size="12.5" font-weight="800" text-anchor="middle">H₂(z)</text>
+<text x="627.0" y="338.0" fill="#4f46e5" font-size="10" font-weight="700" text-anchor="middle">B/(1 - p₂z⁻¹)</text>
+<polyline points="678,254 726,254 726,278" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+<polyline points="678,326 726,326 726,302" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="726.0" cy="290.0" r="11" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.9"/><text x="726.0" y="294.5" fill="#16a34a" font-size="14" font-weight="800" text-anchor="middle">+</text>
+<line x1="737.0" y1="290.0" x2="764.8" y2="290.0" stroke="#16a34a" stroke-width="1.8"/><polygon points="770.0,290.0 761.9,293.2 761.9,286.8" fill="#16a34a"/>
+<text x="790" y="294" fill="#16a34a" font-size="12" font-weight="800" font-style="italic">Y(z)</text>
+<text x="629" y="370" fill="var(--text-muted)" font-size="10.5" font-weight="700" text-anchor="middle">Tách bằng Phân tích phân thức tối giản (Partial Fractions)</text>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 5.2:</strong> 3 cấu trúc thực hiện hệ thống rời rạc từ $H(z)$ bằng khối trễ $D$ ($z^{-1}$): (1) Direct Form II chính tắc, (2) Nối tiếp (Cascade), và (3) Song song (Parallel).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 6 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-6">
+        <h2 class="sec-heading"><span class="sec-num">6</span>Đối chiếu Laplace vs Z &amp; 5 Bài tập Tự luận Chuẩn Cuối kỳ</h2>
+
+        <h3 class="sub-heading">6.1. Bảng Đối chiếu song song 1–1 giữa Chương 4 (Laplace) và Chương 5 (Z)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tiêu chí</th><th>Biến đổi Laplace (Liên tục – $s$)</th><th>Biến đổi Z (Rời rạc – $z$)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Định nghĩa 2 phía</strong></td><td>$X(s) = \int_{-\infty}^{\infty} x(t)e^{-st}\,dt$</td><td>$X(z) = \sum_{n=-\infty}^{\infty} x[n]z^{-n}$</td></tr>
+              <tr><td><strong>Biến phức</strong></td><td>$s = \sigma + j\omega$ (tọa độ Descartes)</td><td>$z = r e^{j\omega}$ (tọa độ cực)</td></tr>
+              <tr><td><strong>Hình dáng ROC</strong></td><td>Dải đứng song song trục ảo ($\sigma_1 < \text{Re}(s) < \sigma_2$)</td><td>Hình tròn / vành khăn tâm $O$ ($R_1 < |z| < R_2$)</td></tr>
+              <tr><td><strong>Liên hệ Fourier</strong></td><td>$X(\omega) = X(s)|_{s=j\omega} \iff$ ROC chứa <strong>trục ảo $\sigma=0$</strong></td><td>$X(\omega) = X(z)|_{z=e^{j\omega}} \iff$ ROC chứa <strong>vòng tròn $|z|=1$</strong></td></tr>
+              <tr><td><strong>Ổn định BIBO (nhân quả)</strong></td><td>Tất cả cực nằm bên trái trục ảo: <strong>$\text{Re}(p_k) < 0$</strong></td><td>Tất cả cực nằm trong vòng tròn đơn vị: <strong>$|p_k| < 1$</strong></td></tr>
+              <tr><td><strong>Biến đổi 1 phía &amp; Điều kiện đầu</strong></td><td>$\mathcal{L}_u\{y'(t)\} = sY_u(s) - y(0^-)$</td><td>$\mathcal{Z}^+\{y[n-1]\} = y[-1] + z^{-1}Y^+(z)$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">6.2. 5 Bài tập Tự luận Chuẩn Đề thi Cuối kỳ (Có lời giải chi tiết)</h3>
+
+        <!-- Bài 1 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 1 (Chuẩn Đề Cuối kỳ)</span>
+            <span class="ex-tag">Hệ ghép nối tiếp rời rạc — Đủ 4 ý a, b, c, d</span>
+          </div>
+          <p>
+            Cho hệ thống LTI rời rạc gồm 2 hệ con mắc nối tiếp có đáp ứng xung $h_1[n] = \left(-\frac{1}{3}\right)^n u[n]$ và $h_2[n] = \left(\frac{1}{2}\right)^n u[n - 1]$:<br>
+            (a) Tìm hàm truyền tổng $H(z)$, ROC và xét tính ổn định BIBO.<br>
+            (b) Tính đáp ứng tần số $H(\omega)$ tại $\omega = \frac{\pi}{2}$ (dạng đại số lẫn cực biên độ – pha).<br>
+            (c) Tìm đáp ứng tự nhiên $y_{zi}[n]$ với điều kiện đầu $y[-1] = 1$, $y[-2] = 0$.<br>
+            (d) Tìm đáp ứng đầu ra $y[n]$ khi đầu vào $x[n] = \left(\frac{1}{2}\right)^n u[n]$ (điều kiện đầu bằng $0$).
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-1">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-1">
+            <ul>
+              <li><strong>(a) Hàm truyền tổng $H(z)$, ROC &amp; Ổn định:</strong>
+                <ul>
+                  <li>$H_1(z) = \dfrac{1}{1 + \frac{1}{3}z^{-1}} = \dfrac{z}{z + \frac{1}{3}}$ ($|z| > \frac{1}{3}$).</li>
+                  <li><strong>Bẫy đồng bộ $n - 1$:</strong> $h_2[n] = \frac{1}{2}\left(\frac{1}{2}\right)^{n-1}u[n-1] \implies H_2(z) = \dfrac{\frac{1}{2}z^{-1}}{1 - \frac{1}{2}z^{-1}} = \dfrac{\frac{1}{2}}{z - \frac{1}{2}}$ ($|z| > \frac{1}{2}$).</li>
+                  <li>Nối tiếp: $\mathbf{H(z) = H_1(z)H_2(z) = \dfrac{\frac{1}{2}z^{-1}}{\left(1 + \frac{1}{3}z^{-1}\right)\left(1 - \frac{1}{2}z^{-1}\right)} = \dfrac{3z}{6z^2 - z - 1}}$, $\;\mathbf{\text{ROC}: |z| > \frac{1}{2}}$.</li>
+                  <li>Các cực $p_1 = -\frac{1}{3}, p_2 = \frac{1}{2}$ đều thỏa $|p_k| < 1$ (ROC chứa $|z|=1$) $\implies$ <strong>ỔN ĐỊNH BIBO</strong>.</li>
+                </ul>
+              </li>
+              <li><strong>(b) Đáp ứng tần số tại $\omega = \frac{\pi}{2}$ ($z = e^{j\pi/2} = j$):</strong>
+                $$H(\pi/2) = \frac{3j}{6(j)^2 - j - 1} = \frac{3j}{-7 - j} = \frac{3j(-7 + j)}{50} = \mathbf{-\frac{3}{50} - \frac{21}{50}j}$$
+                Mô-đun: $|H(\pi/2)| = \dfrac{\sqrt{9 + 441}}{50} = \mathbf{\dfrac{3\sqrt{2}}{10}} \approx 0.4243$.<br>
+                Pha (Góc phần tư III vì $\text{Re}<0, \text{Im}<0$!): $\varphi(\pi/2) = -\pi + \arctan(7) \approx \mathbf{-1.713\text{ rad}}$ ($\approx -98.13^\circ$).
+              </li>
+              <li><strong>(c) Đáp ứng tự nhiên $y_{zi}[n]$ với $y[-1]=1, y[-2]=0$:</strong>
+                Từ $H(z) = \frac{\frac{1}{2}z^{-1}}{1 - \frac{1}{6}z^{-1} - \frac{1}{6}z^{-2}}$, PTSP thuần nhất là $y[n] - \frac{1}{6}y[n-1] - \frac{1}{6}y[n-2] = 0$.
+                <ul>
+                  <li><em>Dùng $\mathcal{Z}^+$:</em> $(1 - \frac{1}{6}z^{-1} - \frac{1}{6}z^{-2})Y_{zi}^+(z) = \frac{1}{6}(1) + \frac{1}{6}(z^{-1}) \implies Y_{zi}^+(z) = \dfrac{\frac{1}{6}(1 + z^{-1})}{(1 - \frac{1}{2}z^{-1})(1 + \frac{1}{3}z^{-1})} = \dfrac{3/10}{1 - \frac{1}{2}z^{-1}} - \dfrac{2/15}{1 + \frac{1}{3}z^{-1}}$.</li>
+                  <li>Kết quả: $\mathbf{y_{zi}[n] = \left[\frac{3}{10}\left(\frac{1}{2}\right)^n - \frac{2}{15}\left(-\frac{1}{3}\right)^n\right]u[n]}$ (kiểm tra $y_{zi}[0] = \frac{3}{10} - \frac{2}{15} = \frac{1}{6}$ ✓).</li>
+                </ul>
+              </li>
+              <li><strong>(d) Đầu ra khi $x[n] = \left(\frac{1}{2}\right)^n u[n]$ (Cực kép $z = \frac{1}{2}$!):</strong>
+                $$\frac{Y(z)}{z} = \frac{\frac{1}{2}z}{\left(z + \frac{1}{3}\right)\left(z - \frac{1}{2}\right)^2} = \frac{-6/25}{z + \frac{1}{3}} + \frac{6/25}{z - \frac{1}{2}} + \frac{3/10}{\left(z - \frac{1}{2}\right)^2}$$
+                Nhân lại $z$ và tách $\frac{3}{10} = \frac{3}{5}\cdot\frac{1}{2}$:
+                $$\mathbf{y[n] = \left[-\frac{6}{25}\left(-\frac{1}{3}\right)^n + \frac{6}{25}\left(\frac{1}{2}\right)^n + \frac{3}{5}n\left(\frac{1}{2}\right)^n\right]u[n]}$$
+                <em>Kiểm tra nhanh từ PTSP:</em> $y[0] = 0$ ✓; $y[1] = \frac{2}{25} + \frac{3}{25} + \frac{3}{10} = \frac{1}{2}$ ✓!
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bài 2 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 2</span>
+            <span class="ex-tag">Biến đổi Z thuận &amp; Kiểm tra tồn tại DTFT</span>
+          </div>
+          <p>Tìm $X(z)$ và ROC của $x[n] = 3\left(\frac{1}{2}\right)^n u[n - 1] - 2\cdot 3^n u[-n - 1]$. Tín hiệu $x[n]$ có tồn tại DTFT không?</p>
+          <button class="sol-toggle-btn" data-target="sol-2">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-2">
+            <ul>
+              <li>$x_1[n] = \frac{3}{2}\left(\frac{1}{2}\right)^{n-1}u[n-1] \leftrightarrow \dfrac{\frac{3}{2}z^{-1}}{1 - \frac{1}{2}z^{-1}}$, $\;\text{ROC}_1: |z| > \frac{1}{2}$.</li>
+              <li>$x_2[n] = 2\big(-3^n u[-n-1]\big) \leftrightarrow \dfrac{2}{1 - 3z^{-1}}$, $\;\text{ROC}_2: |z| < 3$.</li>
+              <li>Tổng hợp: $\mathbf{X(z) = \dfrac{1.5z^{-1}}{1 - 0.5z^{-1}} + \dfrac{2}{1 - 3z^{-1}}}$, $\;\mathbf{\text{ROC}: 0.5 < |z| < 3}$.</li>
+              <li>Vì đường tròn đơn vị $|z| = 1$ nằm trọn trong hình vành khăn $0.5 < |z| < 3 \implies$ $x[n]$ <strong>CÓ TỒN TẠI DTFT</strong>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bài 3 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 3</span>
+            <span class="ex-tag">Biến đổi Z ngược cực kép &amp; Bẫy hệ số</span>
+          </div>
+          <p>Tìm $h[n]$ nhân quả của $H(z) = \dfrac{1}{(1 - 2z^{-1})^2}$ và so sánh với $g[n]$ nhân quả của $G(z) = \dfrac{2z^{-1}}{(1 - 2z^{-1})^2}$.</p>
+          <button class="sol-toggle-btn" data-target="sol-3">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-3">
+            <ul>
+              <li>Với $G(z) = \dfrac{2z^{-1}}{(1 - 2z^{-1})^2}$ ($|z| > 2$): khớp trực tiếp công thức chuẩn $\dfrac{az^{-1}}{(1-az^{-1})^2} \implies \mathbf{g[n] = n\,2^n u[n]}$.</li>
+              <li>Với $H(z) = \dfrac{1}{(1 - 2z^{-1})^2}$ ($|z| > 2$): tách $1 = (1 - 2z^{-1}) + 2z^{-1}$:
+                $$H(z) = \frac{1}{1 - 2z^{-1}} + \frac{2z^{-1}}{(1 - 2z^{-1})^2} \implies \mathbf{h[n] = 2^n u[n] + n\,2^n u[n] = (n + 1)2^n u[n]}$$
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bài 4 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 4</span>
+            <span class="ex-tag">Biến đổi Z ngược bằng Chia đa thức &amp; Kiểm chứng IVT</span>
+          </div>
+          <p>Tìm 4 mẫu đầu tiên $x[0], x[1], x[2], x[3]$ của $X(z) = \dfrac{1 + 2z^{-1}}{1 - 0.5z^{-1} - 0.5z^{-2}}$ với ROC $|z| > 1$ bằng phương pháp chia đa thức trực tiếp, sau đó kiểm chứng $x[0]$ bằng Định lý Giá trị đầu (IVT).</p>
+          <button class="sol-toggle-btn" data-target="sol-4">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-4">
+            <p>Vì ROC là $|z| > 1$ (bên phải), ta chia tăng dần theo $z^{-1}$:</p>
+            $$\frac{1 + 2z^{-1}}{1 - 0.5z^{-1} - 0.5z^{-2}} = 1 + 2.5z^{-1} + 1.75z^{-2} + 2.125z^{-3} + \dots$$
+            <ul>
+              <li>Đọc trực tiếp 4 mẫu đầu: $\mathbf{x[0] = 1,\; x[1] = 2.5,\; x[2] = 1.75,\; x[3] = 2.125}$.</li>
+              <li><em>Kiểm chứng IVT:</em> $x[0] = \lim_{z\to\infty} X(z) = \dfrac{1 + 0}{1 - 0 - 0} = \mathbf{1}$ (khớp tuyệt đối!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bài 5 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 5</span>
+            <span class="ex-tag">PTSP điều kiện đầu bằng $\mathcal{Z}^+$ &amp; Đáp ứng sóng cos hai phía</span>
+          </div>
+          <p>
+            Cho hệ thống LTI rời rạc nhân quả $y[n] - \frac{3}{4}y[n - 1] + \frac{1}{8}y[n - 2] = x[n]$:<br>
+            (a) Giải tìm $y[n]$ khi $y[-1] = 4, y[-2] = 0$ và $x[n] = u[n]$.<br>
+            (b) Nếu hệ ở trạng thái nghỉ ban đầu và đầu vào là $x[n] = 4\cos\!\left(\frac{\pi}{2}n\right)$ ($\forall n \in \mathbb{Z}$), tìm $y[n]$ bằng phương pháp thích hợp.
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-5">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-5">
+            <ul>
+              <li><strong>(a) Giải bằng Biến đổi Z một phía ($\mathcal{Z}^+$):</strong>
+                $$Y^+(z) - \frac{3}{4}\big(4 + z^{-1}Y^+(z)\big) + \frac{1}{8}\big(0 + 4z^{-1} + z^{-2}Y^+(z)\big) = \frac{1}{1 - z^{-1}}$$
+                $$\left(1 - \frac{1}{2}z^{-1}\right)\left(1 - \frac{1}{4}z^{-1}\right)Y^+(z) = \left(3 - \frac{1}{2}z^{-1}\right) + \frac{1}{1 - z^{-1}}$$
+                Tách phân thức:
+                <ul>
+                  <li>$Y_{zi}^+(z) = \dfrac{4}{1 - \frac{1}{2}z^{-1}} - \dfrac{1}{1 - \frac{1}{4}z^{-1}} \implies y_{zi}[n] = \left[4\left(\frac{1}{2}\right)^n - \left(\frac{1}{4}\right)^n\right]u[n]$.</li>
+                  <li>$Y_{zs}^+(z) = \dfrac{8/3}{1 - z^{-1}} - \dfrac{2}{1 - \frac{1}{2}z^{-1}} + \dfrac{1/3}{1 - \frac{1}{4}z^{-1}} \implies y_{zs}[n] = \left[\frac{8}{3} - 2\left(\frac{1}{2}\right)^n + \frac{1}{3}\left(\frac{1}{4}\right)^n\right]u[n]$.</li>
+                  <li><strong>Đáp ứng toàn phần:</strong> $\mathbf{y[n] = \left[\frac{8}{3} + 2\left(\frac{1}{2}\right)^n - \frac{2}{3}\left(\frac{1}{4}\right)^n\right]u[n]}$ (kiểm tra $y[0] = 4$, $y[1] = 3.5$ khớp PTSP!).</li>
+                </ul>
+              </li>
+              <li><strong>(b) Đầu vào $x[n] = 4\cos\!\left(\frac{\pi}{2}n\right)$ ($\forall n \in \mathbb{Z}$):</strong> Vì $x[n]$ chạy hai phía (không có $u[n]$) và hệ ổn định (cực $\frac{1}{2}, \frac{1}{4}$ đều trong $|z|<1$), ta dùng <strong>Đáp ứng tần số DTFT</strong> $H(\omega) = \left.H(z)\right|_{z = e^{j\omega}}$ tại $\omega_0 = \frac{\pi}{2}$ ($z^{-1} = -j$, $z^{-2} = -1$):
+                $$H(\pi/2) = \frac{1}{1 - \frac{3}{4}(-j) + \frac{1}{8}(-1)} = \frac{1}{\frac{7}{8} + \frac{6}{8}j} = \frac{8}{7 + 6j} = \frac{56 - 48j}{85}$$
+                $$|H(\pi/2)| = \frac{8}{\sqrt{85}}, \qquad \varphi(\pi/2) = -\arctan\!\left(\frac{6}{7}\right) \approx -0.709\text{ rad}$$
+                $$\implies \mathbf{y[n] = \frac{32}{\sqrt{85}}\cos\!\left(\frac{\pi}{2}n - \arctan\frac{6}{7}\right)}$$
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Way Footer Navigation -->
+      <footer class="chapter-footer">
+        <div class="footer-nav-row">
+          <a href="06_Chuong4_BienDoiLaplace.html" class="nav-btn prev-btn">
+            <span>←</span>
+            <span>Bài trước: Chương 4 – Biến đổi Laplace</span>
+          </a>
+          <a href="08_PhuLuc_BangCongThuc_DangBaiThi.html" class="nav-btn next-btn">
+            <span>Bài tiếp: Phụ lục – Bảng công thức tổng hợp &amp; Cẩm nang ôn thi</span>
+            <span>→</span>
+          </a>
+        </div>
+        <div class="footer-meta">
+          Tài liệu hiện tại: <span class="file-chip">07_Chuong5_BienDoiZ.html</span> • Bộ tài liệu tổng hợp môn Tín hiệu và Hệ thống (Chuẩn Haykin &amp; Van Veen)
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- INLINE JAVASCRIPT: KaTeX, Theme, ScrollSpy, Exercises, z-Plane Lab -->
+  <!-- ================================================================== -->
+  <script>
+    (function () {
+      // 1. KaTeX auto-render helper
+      function renderAllMath(rootEl) {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(rootEl || document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      // 2. DOM references upfront
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const progressBar = document.getElementById("reading-progress");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      // Interactive z-Plane Lab elements
+      const modeBtns = Array.from(document.querySelectorAll("[data-mode]"));
+      const zpStatusBadge = document.getElementById("zpStatusBadge");
+      const zpRSlider = document.getElementById("zpRSlider");
+      const zpWSlider = document.getElementById("zpWSlider");
+      const zpRVal = document.getElementById("zpRVal");
+      const zpWVal = document.getElementById("zpWVal");
+      const zPlaneCanvas = document.getElementById("zPlaneCanvas");
+      const hnCanvas = document.getElementById("hnCanvas");
+      const hjwCanvas = document.getElementById("hjwCanvas");
+      const zpCtx = zPlaneCanvas ? zPlaneCanvas.getContext("2d") : null;
+      const hnCtx = hnCanvas ? hnCanvas.getContext("2d") : null;
+      const hjwCtx = hjwCanvas ? hjwCanvas.getContext("2d") : null;
+      const zpReadout = document.getElementById("zpReadout");
+
+      let poleMode = "complex"; // "complex" | "single" | "double"
+      let isDragging = false;
+      const Z_LIM = 1.65;
+
+      function setupCanvas(canvas, ctx, H) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(260, rect.width || 400);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { W, H };
+      }
+
+      function drawCross(ctx, cx, cy, r, col) {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx + r, cy + r);
+        ctx.moveTo(cx - r, cy + r); ctx.lineTo(cx + r, cy - r);
+        ctx.stroke();
+      }
+
+      function drawZPlaneLab() {
+        if (!zPlaneCanvas || !zpCtx || !hnCanvas || !hnCtx || !hjwCanvas || !hjwCtx) return;
+        const r = parseFloat(zpRSlider.value);
+        const w0 = parseFloat(zpWSlider.value);
+        // For single / double real modes, allow sign via cos(w0) >= 0 -> +r, < 0 -> -r
+        const realSign = (Math.cos(w0) >= 0) ? 1 : -1;
+        const pReal = realSign * r;
+
+        zpRVal.textContent = "r = " + r.toFixed(2);
+        zpWVal.textContent = "ω₀ = " + (w0 / Math.PI).toFixed(2) + "π";
+
+        const isStable = r < 1.0 - 1e-4;
+        if (zpStatusBadge) {
+          if (isStable) {
+            zpStatusBadge.textContent = "✓ ỔN ĐỊNH BIBO (|p| < 1, ROC chứa |z|=1)";
+            zpStatusBadge.className = "status-pill status-ok";
+          } else {
+            zpStatusBadge.textContent = r > 1.0 + 1e-4 ? "✗ KHÔNG ỔN ĐỊNH (|p| > 1)" : "⚠ BIÊN GIỚI / KHÔNG ỔN ĐỊNH BIBO (|p| = 1)";
+            zpStatusBadge.className = "status-pill status-bad";
+          }
+        }
+
+        const isDark = htmlEl.getAttribute("data-theme") === "dark";
+        const bgCol = isDark ? "#0f172a" : "#ffffff";
+        const gridCol = isDark ? "#1e293b" : "#e2e8f0";
+        const axisCol = isDark ? "#cbd5e1" : "#334155";
+        const txtCol = isDark ? "#94a3b8" : "#475569";
+
+        // ==================================================================
+        // 1. LEFT CANVAS: INTERACTIVE z-PLANE
+        // ==================================================================
+        {
+          const { W, H } = setupCanvas(zPlaneCanvas, zpCtx, 390);
+          const cx = W / 2, cy = H / 2 + 6;
+          const scale = Math.min(W - 56, H - 64) / (2 * Z_LIM);
+          const sx = x => cx + x * scale;
+          const sy = y => cy - y * scale;
+
+          zpCtx.fillStyle = bgCol;
+          zpCtx.fillRect(0, 0, W, H);
+
+          // Causal ROC shaded outside circle of radius r
+          zpCtx.fillStyle = isStable ? "rgba(22, 163, 74, 0.16)" : "rgba(220, 38, 38, 0.11)";
+          zpCtx.fillRect(14, 24, W - 28, H - 38);
+          zpCtx.beginPath();
+          zpCtx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+          zpCtx.fillStyle = bgCol;
+          zpCtx.fill();
+
+          // Dashed ROC boundary circle of radius r
+          zpCtx.save();
+          zpCtx.strokeStyle = "#dc2626"; zpCtx.lineWidth = 1.8; zpCtx.setLineDash([6, 4]);
+          zpCtx.beginPath(); zpCtx.arc(cx, cy, r * scale, 0, Math.PI * 2); zpCtx.stroke();
+          zpCtx.restore();
+
+          // Unit circle |z| = 1 highlighted solid orange
+          zpCtx.strokeStyle = "#ea580c"; zpCtx.lineWidth = 2.6;
+          zpCtx.beginPath(); zpCtx.arc(cx, cy, 1.0 * scale, 0, Math.PI * 2); zpCtx.stroke();
+
+          // Axes
+          zpCtx.strokeStyle = axisCol; zpCtx.lineWidth = 1.4;
+          zpCtx.beginPath(); zpCtx.moveTo(14, cy); zpCtx.lineTo(W - 14, cy); zpCtx.stroke();
+          zpCtx.beginPath(); zpCtx.moveTo(cx, H - 14); zpCtx.lineTo(cx, 24); zpCtx.stroke();
+
+          // Axis labels
+          zpCtx.font = "600 10.5px system-ui, sans-serif"; zpCtx.fillStyle = txtCol; zpCtx.textAlign = "center";
+          zpCtx.fillText("1", sx(1) + 9, cy + 14);
+          zpCtx.fillText("-1", sx(-1) - 10, cy + 14);
+          zpCtx.fillStyle = "#ea580c"; zpCtx.font = "700 11px system-ui, sans-serif";
+          zpCtx.fillText("|z| = 1 (DTFT)", sx(0.75), sy(0.86));
+          zpCtx.fillStyle = txtCol; zpCtx.textAlign = "left";
+          zpCtx.fillText("Mặt phẳng z (Kéo thả cực ×)", 18, 16);
+
+          // Draw poles
+          if (poleMode === "complex") {
+            const px = r * Math.cos(w0), py = r * Math.sin(w0);
+            drawCross(zpCtx, sx(px), sy(py), 7, "#dc2626");
+            drawCross(zpCtx, sx(px), sy(-py), 7, "#dc2626");
+            zpCtx.strokeStyle = "rgba(220,38,38,0.35)"; zpCtx.lineWidth = 1.5;
+            zpCtx.beginPath(); zpCtx.arc(sx(px), sy(py), 13, 0, Math.PI * 2); zpCtx.stroke();
+          } else {
+            drawCross(zpCtx, sx(pReal), cy, 7, "#dc2626");
+            zpCtx.strokeStyle = "rgba(220,38,38,0.35)"; zpCtx.lineWidth = 1.5;
+            zpCtx.beginPath(); zpCtx.arc(sx(pReal), cy, 13, 0, Math.PI * 2); zpCtx.stroke();
+            if (poleMode === "double") {
+              zpCtx.fillStyle = "#dc2626"; zpCtx.font = "800 11px system-ui, sans-serif"; zpCtx.textAlign = "left";
+              zpCtx.fillText("(×2)", sx(pReal) + 10, cy - 9);
+            }
+          }
+
+          zpCtx.fillStyle = isStable ? "#16a34a" : "#dc2626";
+          zpCtx.font = "800 11.5px system-ui, sans-serif"; zpCtx.textAlign = "right";
+          zpCtx.fillText("ROC: |z| > " + r.toFixed(2), W - 20, H - 20);
+        }
+
+        // ==================================================================
+        // 2. TOP-RIGHT CANVAS: IMPULSE RESPONSE STEM PLOT h[n] (n = 0..25)
+        // ==================================================================
+        {
+          const { W, H } = setupCanvas(hnCanvas, hnCtx, 182);
+          const pad = { l: 38, r: 16, t: 24, b: 22 };
+          const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+          const Nmax = 25;
+          const vals = [];
+          let maxV = 1.1;
+          for (let n = 0; n <= Nmax; n++) {
+            let v = 0;
+            if (poleMode === "single") v = Math.pow(pReal, n);
+            else if (poleMode === "double") v = (n + 1) * Math.pow(pReal, n);
+            else v = Math.pow(r, n) * Math.cos(w0 * n);
+            vals.push(v);
+            if (Math.abs(v) > maxV && Math.abs(v) < 12) maxV = Math.abs(v);
+          }
+          const ymax = Math.min(8, maxV * 1.18);
+          const ymin = -ymax;
+          const sx = n => pad.l + (n / Nmax) * pw;
+          const sy = v => pad.t + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+          const py0 = sy(0);
+
+          hnCtx.fillStyle = bgCol; hnCtx.fillRect(0, 0, W, H);
+          hnCtx.strokeStyle = axisCol; hnCtx.lineWidth = 1.4;
+          hnCtx.beginPath(); hnCtx.moveTo(pad.l, py0); hnCtx.lineTo(W - pad.r + 4, py0); hnCtx.stroke();
+          hnCtx.beginPath(); hnCtx.moveTo(pad.l, H - pad.b); hnCtx.lineTo(pad.l, pad.t - 4); hnCtx.stroke();
+
+          const col = isStable ? "#16a34a" : "#dc2626";
+          for (let n = 0; n <= Nmax; n++) {
+            const px = sx(n), py = sy(vals[n]);
+            hnCtx.strokeStyle = col; hnCtx.lineWidth = 2.0;
+            hnCtx.beginPath(); hnCtx.moveTo(px, py0); hnCtx.lineTo(px, py); hnCtx.stroke();
+            hnCtx.beginPath(); hnCtx.arc(px, py, 3.0, 0, Math.PI * 2);
+            hnCtx.fillStyle = col; hnCtx.fill();
+          }
+
+          hnCtx.font = "700 11px system-ui, sans-serif"; hnCtx.fillStyle = col; hnCtx.textAlign = "left";
+          hnCtx.fillText("1. Đáp ứng xung rời rạc h[n] (n = 0..25)", pad.l + 4, 15);
+          hnCtx.font = "600 10px system-ui, sans-serif"; hnCtx.fillStyle = txtCol; hnCtx.textAlign = "center";
+          [0, 5, 10, 15, 20, 25].forEach(n => hnCtx.fillText(String(n), sx(n), H - 6));
+        }
+
+        // ==================================================================
+        // 3. BOTTOM-RIGHT CANVAS: DTFT MAGNITUDE |H(e^(jw))| on [-pi, pi]
+        // ==================================================================
+        {
+          const { W, H } = setupCanvas(hjwCanvas, hjwCtx, 182);
+          const pad = { l: 38, r: 16, t: 24, b: 22 };
+          const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+          const sx = w => pad.l + ((w + Math.PI) / (2 * Math.PI)) * pw;
+
+          hjwCtx.fillStyle = bgCol; hjwCtx.fillRect(0, 0, W, H);
+
+          if (!isStable) {
+            hjwCtx.fillStyle = "rgba(220, 38, 38, 0.10)";
+            hjwCtx.fillRect(pad.l, pad.t, pw, ph);
+            hjwCtx.strokeStyle = "#dc2626"; hjwCtx.lineWidth = 1.5; hjwCtx.setLineDash([5, 3]);
+            hjwCtx.strokeRect(pad.l, pad.t, pw, ph);
+            hjwCtx.setLineDash([]);
+            hjwCtx.fillStyle = "#dc2626"; hjwCtx.font = "800 12px system-ui, sans-serif"; hjwCtx.textAlign = "center";
+            hjwCtx.fillText("⚠ DTFT H(e^(jω)) KHÔNG TỒN TẠI!", W / 2, H / 2 - 6);
+            hjwCtx.font = "600 11px system-ui, sans-serif"; hjwCtx.fillStyle = txtCol;
+            hjwCtx.fillText("Do r ≥ 1 nên ROC |z| > r không chứa đường tròn |z| = 1.", W / 2, H / 2 + 14);
+          } else {
+            function magDTFT(w) {
+              if (poleMode === "single") {
+                return 1.0 / Math.hypot(1 - pReal * Math.cos(w), pReal * Math.sin(w));
+              }
+              if (poleMode === "double") {
+                const d = Math.hypot(1 - pReal * Math.cos(w), pReal * Math.sin(w));
+                return 1.0 / (d * d);
+              }
+              // H(z) = (1 - r cos(w0) z^-1) / (1 - 2r cos(w0) z^-1 + r^2 z^-2)
+              const c1 = Math.cos(w), s1 = -Math.sin(w);
+              const c2 = Math.cos(2 * w), s2 = -Math.sin(2 * w);
+              const nRe = 1 - r * Math.cos(w0) * c1;
+              const nIm = -r * Math.cos(w0) * s1;
+              const dRe = 1 - 2 * r * Math.cos(w0) * c1 + r * r * c2;
+              const dIm = -2 * r * Math.cos(w0) * s1 + r * r * s2;
+              return Math.hypot(nRe, nIm) / Math.hypot(dRe, dIm);
+            }
+            let peak = 1.0;
+            for (let i = 0; i <= 240; i++) {
+              const w = -Math.PI + 2 * Math.PI * (i / 240);
+              const v = magDTFT(w);
+              if (v > peak) peak = v;
+            }
+            const ymax = peak * 1.15;
+            const sy = v => pad.t + ((ymax - v) / ymax) * ph;
+            const py0 = sy(0);
+
+            hjwCtx.strokeStyle = axisCol; hjwCtx.lineWidth = 1.4;
+            hjwCtx.beginPath(); hjwCtx.moveTo(pad.l, py0); hjwCtx.lineTo(W - pad.r + 4, py0); hjwCtx.stroke();
+            hjwCtx.beginPath(); hjwCtx.moveTo(sx(0), py0); hjwCtx.lineTo(sx(0), pad.t - 4); hjwCtx.stroke();
+
+            hjwCtx.beginPath(); hjwCtx.moveTo(sx(-Math.PI), py0);
+            for (let i = 0; i <= 320; i++) {
+              const w = -Math.PI + 2 * Math.PI * (i / 320);
+              hjwCtx.lineTo(sx(w), sy(magDTFT(w)));
+            }
+            hjwCtx.lineTo(sx(Math.PI), py0); hjwCtx.closePath();
+            hjwCtx.fillStyle = "rgba(234, 88, 12, 0.16)"; hjwCtx.fill();
+
+            hjwCtx.beginPath(); hjwCtx.strokeStyle = "#ea580c"; hjwCtx.lineWidth = 2.4;
+            for (let i = 0; i <= 320; i++) {
+              const w = -Math.PI + 2 * Math.PI * (i / 320);
+              if (i === 0) hjwCtx.moveTo(sx(w), sy(magDTFT(w)));
+              else hjwCtx.lineTo(sx(w), sy(magDTFT(w)));
+            }
+            hjwCtx.stroke();
+
+            hjwCtx.font = "700 11px system-ui, sans-serif"; hjwCtx.fillStyle = "#ea580c"; hjwCtx.textAlign = "left";
+            hjwCtx.fillText("2. Đáp ứng biên độ |H(e^(jω))| trên [-π, π]", pad.l + 4, 15);
+            hjwCtx.font = "600 10px system-ui, sans-serif"; hjwCtx.fillStyle = txtCol; hjwCtx.textAlign = "center";
+            [[-Math.PI, "-π"], [-Math.PI/2, "-π/2"], [0, "0"], [Math.PI/2, "π/2"], [Math.PI, "π"]].forEach(([wv, lbl]) => {
+              hjwCtx.fillText(lbl, sx(wv), H - 6);
+            });
+          }
+        }
+
+        // Readout formula
+        if (zpReadout) {
+          const rStr = r.toFixed(2);
+          const pStr = pReal.toFixed(2);
+          const wPi = (w0 / Math.PI).toFixed(2);
+          let eq = "";
+          if (poleMode === "single") {
+            eq = "$H(z) = \\dfrac{1}{1 - (" + pStr + ")z^{-1}},\\;|z| > " + rStr + " \\;\\longleftrightarrow\\; h[n] = (" + pStr + ")^n u[n]$";
+          } else if (poleMode === "double") {
+            eq = "$H(z) = \\dfrac{1}{(1 - (" + pStr + ")z^{-1})^2},\\;|z| > " + rStr + " \\;\\longleftrightarrow\\; h[n] = (n + 1)(" + pStr + ")^n u[n]$";
+          } else {
+            eq = "$H(z) = \\dfrac{1 - " + rStr + "\\cos(" + wPi + "\\pi)z^{-1}}{1 - 2(" + rStr + ")\\cos(" + wPi + "\\pi)z^{-1} + " + (r*r).toFixed(2) + "z^{-2}} \\;\\longleftrightarrow\\; h[n] = (" + rStr + ")^n\\cos(" + wPi + "\\pi n)u[n]$";
+          }
+          zpReadout.innerHTML = "<strong>Hàm truyền &amp; Đáp ứng xung hiện tại:</strong> " + eq;
+          renderAllMath(zpReadout);
+        }
+      }
+
+      // Pointer drag on z-Plane Canvas
+      function updateFromPointer(clientX, clientY) {
+        const rect = zPlaneCanvas.getBoundingClientRect();
+        const cx = rect.width / 2, cy = rect.height / 2 + 6;
+        const scale = Math.min(rect.width - 56, rect.height - 64) / (2 * Z_LIM);
+        const rx = (clientX - rect.left - cx) / scale;
+        const ry = (cy - (clientY - rect.top)) / scale;
+        let newR = Math.hypot(rx, ry);
+        newR = Math.max(0.05, Math.min(1.45, Math.round(newR * 50) / 50));
+        zpRSlider.value = newR.toFixed(2);
+        let newW = Math.atan2(Math.abs(ry), rx);
+        if (poleMode !== "complex") newW = (rx >= 0) ? 0 : Math.PI;
+        zpWSlider.value = newW.toFixed(3);
+        drawZPlaneLab();
+      }
+
+      if (zPlaneCanvas) {
+        zPlaneCanvas.addEventListener("pointerdown", e => {
+          isDragging = true;
+          zPlaneCanvas.setPointerCapture(e.pointerId);
+          updateFromPointer(e.clientX, e.clientY);
+        });
+        zPlaneCanvas.addEventListener("pointermove", e => {
+          if (isDragging) updateFromPointer(e.clientX, e.clientY);
+        });
+        zPlaneCanvas.addEventListener("pointerup", () => { isDragging = false; });
+        zPlaneCanvas.addEventListener("pointercancel", () => { isDragging = false; });
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          modeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          poleMode = btn.getAttribute("data-mode");
+          drawZPlaneLab();
+        });
+      });
+      if (zpRSlider) zpRSlider.addEventListener("input", drawZPlaneLab);
+      if (zpWSlider) zpWSlider.addEventListener("input", drawZPlaneLab);
+
+      // 3. Theme Toggle (synced across files 01-07 via ss_theme)
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        try { localStorage.setItem("ss_theme", theme); } catch (e) {}
+        if (themeBtn) {
+          themeBtn.textContent = theme === "dark" ? "☀️ Light Mode" : "🌓 Dark Mode";
+        }
+        drawZPlaneLab();
+      }
+      const savedTheme = (function () {
+        try { return localStorage.getItem("ss_theme"); } catch (e) { return null; }
+      })() || "light";
+      applyTheme(savedTheme);
+
+      function toggleTheme() {
+        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      }
+      if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+      if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
+
+      // 4. Mobile Sidebar
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+      }
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener("click", () => {
+          sidebar.classList.toggle("open");
+          overlay.classList.toggle("open");
+        });
+      }
+      if (overlay) overlay.addEventListener("click", closeSidebar);
+      tocLinks.forEach(a => {
+        a.addEventListener("click", () => {
+          if (window.innerWidth <= 1024) closeSidebar();
+        });
+      });
+
+      // 5. ScrollSpy & Reading Progress
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docH > 0) {
+          progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / docH) * 100)) + "%";
+        }
+        let currentId = sections[0] ? sections[0].id : "";
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= 130) {
+            currentId = sections[i].id;
+          }
+        }
+        tocLinks.forEach(link => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+        });
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 6. Exercise Solutions Toggle
+      document.querySelectorAll(".sol-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-target"));
+          if (!target) return;
+          const isOpen = target.classList.toggle("open");
+          btn.textContent = isOpen ? "🙈 Ẩn lời giải" : "👁️ Xem lời giải chi tiết";
+          if (isOpen) renderAllMath(target);
+        });
+      });
+
+      window.addEventListener("resize", drawZPlaneLab);
+      window.addEventListener("load", () => {
+        renderAllMath(document.body);
+        drawZPlaneLab();
+      });
+    })();
+  </script>
+</body>
+</html>

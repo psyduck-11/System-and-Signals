@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 3A – Chuỗi Fourier (CTFS &amp; DTFS) | Tín hiệu và Hệ thống</title>
+
+  <!-- KaTeX CDN (Synchronized 0.16.11) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-sidebar: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --sig-orig: #2563eb;
+      --sig-mid: #ea580c;
+      --sig-res: #16a34a;
+      --sig-acc: #dc2626;
+      --accent-indigo: #4f46e5;
+
+      /* Callout backgrounds */
+      --c-intuition-bg: #eff6ff;
+      --c-intuition-border: #2563eb;
+      --c-intuition-title: #1d4ed8;
+
+      --c-def-bg: #eef2ff;
+      --c-def-border: #4f46e5;
+      --c-def-title: #4338ca;
+
+      --c-ex-bg: #f0fdf4;
+      --c-ex-border: #16a34a;
+      --c-ex-title: #15803d;
+
+      --c-warn-bg: #fef2f2;
+      --c-warn-border: #dc2626;
+      --c-warn-title: #b91c1c;
+
+      /* SVG theme colors */
+      --svg-grid-color: #e2e8f0;
+      --svg-axis-color: #334155;
+      --svg-text-color: #334155;
+      --svg-group-bg: #f8fafc;
+      --svg-group-border: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 290px;
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-sidebar: #0f172a;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --c-intuition-bg: rgba(37, 99, 235, 0.14);
+      --c-intuition-border: #60a5fa;
+      --c-intuition-title: #93c5fd;
+
+      --c-def-bg: rgba(79, 70, 229, 0.16);
+      --c-def-border: #818cf8;
+      --c-def-title: #a5b4fc;
+
+      --c-ex-bg: rgba(22, 163, 74, 0.14);
+      --c-ex-border: #4ade80;
+      --c-ex-title: #86efac;
+
+      --c-warn-bg: rgba(220, 38, 38, 0.15);
+      --c-warn-border: #f87171;
+      --c-warn-title: #fca5a5;
+
+      --svg-grid-color: #1e293b;
+      --svg-axis-color: #cbd5e1;
+      --svg-text-color: #e2e8f0;
+      --svg-group-bg: #0f172a;
+      --svg-group-border: #334155;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sig-orig), var(--accent-indigo), var(--sig-res));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sticky Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+    }
+    .sidebar-brand {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .sidebar-brand .course-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sig-orig);
+      background: var(--c-intuition-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .sidebar-brand h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+    .sidebar-brand p { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .toolbar-actions { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tool-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tool-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 4px 0 8px 6px;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { margin-bottom: 2px; }
+    .toc-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover { background: var(--bg-subtle); color: var(--sig-orig); }
+    .toc-link.active {
+      background: var(--c-intuition-bg);
+      color: var(--sig-orig);
+      border-left-color: var(--sig-orig);
+    }
+    .toc-sub {
+      list-style: none;
+      margin: 2px 0 6px 12px;
+      padding: 0 0 0 8px;
+      border-left: 1px dashed var(--border-strong);
+    }
+    .toc-sub .toc-link { font-size: 12.5px; font-weight: 500; padding: 4px 8px; border-left: none; }
+    .toc-sub .toc-link.active { font-weight: 700; }
+
+    /* Mobile header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mobile-menu-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 45;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 40px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 34px 36px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hero-badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 29px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.9); max-width: 810px; }
+
+    .color-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      align-items: center;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    section.chapter-sec { margin-bottom: 46px; scroll-margin-top: 20px; }
+    h2.sec-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding-bottom: 10px;
+      border-bottom: 2.5px solid var(--sig-orig);
+      margin: 0 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: var(--sig-orig);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3.sub-heading {
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--text-main);
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent-indigo);
+      scroll-margin-top: 20px;
+    }
+    h4.mini-heading { font-size: 16px; font-weight: 700; color: var(--text-main); margin: 18px 0 8px; }
+    p { margin: 0 0 12px; color: var(--text-secondary); }
+    ul, ol { margin: 0 0 14px; padding-left: 24px; color: var(--text-secondary); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text-main); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 18px 0;
+      border-left: 5px solid;
+      box-shadow: var(--shadow-sm);
+    }
+    .callout-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .callout > :last-child { margin-bottom: 0; }
+    .callout-intuition { background: var(--c-intuition-bg); border-left-color: var(--c-intuition-border); }
+    .callout-intuition .callout-title { color: var(--c-intuition-title); }
+    .callout-def { background: var(--c-def-bg); border-left-color: var(--c-def-border); }
+    .callout-def .callout-title { color: var(--c-def-title); }
+    .callout-example { background: var(--c-ex-bg); border-left-color: var(--c-ex-border); }
+    .callout-example .callout-title { color: var(--c-ex-title); }
+    .callout-warning { background: var(--c-warn-bg); border-left-color: var(--c-warn-border); }
+    .callout-warning .callout-title { color: var(--c-warn-title); }
+
+    .math-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Figures & SVGs */
+    .figure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 22px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .sig-svg { width: 100%; height: auto; display: block; }
+    .svg-grid { stroke: var(--svg-grid-color); stroke-width: 1; }
+    .svg-axis { stroke: var(--svg-axis-color); stroke-width: 1.5; }
+    .svg-axis-arrow { fill: var(--svg-axis-color); }
+    .svg-axis-label { fill: var(--svg-text-color); font-size: 11.5px; font-weight: 700; }
+    .svg-tick-label { fill: var(--text-muted); font-size: 10px; font-weight: 600; }
+    .svg-title { fill: var(--text-main); font-size: 11.8px; font-weight: 700; }
+    .svg-group-box { fill: var(--svg-group-bg); stroke: var(--svg-group-border); stroke-width: 1.1; }
+    .svg-badge-text { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; }
+
+    .figure-caption {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .figure-caption strong { color: var(--text-main); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 14.5px; }
+    th, td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); color: var(--text-main); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(37, 99, 235, 0.03); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0; }
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mini-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--sig-orig); }
+
+    /* Interactive Fourier Series Synthesizer Lab */
+    .lab-box {
+      background: var(--bg-card);
+      border: 2px solid var(--sig-orig);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 26px 0;
+      box-shadow: var(--shadow-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lab-header h4 { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--sig-orig); }
+
+    .lab-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--bg-subtle);
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .ctrl-item { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-label-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .val-badge {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sig-orig);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+    .lab-btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .lab-pill {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lab-pill:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+    .lab-pill.active { background: var(--sig-orig); color: #fff; border-color: var(--sig-orig); }
+    .lab-pill.play-btn { background: var(--sig-res); color: #fff; border-color: var(--sig-res); }
+    .lab-pill.reset-btn { background: var(--c-warn-bg); color: var(--c-warn-title); border-color: var(--c-warn-border); }
+    input[type="range"] { width: 100%; accent-color: var(--sig-orig); cursor: pointer; }
+
+    .lab-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .canvas-wrap {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    canvas.fs-canvas { width: 100%; display: block; border-radius: 6px; }
+    #fsTimeCanvas { height: 240px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #fsMagCanvas, #fsPhaseCanvas { height: 190px; }
+
+    .parseval-bar {
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: var(--c-def-bg);
+      border: 1px solid var(--c-def-border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .power-meter-track {
+      height: 10px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .power-meter-fill {
+      height: 100%;
+      width: 80%;
+      background: linear-gradient(90deg, var(--sig-orig), var(--sig-res));
+      transition: width 0.15s ease;
+    }
+
+    /* Exercises */
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ex-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .ex-badge {
+      display: inline-block;
+      background: var(--accent-indigo);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .ex-tag { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .sol-toggle-btn {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--sig-res);
+      background: var(--c-ex-bg);
+      color: var(--c-ex-title);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sol-toggle-btn:hover { background: var(--sig-res); color: #fff; }
+    .solution-box {
+      display: none;
+      margin-top: 14px;
+      padding: 15px 18px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--sig-res);
+      border-radius: 8px;
+    }
+    .solution-box.open { display: block; }
+
+    /* Footer Navigation */
+    .chapter-footer {
+      margin-top: 48px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .footer-nav-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-btn.prev-btn { background: var(--bg-subtle); color: var(--text-main); border: 1.5px solid var(--border-strong); }
+    .nav-btn.prev-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); transform: translateY(-1px); }
+    .nav-btn.next-btn {
+      background: linear-gradient(135deg, var(--sig-orig), var(--accent-indigo));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .nav-btn.next-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
+    .footer-meta { font-size: 13px; color: var(--text-muted); text-align: center; padding-top: 10px; border-top: 1px solid var(--border); }
+    .file-chip {
+      display: inline-block;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-header { display: flex; }
+      .sidebar { position: fixed; left: -310px; top: 0; transition: left 0.25s ease; box-shadow: var(--shadow-md); }
+      .sidebar.open { left: 0; }
+      .sidebar-overlay.open { display: block; }
+      .main-content { padding: 24px 20px 56px; }
+      .grid-2, .lab-controls-grid, .spec-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      #reading-progress, .sidebar, .mobile-header, .sidebar-overlay, .toolbar-actions, .sol-toggle-btn, .lab-btn-bar, .lab-controls-grid {
+        display: none !important;
+      }
+      body, [data-theme="dark"] { background: #ffffff !important; color: #0f172a !important; }
+      .main-content { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .callout, .figure-card, .exercise-card, .table-wrap, .lab-box { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; }
+      .solution-box { display: block !important; }
+      h2.sec-heading, h3.sub-heading { break-after: avoid; page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress"></div>
+
+  <!-- Mobile Top Header -->
+  <div class="mobile-header">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰ Mục lục</button>
+    <strong style="font-size:14px;">Chương 3A – Chuỗi Fourier</strong>
+    <button class="mobile-menu-btn" id="mobileThemeBtn">🌓</button>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="course-tag">Tín hiệu &amp; Hệ thống</span>
+        <h2>Chương 3A: Chuỗi Fourier</h2>
+        <p>Giáo trình S. Haykin &amp; B. Van Veen</p>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="tool-btn" id="themeToggleBtn" title="Chuyển chế độ Sáng / Tối">🌓 Dark Mode</button>
+        <button class="tool-btn" onclick="window.print()" title="In hoặc lưu thành file PDF">🖨️ In PDF</button>
+      </div>
+
+      <div class="toc-title">Mục lục bài giảng</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#muc-1" class="toc-link">1. Số phức, Euler &amp; Tư duy Tần số</a></li>
+        <li>
+          <a href="#muc-2" class="toc-link">2. Chuỗi Fourier Liên tục (CTFS)</a>
+          <ul class="toc-sub">
+            <li><a href="#muc-2-1" class="toc-link">2.1. Dạng lượng giác &amp; Hàm mũ phức</a></li>
+            <li><a href="#muc-2-2" class="toc-link">2.2. Điều kiện Dirichlet &amp; Hiện tượng Gibbs</a></li>
+          </ul>
+        </li>
+        <li><a href="#muc-3" class="toc-link">3. Chuỗi Fourier Rời rạc (DTFS)</a></li>
+        <li><a href="#muc-lab" class="toc-link">🔬 Phòng Lab Tổng hợp Fourier &amp; Gibbs</a></li>
+        <li>
+          <a href="#muc-4" class="toc-link">4. Phổ vạch &amp; 5 Ví dụ Kinh điển</a>
+          <ul class="toc-sub">
+            <li><a href="#muc-4-1" class="toc-link">4.1. Phổ biên độ $|X(k)|$ &amp; Phổ pha</a></li>
+            <li><a href="#muc-4-2" class="toc-link">4.2. 5 Ví dụ giải tay (Tích phân &amp; Euler)</a></li>
+          </ul>
+        </li>
+        <li><a href="#muc-5" class="toc-link">5. 10 Tính chất &amp; Định lý Parseval</a></li>
+        <li><a href="#muc-6" class="toc-link">6. Tổng kết &amp; 6 Bài tập tự luận</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <header class="hero">
+        <div class="hero-badges">
+          <span class="hero-badge">📘 Tập 04 / Bộ tài liệu chuẩn đại học kỹ thuật</span>
+          <span class="hero-badge">📖 Chuẩn Haykin &amp; Van Veen</span>
+          <span class="hero-badge">⚡ 6 Đồ thị SVG + Phòng Lab Tổng hợp Fourier &amp; Gibbs</span>
+        </div>
+        <h1>Chương 3A: Chuỗi Fourier cho Tín hiệu Tuần hoàn (CTFS &amp; DTFS)</h1>
+        <p>
+          Bước chuyển tư duy từ miền thời gian sang miền tần số: làm chủ số phức &amp; công thức Euler, khai triển chuỗi Fourier liên tục (CTFS) và rời rạc (DTFS), vẽ chuẩn xác phổ biên độ $|X(k)|$ &amp; phổ pha $\Phi(X(k))$, hiểu sâu Hiện tượng Gibbs và 10 tính chất kèm Định lý Parseval.
+        </p>
+      </header>
+
+      <!-- Color Legend -->
+      <div class="color-legend">
+        <span style="font-weight:700; color:var(--text-main);">Quy ước màu đồ thị:</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>Tín hiệu gốc miền thời gian $x(t)$</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span>Phổ biên độ $|X(k)|$ / Hài cơ bản</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>Phổ pha $\Phi(X(k))$ / Sóng tổng hợp</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>Điểm gián đoạn / Vọt lố Gibbs / Bẫy pha $\pi$</span>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 1 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-1">
+        <h2 class="sec-heading"><span class="sec-num">1</span>Bổ túc Toán học &amp; Tư duy Miền Tần số</h2>
+
+        <h3 class="sub-heading">1.1. Số phức &amp; Công thức Euler — Vũ khí bắt buộc</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">📘 3 Dạng biểu diễn Số phức &amp; Các hệ thức nền tảng</div>
+          <p>Với số phức $z \in \mathbb{C}$ có phần thực $x = \text{Re}(z)$ và phần ảo $y = \text{Im}(z)$ (đơn vị ảo $j^2 = -1$):</p>
+          <div class="math-block">
+            $$z = \underbrace{x + jy}_{\text{Đại số}} = \underbrace{r(\cos\phi + j\sin\phi)}_{\text{Lượng giác}} = \underbrace{r\,e^{j\phi} = |z|\,e^{j\Phi(z)}}_{\text{Mũ cực (Polar)}}$$
+          </div>
+          <ul>
+            <li><strong>Mô-đun (Biên độ):</strong> $r = |z| = \sqrt{x^2 + y^2} = \sqrt{\text{Re}^2(z) + \text{Im}^2(z)} \ge 0$.</li>
+            <li><strong>Số phức liên hợp:</strong> $z^* = x - jy = r\,e^{-j\phi}$, suy ra đồng nhất thức cực hay dùng: $z \cdot z^* = |z|^2$.</li>
+            <li><strong>Công thức Euler &amp; Hệ quả sống còn:</strong>
+              $$e^{j\phi} = \cos\phi + j\sin\phi \quad \Longleftrightarrow \quad \cos\phi = \frac{e^{j\phi} + e^{-j\phi}}{2}, \qquad \sin\phi = \frac{e^{j\phi} - e^{-j\phi}}{2j}$$
+            </li>
+            <li><strong>4 Đẳng thức rút gọn nhanh khi đi thi:</strong>
+              $$e^{\pm j\pi} = -1, \qquad e^{\pm j2\pi k} = 1, \qquad e^{\pm j\pi k} = (-1)^k\;(k \in \mathbb{Z}), \qquad \frac{1}{j} = -j = e^{-j\frac{\pi}{2}}$$
+            </li>
+          </ul>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 295" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="6" width="398" height="282" rx="10" class="svg-group-box"/>
+<text x="205" y="27" class="svg-title" text-anchor="middle">(a) Mặt phẳng phức: z = x + jy = r·e^(jφ) = |z|e^(jΦ(z))</text>
+<line x1="44.0" y1="220.0" x2="362.6" y2="220.0" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="368.0,220.0 359.6,223.3 359.6,216.7" fill="var(--svg-axis-color)"/>
+<line x1="115.0" y1="266.0" x2="115.0" y2="49.4" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="115.0,44.0 118.3,52.4 111.7,52.4" fill="var(--svg-axis-color)"/>
+<text x="372" y="236" class="svg-axis-label" text-anchor="end" font-style="italic">Re(z)</text>
+<text x="125" y="52" class="svg-axis-label" text-anchor="start" font-style="italic">Im(z)</text>
+<text x="107" y="235" class="svg-tick-label" text-anchor="end">O</text>
+<line x1="275" y1="92" x2="275" y2="220" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="275" y1="92" x2="115" y2="92" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="275" y="236" fill="#2563eb" font-size="12" font-weight="800" text-anchor="middle" font-style="italic">x = r·cosφ</text>
+<text x="107" y="96" fill="#2563eb" font-size="12" font-weight="800" text-anchor="end" font-style="italic">y = r·sinφ</text>
+<line x1="115.0" y1="220.0" x2="269.9" y2="96.0" stroke="#2563eb" stroke-width="2.8"/><polygon points="275.0,92.0 269.6,101.4 264.7,95.2" fill="#2563eb"/>
+<circle cx="275" cy="92" r="4.5" fill="#2563eb"/>
+<text x="287" y="88" fill="#2563eb" font-size="13.5" font-weight="800" font-style="italic">z = x + jy</text>
+<text x="177.0" y="148.0" fill="#ea580c" font-size="13" font-weight="800" font-style="italic" text-anchor="middle">r = |z|</text>
+<path d="M 159.0,220.0 A 44,44 0 0,0 149.4,192.5" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+<text x="171.0" y="208.0" fill="#16a34a" font-size="13" font-weight="800" font-style="italic">φ = Φ(z)</text>
+<text x="205" y="274" fill="var(--text-muted)" font-size="10.5" font-weight="700" text-anchor="middle">r = √(x² + y²)  |  Cẩn thận góc phần tư khi tính φ!</text>
+<rect x="416" y="6" width="398" height="282" rx="10" class="svg-group-box"/>
+<text x="615" y="27" class="svg-title" text-anchor="middle">(b) Đường tròn đơn vị &amp; Công thức Euler: e^(jφ) = cosφ + j·sinφ</text>
+<line x1="465.0" y1="162.0" x2="764.6" y2="162.0" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="770.0,162.0 761.6,165.3 761.6,158.7" fill="var(--svg-axis-color)"/>
+<line x1="615.0" y1="272.0" x2="615.0" y2="51.4" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="615.0,46.0 618.3,54.4 611.7,54.4" fill="var(--svg-axis-color)"/>
+<text x="774" y="177" class="svg-axis-label" text-anchor="end" font-style="italic">Re</text>
+<text x="623" y="52" class="svg-axis-label" text-anchor="start" font-style="italic">Im</text>
+<circle cx="615" cy="162" r="86" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2"/>
+<line x1="667.9" y1="94.2" x2="667.9" y2="162" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4,3"/>
+<line x1="615" y1="162" x2="667.9" y2="162" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="615.0" y1="162.0" x2="664.2" y2="99.1" stroke="#4f46e5" stroke-width="2.5"/><polygon points="667.9,94.2 665.0,104.0 659.1,99.4" fill="#4f46e5"/>
+<circle cx="667.9" cy="94.2" r="4.2" fill="#4f46e5"/>
+<text x="675.9" y="88.2" fill="#4f46e5" font-size="12" font-weight="800">e^(jφ)</text>
+<text x="673.9" y="132.1" fill="#16a34a" font-size="11" font-weight="800">sinφ</text>
+<text x="641.5" y="176" fill="#ea580c" font-size="11" font-weight="800" text-anchor="middle">cosφ</text>
+<path d="M 645.0,162.0 A 30,30 0 0,0 633.5,138.4" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="653.0" y="154.0" fill="#16a34a" font-size="11.5" font-weight="800" font-style="italic">φ</text>
+<circle cx="701" cy="162" r="4" fill="#dc2626"/>
+<text x="709" y="156" fill="#dc2626" font-size="11" font-weight="800">1 (φ=0)</text>
+<circle cx="615" cy="76" r="4" fill="#dc2626"/>
+<text x="607" y="70" fill="#dc2626" font-size="11" font-weight="800" text-anchor="end">j (φ=π/2)</text>
+<circle cx="529" cy="162" r="4" fill="#dc2626"/>
+<text x="522" y="156" fill="#dc2626" font-size="11" font-weight="800" text-anchor="end">-1 (φ=±π)</text>
+<circle cx="615" cy="248" r="4" fill="#dc2626"/>
+<text x="623" y="262" fill="#dc2626" font-size="11" font-weight="800">-j (φ=-π/2)</text>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 1.1:</strong> (a) Biểu diễn số phức $z = x + jy = r e^{j\phi}$ trên mặt phẳng phức; (b) Đường tròn đơn vị minh họa công thức Euler $e^{j\phi} = \cos\phi + j\sin\phi$ và 4 mốc đặc biệt $1, j, -1, -j$.
+          </figcaption>
+        </figure>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Bẫy chết người khi tính Pha $\Phi(z)$: Đừng bấm $\arctan(y/x)$ một cách mù quáng!</div>
+          <p>
+            Hàm $\arctan(y/x)$ trên máy tính chỉ trả về giá trị trong $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, nên chỉ đúng trực tiếp khi $x = \text{Re}(z) > 0$ (Góc phần tư I và IV). Khi $x \le 0$, bắt buộc phải hiệu chỉnh theo bảng sau:
+          </p>
+          <div class="table-wrap" style="margin:10px 0 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vị trí của $z = x + jy$</th>
+                  <th>Công thức Pha $\Phi(z) \in (-\pi, \pi]$</th>
+                  <th>4 Bán trục tọa độ (Nhớ thuộc lòng!)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Góc phần tư I &amp; IV</strong> ($x > 0$)</td>
+                  <td>$\Phi(z) = \arctan\!\left(\frac{y}{x}\right)$</td>
+                  <td><strong>Trục thực dương ($+a, a>0$):</strong> $\Phi = \mathbf{0}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Góc phần tư II</strong> ($x < 0, y > 0$)</td>
+                  <td>$\Phi(z) = \arctan\!\left(\frac{y}{x}\right) + \pi$</td>
+                  <td><strong>Trục ảo dương ($+ja, a>0$):</strong> $\Phi = \mathbf{+\frac{\pi}{2}}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Góc phần tư III</strong> ($x < 0, y < 0$)</td>
+                  <td>$\Phi(z) = \arctan\!\left(\frac{y}{x}\right) - \pi$</td>
+                  <td><strong>Trục thực âm ($-a, a>0$):</strong> $\Phi = \mathbf{\pm\pi}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Gốc $z = 0$</strong></td>
+                  <td>Pha không xác định (thường vẽ bằng $0$)</td>
+                  <td><strong>Trục ảo âm ($-ja, a>0$):</strong> $\Phi = \mathbf{-\frac{\pi}{2}}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">1.2. Bản chất của Miền Tần số (Đối sánh trực tiếp với Miền Thời gian)</h3>
+        <div class="callout callout-intuition">
+          <div class="callout-title">💡 Từ "Viên gạch Xung đơn vị" sang "Viên gạch Hàm mũ phức"</div>
+          <ul>
+            <li><strong>Trong Miền Thời gian (Chương 2):</strong> Mọi tín hiệu được phân tách thành tổ hợp các <strong>xung đơn vị dịch</strong> $\delta(t - \tau)$ hoặc $\delta[n - k]$.</li>
+            <li><strong>Trong Miền Tần số (Chương 3):</strong> "Viên gạch" cơ bản nhất là <strong>hàm mũ phức</strong> $e^{j\omega t}$ (tuần hoàn chu kỳ $T = \frac{2\pi}{\omega}$) hoặc $e^{j\omega n}$.</li>
+            <li>Nói một tín hiệu "chứa thành phần tần số $\omega$" có nghĩa toán học chính xác là nó chứa thành phần $e^{j\omega t}$ (VD: tần số góc $\omega = \frac{\pi}{3} \Rightarrow e^{j\frac{\pi}{3}t}$; tần số $f = 10\text{ Hz} \Rightarrow \omega = 2\pi f = 20\pi \Rightarrow e^{j20\pi t}$).</li>
+            <li><strong>Biểu diễn tín hiệu trong miền tần số</strong> chính là viết $x(t)$ (hoặc $x[n]$) thành <strong>tổ hợp tuyến tính</strong> của các cơ sở $e^{j\omega_i t}$ (hoặc $e^{j\omega_i n}$) để biết tín hiệu chứa những tần số nào và trọng số lớn/nhỏ ra sao.</li>
+          </ul>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 320" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="4" width="808" height="312" rx="10" class="svg-group-box"/>
+<text x="20" y="24" class="svg-badge-text" fill="#2563eb">PHỐI CẢNH 3D: GIẢI MÃ MIỀN THỜI GIAN (TỔNG HỢP SÓNG) ↔ MIỀN TẦN SỐ (PHỔ VẠCH RỜI RẠC)</text>
+<line x1="95.0" y1="225.0" x2="352.9" y2="282.1" stroke="var(--svg-axis-color)" stroke-width="1.8"/><polygon points="358.2,283.2 349.3,284.6 350.7,278.2" fill="var(--svg-axis-color)"/>
+<line x1="95.0" y1="225.0" x2="440.7" y2="89.0" stroke="var(--svg-axis-color)" stroke-width="1.8"/><polygon points="445.8,87.0 439.1,93.1 436.7,87.0" fill="var(--svg-axis-color)"/>
+<line x1="95.0" y1="225.0" x2="95.0" y2="146.7" stroke="var(--svg-axis-color)" stroke-width="1.6"/><polygon points="95.0,141.3 98.3,149.7 91.7,149.7" fill="var(--svg-axis-color)"/>
+<text x="348.2" y="299.2" fill="#2563eb" font-size="12" font-weight="800" text-anchor="end">Trục Thời gian t</text>
+<text x="439.8" y="77.0" fill="#ea580c" font-size="12" font-weight="800" text-anchor="middle">Trục Tần số ω (kω₀)</text>
+<text x="103.0" y="147.3" fill="var(--text-main)" font-size="11.5" font-weight="700">Biên độ</text>
+<line x1="143.8" y1="205.8" x2="378.8" y2="257.8" stroke="var(--svg-grid-color)" stroke-width="1.2" stroke-dasharray="3,3"/>
+<polyline points="143.8,205.8 145.8,203.0 147.7,200.2 149.7,197.4 151.6,194.6 153.6,191.9 155.6,189.2 157.5,186.6 159.5,184.0 161.4,181.6 163.4,179.1 165.3,176.8 167.3,174.6 169.3,172.4 171.2,170.4 173.2,168.5 175.1,166.7 177.1,165.0 179.1,163.4 181.0,162.0 183.0,160.8 184.9,159.7 186.9,158.7 188.8,157.9 190.8,157.2 192.8,156.7 194.7,156.4 196.7,156.3 198.6,156.3 200.6,156.5 202.6,156.8 204.5,157.3 206.5,158.0 208.4,158.9 210.4,159.9 212.3,161.1 214.3,162.4 216.3,164.0 218.2,165.6 220.2,167.5 222.1,169.4 224.1,171.6 226.1,173.8 228.0,176.3 230.0,178.8 231.9,181.5 233.9,184.2 235.8,187.1 237.8,190.2 239.8,193.3 241.7,196.5 243.7,199.8 245.6,203.1 247.6,206.5 249.6,210.0 251.5,213.6 253.5,217.2 255.4,220.8 257.4,224.5 259.3,228.1 261.3,231.8 263.3,235.5 265.2,239.1 267.2,242.8 269.1,246.4 271.1,250.0 273.1,253.6 275.0,257.1 277.0,260.5 278.9,263.8 280.9,267.1 282.8,270.3 284.8,273.4 286.8,276.5 288.7,279.4 290.7,282.1 292.6,284.8 294.6,287.3 296.6,289.8 298.5,292.0 300.5,294.2 302.4,296.1 304.4,298.0 306.3,299.6 308.3,301.2 310.3,302.5 312.2,303.7 314.2,304.7 316.1,305.6 318.1,306.3 320.1,306.8 322.0,307.1 324.0,307.3 325.9,307.3 327.9,307.2 329.8,306.9 331.8,306.4 333.8,305.7 335.7,304.9 337.7,303.9 339.6,302.8 341.6,301.6 343.6,300.2 345.5,298.6 347.5,296.9 349.4,295.1 351.4,293.2 353.3,291.2 355.3,289.0 357.3,286.8 359.2,284.5 361.2,282.0 363.1,279.6 365.1,277.0 367.1,274.4 369.0,271.7 371.0,269.0 372.9,266.2 374.9,263.4 376.8,260.6 378.8,257.8" fill="none" stroke="#ea580c" stroke-width="2.0"/>
+<line x1="143.8" y1="205.8" x2="143.8" y2="134.5" stroke="#ea580c" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="143.8" cy="134.5" r="4.0" fill="#ea580c"/>
+<text x="139.8" y="219.8" fill="#ea580c" font-size="10.5" font-weight="800" text-anchor="middle">ω₀</text>
+<line x1="223.1" y1="174.6" x2="458.1" y2="226.6" stroke="var(--svg-grid-color)" stroke-width="1.2" stroke-dasharray="3,3"/>
+<polyline points="223.1,174.6 225.1,171.5 227.0,168.6 229.0,165.8 230.9,163.2 232.9,161.0 234.8,159.1 236.8,157.7 238.8,156.8 240.7,156.5 242.7,156.6 244.6,157.3 246.6,158.6 248.6,160.3 250.5,162.6 252.5,165.3 254.4,168.4 256.4,171.8 258.4,175.5 260.3,179.3 262.3,183.3 264.2,187.2 266.2,191.0 268.1,194.7 270.1,198.1 272.1,201.2 274.0,203.9 276.0,206.2 277.9,208.0 279.9,209.2 281.9,209.9 283.8,210.1 285.8,209.7 287.7,208.8 289.7,207.4 291.6,205.5 293.6,203.3 295.6,200.8 297.5,198.0 299.5,195.0 301.4,191.9 303.4,188.9 305.4,185.9 307.3,183.1 309.3,180.5 311.2,178.3 313.2,176.5 315.1,175.1 317.1,174.2 319.1,173.8 321.0,173.9 323.0,174.7 324.9,175.9 326.9,177.7 328.9,179.9 330.8,182.7 332.8,185.7 334.7,189.2 336.7,192.8 338.6,196.7 340.6,200.6 342.6,204.5 344.5,208.4 346.5,212.0 348.4,215.5 350.4,218.5 352.4,221.3 354.3,223.5 356.3,225.3 358.2,226.5 360.2,227.3 362.1,227.4 364.1,227.0 366.1,226.1 368.0,224.7 370.0,222.9 371.9,220.7 373.9,218.1 375.9,215.3 377.8,212.3 379.8,209.3 381.7,206.2 383.7,203.2 385.6,200.4 387.6,197.9 389.6,195.7 391.5,193.8 393.5,192.4 395.4,191.5 397.4,191.1 399.4,191.3 401.3,192.0 403.3,193.2 405.2,195.0 407.2,197.3 409.1,200.0 411.1,203.1 413.1,206.5 415.0,210.2 417.0,214.0 418.9,217.9 420.9,221.9 422.9,225.7 424.8,229.4 426.8,232.8 428.7,235.9 430.7,238.6 432.6,240.9 434.6,242.6 436.6,243.9 438.5,244.6 440.5,244.7 442.4,244.4 444.4,243.5 446.4,242.1 448.3,240.2 450.3,238.0 452.2,235.4 454.2,232.6 456.1,229.7 458.1,226.6" fill="none" stroke="#16a34a" stroke-width="2.0"/>
+<line x1="223.1" y1="174.6" x2="223.1" y2="148.9" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="223.1" cy="148.9" r="4.0" fill="#16a34a"/>
+<text x="219.1" y="188.6" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">3ω₀</text>
+<line x1="302.4" y1="143.4" x2="537.4" y2="195.4" stroke="var(--svg-grid-color)" stroke-width="1.2" stroke-dasharray="3,3"/>
+<polyline points="302.4,143.4 304.4,140.3 306.3,137.4 308.3,135.1 310.2,133.3 312.2,132.4 314.1,132.4 316.1,133.3 318.1,135.1 320.0,137.7 322.0,140.9 323.9,144.6 325.9,148.6 327.9,152.6 329.8,156.3 331.8,159.5 333.7,162.1 335.7,163.9 337.6,164.8 339.6,164.8 341.6,163.9 343.5,162.1 345.5,159.8 347.4,156.9 349.4,153.8 351.4,150.7 353.3,147.8 355.3,145.5 357.2,143.7 359.2,142.8 361.1,142.8 363.1,143.7 365.1,145.5 367.0,148.1 369.0,151.3 370.9,155.0 372.9,159.0 374.9,163.0 376.8,166.7 378.8,169.9 380.7,172.5 382.7,174.3 384.6,175.2 386.6,175.2 388.6,174.3 390.5,172.5 392.5,170.2 394.4,167.3 396.4,164.2 398.4,161.1 400.3,158.2 402.3,155.9 404.2,154.1 406.2,153.2 408.1,153.2 410.1,154.1 412.1,155.9 414.0,158.5 416.0,161.7 417.9,165.4 419.9,169.4 421.9,173.4 423.8,177.1 425.8,180.3 427.7,182.9 429.7,184.7 431.6,185.6 433.6,185.6 435.6,184.7 437.5,182.9 439.5,180.6 441.4,177.7 443.4,174.6 445.4,171.5 447.3,168.6 449.3,166.3 451.2,164.5 453.2,163.6 455.1,163.6 457.1,164.5 459.1,166.3 461.0,168.9 463.0,172.1 464.9,175.8 466.9,179.8 468.9,183.8 470.8,187.5 472.8,190.7 474.7,193.3 476.7,195.1 478.6,196.0 480.6,196.0 482.6,195.1 484.5,193.3 486.5,191.0 488.4,188.1 490.4,185.0 492.4,181.9 494.3,179.0 496.3,176.7 498.2,174.9 500.2,174.0 502.1,174.0 504.1,174.9 506.1,176.7 508.0,179.3 510.0,182.5 511.9,186.2 513.9,190.2 515.9,194.2 517.8,197.9 519.8,201.1 521.7,203.7 523.7,205.5 525.6,206.4 527.6,206.4 529.6,205.5 531.5,203.7 533.5,201.4 535.4,198.5 537.4,195.4" fill="none" stroke="#4f46e5" stroke-width="2.0"/>
+<line x1="302.4" y1="143.4" x2="302.4" y2="127.7" stroke="#4f46e5" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="302.4" cy="127.7" r="4.0" fill="#4f46e5"/>
+<text x="298.4" y="157.4" fill="#4f46e5" font-size="10.5" font-weight="800" text-anchor="middle">5ω₀</text>
+<line x1="381.7" y1="112.2" x2="616.7" y2="164.2" stroke="var(--svg-grid-color)" stroke-width="1.2" stroke-dasharray="3,3"/>
+<polyline points="381.7,112.2 383.7,109.1 385.6,106.4 387.6,104.7 389.5,104.1 391.5,104.8 393.4,106.8 395.4,109.8 397.4,113.6 399.3,117.7 401.3,121.5 403.2,124.7 405.2,126.8 407.2,127.7 409.1,127.3 411.1,125.7 413.0,123.2 415.0,120.1 416.9,116.9 418.9,114.2 420.9,112.3 422.8,111.5 424.8,112.0 426.7,113.8 428.7,116.8 430.7,120.5 432.6,124.5 434.6,128.4 436.5,131.7 438.5,134.0 440.4,135.1 442.4,134.9 444.4,133.4 446.3,131.0 448.3,128.0 450.2,124.8 452.2,122.0 454.2,119.9 456.1,119.0 458.1,119.3 460.0,120.9 462.0,123.7 463.9,127.3 465.9,131.4 467.9,135.3 469.8,138.7 471.8,141.2 473.7,142.5 475.7,142.4 477.7,141.1 479.6,138.8 481.6,135.9 483.5,132.7 485.5,129.8 487.4,127.6 489.4,126.5 491.4,126.6 493.3,128.1 495.3,130.7 497.2,134.2 499.2,138.2 501.2,142.2 503.1,145.7 505.1,148.3 507.0,149.8 509.0,149.9 510.9,148.8 512.9,146.6 514.9,143.7 516.8,140.5 518.8,137.6 520.7,135.3 522.7,134.0 524.7,133.9 526.6,135.2 528.6,137.7 530.5,141.1 532.5,145.0 534.5,149.1 536.4,152.7 538.4,155.5 540.3,157.1 542.3,157.4 544.2,156.5 546.2,154.4 548.2,151.6 550.1,148.4 552.1,145.4 554.0,143.0 556.0,141.5 558.0,141.3 559.9,142.4 561.9,144.7 563.8,148.0 565.8,151.9 567.7,155.9 569.7,159.6 571.7,162.6 573.6,164.4 575.6,164.9 577.5,164.1 579.5,162.2 581.5,159.5 583.4,156.3 585.4,153.2 587.3,150.7 589.3,149.1 591.2,148.7 593.2,149.6 595.2,151.7 597.1,154.9 599.1,158.7 601.0,162.8 603.0,166.6 605.0,169.6 606.9,171.6 608.9,172.3 610.8,171.7 612.8,170.0 614.7,167.3 616.7,164.2" fill="none" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="381.7" y1="112.2" x2="381.7" y2="100.8" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="381.7" cy="100.8" r="4.0" fill="#dc2626"/>
+<text x="377.7" y="126.2" fill="#dc2626" font-size="10.5" font-weight="800" text-anchor="middle">7ω₀</text>
+<line x1="479.3" y1="73.8" x2="714.3" y2="125.8" stroke="var(--svg-axis-color)" stroke-width="1.4" stroke-dasharray="4,3"/>
+<polyline points="479.3,73.8 480.8,65.9 482.2,58.2 483.7,51.1 485.2,44.7 486.6,39.2 488.1,34.8 489.6,31.5 491.1,29.3 492.5,28.2 494.0,28.0 495.5,28.8 496.9,30.1 498.4,32.0 499.9,34.2 501.3,36.4 502.8,38.5 504.3,40.3 505.7,41.8 507.2,42.8 508.7,43.4 510.1,43.5 511.6,43.2 513.1,42.6 514.5,41.7 516.0,40.8 517.5,40.0 519.0,39.2 520.4,38.7 521.9,38.5 523.4,38.7 524.8,39.2 526.3,40.0 527.8,41.1 529.2,42.3 530.7,43.7 532.2,45.1 533.6,46.3 535.1,47.4 536.6,48.2 538.0,48.7 539.5,48.8 541.0,48.7 542.5,48.3 543.9,47.7 545.4,47.0 546.9,46.2 548.3,45.6 549.8,45.2 551.3,45.0 552.7,45.2 554.2,45.7 555.7,46.5 557.1,47.7 558.6,49.1 560.1,50.6 561.5,52.1 563.0,53.6 564.5,54.9 566.0,55.8 567.4,56.4 568.9,56.5 570.4,56.1 571.8,55.3 573.3,54.1 574.8,52.6 576.2,51.1 577.7,49.6 579.2,48.3 580.6,47.6 582.1,47.5 583.6,48.3 585.0,50.1 586.5,52.9 588.0,56.9 589.5,62.0 590.9,68.1 592.4,75.2 593.9,82.9 595.3,91.2 596.8,99.8 598.3,108.4 599.7,116.7 601.2,124.4 602.7,131.5 604.1,137.6 605.6,142.7 607.1,146.7 608.5,149.5 610.0,151.3 611.5,152.1 613.0,152.0 614.4,151.3 615.9,150.0 617.4,148.5 618.8,147.0 620.3,145.5 621.8,144.3 623.2,143.5 624.7,143.1 626.2,143.2 627.6,143.8 629.1,144.7 630.6,146.0 632.0,147.5 633.5,149.0 635.0,150.5 636.5,151.9 637.9,153.1 639.4,153.9 640.9,154.4 642.3,154.6 643.8,154.4 645.3,154.0 646.7,153.4 648.2,152.6 649.7,151.9 651.1,151.3 652.6,150.9 654.1,150.8 655.5,150.9 657.0,151.4 658.5,152.2 660.0,153.3 661.4,154.5 662.9,155.9 664.4,157.3 665.8,158.5 667.3,159.6 668.8,160.4 670.2,160.9 671.7,161.1 673.2,160.9 674.6,160.4 676.1,159.6 677.6,158.8 679.0,157.9 680.5,157.0 682.0,156.4 683.5,156.1 684.9,156.2 686.4,156.8 687.9,157.8 689.3,159.3 690.8,161.1 692.3,163.2 693.7,165.4 695.2,167.6 696.7,169.5 698.1,170.8 699.6,171.6 701.1,171.4 702.5,170.3 704.0,168.1 705.5,164.8 707.0,160.4 708.4,154.9 709.9,148.5 711.4,141.4 712.8,133.7 714.3,125.8" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+<text x="585.0" y="13.5" fill="#2563eb" font-size="12" font-weight="800" text-anchor="middle">Sóng tổng hợp x(t)</text>
+<text x="585.0" y="28.5" fill="var(--text-muted)" font-size="10.5" font-weight="700" text-anchor="middle">(Tổng các sóng sin thành phần)</text>
+<line x1="300.5" y1="229.8" x2="558.7" y2="128.2" stroke="#2563eb" stroke-width="3.0" stroke-dasharray="6,4"/><polygon points="565.9,125.4 556.5,134.1 553.1,125.4" fill="#2563eb"/>
+<text x="215" y="64" fill="#ea580c" font-size="11.5" font-weight="800" text-anchor="middle">Phổ vạch rời rạc |X(k)|</text>
+<text x="215" y="79" fill="var(--text-muted)" font-size="10" font-weight="600" text-anchor="middle">(Nhìn dọc theo trục Thời gian)</text>
+</svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 1.2:</strong> Phối cảnh 3D giải mã mối liên hệ giữa Miền Thời gian và Miền Tần số: Một sóng vuông tuần hoàn được tổng hợp từ các sóng sin điều hòa tại các tần số bội $k\omega_0$, chiếu sang trục Tần số tạo thành Phổ vạch rời rạc (Line Spectrum).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 2 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-2">
+        <h2 class="sec-heading"><span class="sec-num">2</span>Chuỗi Fourier Thời gian Liên tục (CTFS)</h2>
+
+        <h3 class="sub-heading" id="muc-2-1">2.1. Định lý Fourier, 2 Dạng biểu diễn &amp; Chứng minh Trực giao</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">📘 Cặp Phương trình Chuỗi Fourier Liên tục (CTFS)</div>
+          <p>
+            <strong>Định lý Fourier:</strong> Mọi tín hiệu liên tục $x(t)$ tuần hoàn với chu kỳ cơ sở $T$ (tần số góc cơ sở $\omega_0 = \frac{2\pi}{T}$) đều có thể khai triển thành tổ hợp tuyến tính của các dao động điều hòa có tần số là <strong>bội nguyên lần tần số cơ sở $k\omega_0$</strong> ($k \in \mathbb{Z}$):
+          </p>
+          <div class="math-block">
+            $$\textbf{Phương trình tổng hợp (Synthesis):}\qquad x(t) = \sum_{k=-\infty}^{+\infty} X(k)\,e^{jk\omega_0 t}$$
+            $$\textbf{Phương trình phân tích (Analysis):}\qquad X(k) = \frac{1}{T}\int_{T} x(t)\,e^{-jk\omega_0 t}\,dt$$
+          </div>
+          <p style="font-size:14px;">
+            <em>Ghi chú ký hiệu:</em> Tùy giáo trình/đề thi, hệ số Fourier có thể ký hiệu là $X(k)$, $X[k]$, $c_k$ hoặc $a_k$. Tích phân $\int_{T}$ lấy trên <strong>một chu kỳ bất kỳ</strong> độ dài $T$ (như $[0, T]$ hoặc $[-T/2, T/2]$) đều cho cùng một kết quả vì hàm dưới dấu tích phân tuần hoàn chu kỳ $T$!
+          </p>
+          <p style="font-size:14px;">
+            <strong>Chứng minh nhanh bằng tính trực giao:</strong> Nhân hai vế phương trình tổng hợp với $e^{-jm\omega_0 t}$ rồi lấy trung bình trên $1$ chu kỳ $T$. Sử dụng tính trực giao $\dfrac{1}{T}\int_{T} e^{j(k-m)\omega_0 t}\,dt = \delta[k-m]$ ($=1$ khi $k=m$, $=0$ khi $k \ne m$), toàn bộ tổng chỉ còn lại đúng $1$ số hạng $X(m)$ (đpcm).
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Dạng Lượng giác (Trigonometric Form)</h4>
+            <p>$$x(t) = a_0 + \sum_{k=1}^{+\infty}\big[a_k\cos(k\omega_0 t) + b_k\sin(k\omega_0 t)\big]$$</p>
+            <p>Trong đó $a_0 = \frac{1}{T}\int_T x(t)\,dt$ là giá trị trung bình (thành phần một chiều DC), $a_k = \frac{2}{T}\int_T x(t)\cos(k\omega_0 t)\,dt$, $b_k = \frac{2}{T}\int_T x(t)\sin(k\omega_0 t)\,dt$.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Chuyển đổi giữa Dạng Lượng giác $\leftrightarrow$ Dạng Mũ phức</h4>
+            <ul>
+              <li>$X(0) = a_0$ (thành phần DC / giá trị trung bình).</li>
+              <li>Với $k \ge 1$: $X(k) = \dfrac{a_k - j b_k}{2}$ và $X(-k) = \dfrac{a_k + j b_k}{2}$.</li>
+              <li>Ngược lại (khi $x(t)$ thực): $a_k = 2\,\text{Re}\{X(k)\}$ và $b_k = -2\,\text{Im}\{X(k)\}$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading" id="muc-2-2">2.2. Điều kiện hội tụ Dirichlet &amp; Hiện tượng Gibbs</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">📘 3 Điều kiện đủ Dirichlet để Chuỗi Fourier hội tụ</div>
+          <ol>
+            <li><strong>Khả tích tuyệt đối trên một chu kỳ:</strong> $\displaystyle\int_{T} |x(t)|\,dt < \infty$.</li>
+            <li><strong>Hữu hạn cực trị:</strong> Trong một chu kỳ bất kỳ, $x(t)$ chỉ có một số hữu hạn các điểm cực đại và cực tiểu (biến thiên bị chặn).</li>
+            <li><strong>Hữu hạn điểm gián đoạn:</strong> Trong một chu kỳ bất kỳ, $x(t)$ chỉ có hữu hạn điểm gián đoạn, và tại mỗi điểm đó bước nhảy phải hữu hạn.</li>
+          </ol>
+          <p>
+            <strong>Giá trị hội tụ:</strong> Khi thỏa mãn điều kiện Dirichlet, chuỗi Fourier hội tụ về chính $x(t)$ tại mọi điểm liên tục; còn tại mỗi <strong>điểm gián đoạn $t_0$</strong>, chuỗi hội tụ về đúng <strong>trung bình cộng hai giới hạn trái và phải</strong>:
+            $$x_{\text{FS}}(t_0) = \frac{1}{2}\big[x(t_0^-) + x(t_0^+)\big]$$
+          </p>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Hiện tượng Gibbs (Gibbs Phenomenon) — Rất hay hỏi lý thuyết!</div>
+          <p>
+            Khi ta cắt chuỗi Fourier ở bậc $M$ hữu hạn ($x_M(t) = \sum_{k=-M}^{M} X(k)e^{jk\omega_0 t}$) để xấp xỉ một tín hiệu có bước nhảy gián đoạn (như sóng vuông), ngay sát hai bên điểm gián đoạn luôn xuất hiện các đỉnh dao động <strong>vọt lố (overshoot) khoảng $9\%$</strong> (chính xác là $\approx 8.95\%$) so với chiều cao bước nhảy.
+          </p>
+          <p>
+            <strong>Điểm cốt lõi cần nhớ:</strong> Khi tăng $M \to \infty$, dải gợn sóng bị ép co hẹp dần sát vào điểm gián đoạn (năng lượng sai số tiến về $0$), nhưng <strong>chiều cao đỉnh vọt lố $\approx 9\%$ KHÔNG BAO GIỜ GIẢM XUỐNG!</strong>
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 260" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="808" height="250" rx="10" class="svg-group-box"/>
+      <g transform="translate(14,12)">
+<text x="195.0" y="14" class="svg-title" text-anchor="middle">Tổng hợp sóng vuông tại bước nhảy t = 0 (N = 5 vs N = 15)</text>
+<line x1="89.1" y1="28" x2="89.1" y2="210" class="svg-grid"/>
+<line x1="148.1" y1="28" x2="148.1" y2="210" class="svg-grid"/>
+<line x1="207.0" y1="28" x2="207.0" y2="210" class="svg-grid"/>
+<line x1="265.9" y1="28" x2="265.9" y2="210" class="svg-grid"/>
+<line x1="324.9" y1="28" x2="324.9" y2="210" class="svg-grid"/>
+<line x1="42" y1="121.9" x2="372" y2="121.9" class="svg-grid"/>
+<line x1="42" y1="63.2" x2="372" y2="63.2" class="svg-grid"/>
+<line x1="38" y1="180.6" x2="378" y2="180.6" class="svg-axis"/>
+<polygon points="380.0,180.6 372.5,177.3 372.5,184.0" class="svg-axis-arrow"/>
+<line x1="148.1" y1="214" x2="148.1" y2="22" class="svg-axis"/>
+<polygon points="148.1,20.0 144.7,27.5 151.5,27.5" class="svg-axis-arrow"/>
+<text x="154.1" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">x_N(t)</text>
+<text x="380" y="193.6" class="svg-axis-label" text-anchor="end" font-style="italic">t</text>
+<text x="144.1" y="192.6" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="89.1" y1="177.6" x2="89.1" y2="183.6" class="svg-axis"/>
+<text x="89.1" y="193.6" class="svg-tick-label" text-anchor="middle">-0.25</text>
+<line x1="207.0" y1="177.6" x2="207.0" y2="183.6" class="svg-axis"/>
+<text x="207.0" y="193.6" class="svg-tick-label" text-anchor="middle">0.25</text>
+<line x1="265.9" y1="177.6" x2="265.9" y2="183.6" class="svg-axis"/>
+<text x="265.9" y="193.6" class="svg-tick-label" text-anchor="middle">0.5</text>
+<line x1="324.9" y1="177.6" x2="324.9" y2="183.6" class="svg-axis"/>
+<text x="324.9" y="193.6" class="svg-tick-label" text-anchor="middle">0.75</text>
+<line x1="145.1" y1="121.9" x2="151.1" y2="121.9" class="svg-axis"/>
+<text x="142.1" y="125.4" class="svg-tick-label" text-anchor="end">0.5</text>
+<line x1="145.1" y1="63.2" x2="151.1" y2="63.2" class="svg-axis"/>
+<text x="142.1" y="66.7" class="svg-tick-label" text-anchor="end">1</text>
+<polyline points="49.07,180.65 148.07,180.65 148.07,63.23 364.93,63.23" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+<polyline points="49.07,180.79 50.20,180.21 51.33,179.63 52.46,179.05 53.58,178.48 54.71,177.93 55.84,177.39 56.97,176.87 58.10,176.38 59.22,175.92 60.35,175.49 61.48,175.10 62.61,174.76 63.74,174.46 64.86,174.20 65.99,174.00 67.12,173.85 68.25,173.76 69.38,173.73 70.50,173.75 71.63,173.83 72.76,173.97 73.89,174.17 75.02,174.43 76.14,174.75 77.27,175.13 78.40,175.56 79.53,176.05 80.66,176.58 81.79,177.16 82.91,177.79 84.04,178.46 85.17,179.16 86.30,179.89 87.43,180.65 88.55,181.43 89.68,182.22 90.81,183.02 91.94,183.83 93.07,184.63 94.19,185.43 95.32,186.20 96.45,186.95 97.58,187.68 98.71,188.36 99.83,189.00 100.96,189.59 102.09,190.12 103.22,190.58 104.35,190.98 105.47,191.29 106.60,191.52 107.73,191.66 108.86,191.70 109.99,191.65 111.11,191.48 112.24,191.20 113.37,190.81 114.50,190.30 115.63,189.66 116.76,188.90 117.88,188.01 119.01,186.99 120.14,185.84 121.27,184.56 122.40,183.14 123.52,181.59 124.65,179.91 125.78,178.10 126.91,176.16 128.04,174.09 129.16,171.90 130.29,169.59 131.42,167.17 132.55,164.63 133.68,161.99 134.80,159.25 135.93,156.42 137.06,153.50 138.19,150.50 139.32,147.42 140.44,144.28 141.57,141.08 142.70,137.83 143.83,134.54 144.96,131.21 146.08,127.87 147.21,124.50 148.34,121.13 149.47,117.76 150.60,114.40 151.73,111.07 152.85,107.76 153.98,104.48 155.11,101.26 156.24,98.08 157.37,94.97 158.49,91.93 159.62,88.97 160.75,86.09 161.88,83.30 163.01,80.60 164.13,78.01 165.26,75.53 166.39,73.16 167.52,70.91 168.65,68.78 169.77,66.77 170.90,64.89 172.03,63.14 173.16,61.52 174.29,60.04 175.41,58.68 176.54,57.46 177.67,56.37 178.80,55.42 179.93,54.59 181.05,53.89 182.18,53.31 183.31,52.86 184.44,52.52 185.57,52.30 186.69,52.19 187.82,52.18 188.95,52.27 190.08,52.45 191.21,52.72 192.34,53.07 193.46,53.50 194.59,54.00 195.72,54.56 196.85,55.17 197.98,55.83 199.10,56.54 200.23,57.27 201.36,58.04 202.49,58.82 203.62,59.62 204.74,60.43 205.87,61.23 207.00,62.03 208.13,62.82 209.26,63.59 210.38,64.34 211.51,65.05 212.64,65.74 213.77,66.39 214.90,66.99 216.02,67.55 217.15,68.06 218.28,68.52 219.41,68.93 220.54,69.28 221.66,69.57 222.79,69.80 223.92,69.97 225.05,70.09 226.18,70.14 227.31,70.14 228.43,70.07 229.56,69.95 230.69,69.78 231.82,69.55 232.95,69.28 234.07,68.96 235.20,68.59 236.33,68.18 237.46,67.74 238.59,67.26 239.71,66.76 240.84,66.23 241.97,65.68 243.10,65.12 244.23,64.54 245.35,63.96 246.48,63.38 247.61,62.80 248.74,62.23 249.87,61.67 250.99,61.13 252.12,60.61 253.25,60.11 254.38,59.64 255.51,59.20 256.63,58.80 257.76,58.44 258.89,58.11 260.02,57.83 261.15,57.60 262.28,57.42 263.40,57.28 264.53,57.19 265.66,57.15 266.79,57.17 267.92,57.23 269.04,57.34 270.17,57.51 271.30,57.72 272.43,57.97 273.56,58.28 274.68,58.62 275.81,59.01 276.94,59.43 278.07,59.88 279.20,60.36 280.32,60.88 281.45,61.41 282.58,61.96 283.71,62.53 284.84,63.10 285.96,63.68 287.09,64.27 288.22,64.84 289.35,65.41 290.48,65.97 291.60,66.51 292.73,67.02 293.86,67.51 294.99,67.97 296.12,68.40 297.24,68.79 298.37,69.13 299.50,69.43 300.63,69.68 301.76,69.88 302.89,70.02 304.01,70.11 305.14,70.15 306.27,70.12 307.40,70.04 308.53,69.89 309.65,69.69 310.78,69.42 311.91,69.10 313.04,68.72 314.17,68.29 315.29,67.80 316.42,67.27 317.55,66.68 318.68,66.05 319.81,65.39 320.93,64.68 322.06,63.95 323.19,63.19 324.32,62.41 325.45,61.61 326.57,60.81 327.70,60.00 328.83,59.20 329.96,58.41 331.09,57.64 332.21,56.88 333.34,56.16 334.47,55.48 335.60,54.84 336.73,54.26 337.86,53.73 338.98,53.27 340.11,52.88 341.24,52.57 342.37,52.34 343.50,52.21 344.62,52.17 345.75,52.23 346.88,52.40 348.01,52.68 349.14,53.08 350.26,53.60 351.39,54.24 352.52,55.00 353.65,55.90 354.78,56.93 355.90,58.08 357.03,59.37 358.16,60.80 359.29,62.35 360.42,64.04 361.54,65.86 362.67,67.80 363.80,69.88 364.93,72.07" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="49.07,182.15 49.95,181.77 50.83,181.36 51.70,180.92 52.58,180.46 53.46,180.01 54.34,179.57 55.21,179.18 56.09,178.83 56.97,178.54 57.85,178.32 58.72,178.18 59.60,178.13 60.48,178.17 61.35,178.29 62.23,178.50 63.11,178.79 63.99,179.14 64.86,179.55 65.74,180.01 66.62,180.49 67.50,180.99 68.37,181.48 69.25,181.94 70.13,182.37 71.01,182.74 71.88,183.04 72.76,183.26 73.64,183.40 74.52,183.43 75.39,183.37 76.27,183.21 77.15,182.96 78.03,182.62 78.90,182.21 79.78,181.73 80.66,181.21 81.53,180.65 82.41,180.09 83.29,179.53 84.17,179.00 85.04,178.52 85.92,178.11 86.80,177.77 87.68,177.54 88.55,177.40 89.43,177.38 90.31,177.48 91.19,177.69 92.06,178.01 92.94,178.44 93.82,178.95 94.70,179.54 95.57,180.19 96.45,180.87 97.33,181.56 98.20,182.23 99.08,182.87 99.96,183.45 100.84,183.95 101.71,184.34 102.59,184.62 103.47,184.75 104.35,184.75 105.22,184.59 106.10,184.29 106.98,183.84 107.86,183.26 108.73,182.56 109.61,181.77 110.49,180.90 111.37,179.98 112.24,179.05 113.12,178.13 114.00,177.27 114.88,176.49 115.75,175.82 116.63,175.30 117.51,174.95 118.38,174.79 119.26,174.84 120.14,175.12 121.02,175.62 121.89,176.33 122.77,177.26 123.65,178.38 124.53,179.65 125.40,181.06 126.28,182.56 127.16,184.09 128.04,185.61 128.91,187.07 129.79,188.40 130.67,189.54 131.55,190.43 132.42,191.01 133.30,191.23 134.18,191.03 135.05,190.37 135.93,189.21 136.81,187.51 137.69,185.26 138.56,182.44 139.44,179.05 140.32,175.10 141.20,170.62 142.07,165.62 142.95,160.15 143.83,154.26 144.71,148.01 145.58,141.46 146.46,134.69 147.34,127.77 148.22,120.79 149.09,113.82 149.97,106.94 150.85,100.23 151.73,93.78 152.60,87.64 153.48,81.88 154.36,76.56 155.23,71.72 156.11,67.41 156.99,63.64 157.87,60.44 158.74,57.81 159.62,55.74 160.50,54.22 161.38,53.23 162.25,52.73 163.13,52.67 164.01,53.01 164.89,53.71 165.76,54.68 166.64,55.89 167.52,57.27 168.40,58.75 169.27,60.29 170.15,61.81 171.03,63.28 171.90,64.65 172.78,65.88 173.66,66.94 174.54,67.80 175.41,68.44 176.29,68.87 177.17,69.07 178.05,69.05 178.92,68.83 179.80,68.42 180.68,67.85 181.56,67.14 182.43,66.33 183.31,65.44 184.19,64.52 185.07,63.59 185.94,62.68 186.82,61.83 187.70,61.07 188.58,60.40 189.45,59.87 190.33,59.47 191.21,59.21 192.08,59.10 192.96,59.15 193.84,59.33 194.72,59.64 195.59,60.07 196.47,60.60 197.35,61.20 198.23,61.86 199.10,62.54 199.98,63.23 200.86,63.90 201.74,64.53 202.61,65.09 203.49,65.58 204.37,65.97 205.25,66.26 206.12,66.44 207.00,66.49 207.88,66.44 208.75,66.27 209.63,66.00 210.51,65.64 211.39,65.20 212.26,64.70 213.14,64.16 214.02,63.60 214.90,63.04 215.77,62.49 216.65,61.98 217.53,61.52 218.41,61.13 219.28,60.82 220.16,60.59 221.04,60.47 221.92,60.44 222.79,60.51 223.67,60.67 224.55,60.92 225.43,61.25 226.30,61.64 227.18,62.08 228.06,62.55 228.93,63.05 229.81,63.54 230.69,64.02 231.57,64.46 232.44,64.85 233.32,65.19 234.20,65.45 235.08,65.63 235.95,65.73 236.83,65.73 237.71,65.65 238.59,65.49 239.46,65.25 240.34,64.94 241.22,64.57 242.10,64.16 242.97,63.72 243.85,63.26 244.73,62.81 245.60,62.37 246.48,61.97 247.36,61.61 248.24,61.32 249.11,61.09 249.99,60.93 250.87,60.86 251.75,60.87 252.62,60.96 253.50,61.13 254.38,61.38 255.26,61.69 256.13,62.05 257.01,62.45 257.89,62.88 258.77,63.31 259.64,63.75 260.52,64.16 261.40,64.54 262.28,64.88 263.15,65.16 264.03,65.36 264.91,65.50 265.78,65.55 266.66,65.52 267.54,65.42 268.42,65.23 269.29,64.98 270.17,64.66 271.05,64.29 271.93,63.89 272.80,63.46 273.68,63.02 274.56,62.59 275.44,62.18 276.31,61.80 277.19,61.47 278.07,61.21 278.95,61.01 279.82,60.89 280.70,60.85 281.58,60.90 282.45,61.03 283.33,61.23 284.21,61.51 285.09,61.85 285.96,62.24 286.84,62.66 287.72,63.11 288.60,63.57 289.47,64.01 290.35,64.44 291.23,64.82 292.11,65.15 292.98,65.42 293.86,65.61 294.74,65.72 295.62,65.74 296.49,65.67 297.37,65.52 298.25,65.28 299.13,64.97 300.00,64.59 300.88,64.17 301.76,63.70 302.63,63.21 303.51,62.71 304.39,62.23 305.27,61.78 306.14,61.37 307.02,61.02 307.90,60.74 308.78,60.55 309.65,60.45 310.53,60.45 311.41,60.54 312.29,60.73 313.16,61.02 314.04,61.38 314.92,61.82 315.80,62.32 316.67,62.85 317.55,63.41 318.43,63.98 319.30,64.53 320.18,65.04 321.06,65.50 321.94,65.89 322.81,66.19 323.69,66.39 324.57,66.49 325.45,66.47 326.32,66.33 327.20,66.08 328.08,65.72 328.96,65.26 329.83,64.72 330.71,64.11 331.59,63.45 332.47,62.77 333.34,62.08 334.22,61.41 335.10,60.79 335.98,60.24 336.85,59.77 337.73,59.42 338.61,59.19 339.48,59.10 340.36,59.16 341.24,59.37 342.12,59.72 342.99,60.21 343.87,60.84 344.75,61.57 345.63,62.40 346.50,63.28 347.38,64.21 348.26,65.14 349.14,66.04 350.01,66.88 350.89,67.63 351.77,68.25 352.65,68.71 353.52,69.00 354.40,69.09 355.28,68.96 356.15,68.61 357.03,68.03 357.91,67.24 358.79,66.25 359.66,65.07 360.54,63.75 361.42,62.30 362.30,60.79 363.17,59.25 364.05,57.75 364.93,56.33" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="148.1" cy="121.9" r="4.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.8"/>
+<text x="254.1" y="39.7" fill="var(--text-main)" font-size="9.8" font-weight="700" text-anchor="middle">N = 5 (cam)  |  N = 15 (xanh lá)</text>
+<text x="96.2" y="114.9" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle">Hội tụ tại ½(0+1) = 0.5</text>
+</g>
+      <g transform="translate(414,12)">
+<text x="195.0" y="14" class="svg-title" text-anchor="middle">Phóng to sát điểm gián đoạn (N = 15 vs N = 50): Vọt lố ~9%!</text>
+<line x1="80.4" y1="28" x2="80.4" y2="210" class="svg-grid"/>
+<line x1="171.6" y1="28" x2="171.6" y2="210" class="svg-grid"/>
+<line x1="262.7" y1="28" x2="262.7" y2="210" class="svg-grid"/>
+<line x1="353.8" y1="28" x2="353.8" y2="210" class="svg-grid"/>
+<line x1="44" y1="122.6" x2="372" y2="122.6" class="svg-grid"/>
+<line x1="44" y1="62.0" x2="372" y2="62.0" class="svg-grid"/>
+<line x1="44" y1="51.1" x2="372" y2="51.1" class="svg-grid"/>
+<line x1="40" y1="183.3" x2="378" y2="183.3" class="svg-axis"/>
+<polygon points="380.0,183.3 372.5,179.9 372.5,186.7" class="svg-axis-arrow"/>
+<line x1="171.6" y1="214" x2="171.6" y2="22" class="svg-axis"/>
+<polygon points="171.6,20.0 168.2,27.5 174.9,27.5" class="svg-axis-arrow"/>
+<text x="177.6" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">x_N(t)</text>
+<text x="380" y="196.3" class="svg-axis-label" text-anchor="end" font-style="italic">t</text>
+<text x="167.6" y="195.3" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="80.4" y1="180.3" x2="80.4" y2="186.3" class="svg-axis"/>
+<text x="80.4" y="196.3" class="svg-tick-label" text-anchor="middle">-0.1</text>
+<line x1="262.7" y1="180.3" x2="262.7" y2="186.3" class="svg-axis"/>
+<text x="262.7" y="196.3" class="svg-tick-label" text-anchor="middle">0.1</text>
+<line x1="353.8" y1="180.3" x2="353.8" y2="186.3" class="svg-axis"/>
+<text x="353.8" y="196.3" class="svg-tick-label" text-anchor="middle">0.2</text>
+<line x1="168.6" y1="122.6" x2="174.6" y2="122.6" class="svg-axis"/>
+<text x="165.6" y="126.1" class="svg-tick-label" text-anchor="end">0.5</text>
+<line x1="168.6" y1="62.0" x2="174.6" y2="62.0" class="svg-axis"/>
+<text x="165.6" y="65.5" class="svg-tick-label" text-anchor="end">1.0</text>
+<line x1="168.6" y1="51.1" x2="174.6" y2="51.1" class="svg-axis"/>
+<text x="165.6" y="54.6" class="svg-tick-label" text-anchor="end">1.09</text>
+<line x1="53.1" y1="51.1" x2="362.9" y2="51.1" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+<polyline points="53.11,183.31 171.56,183.31 171.56,61.97 362.89,61.97" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+<polyline points="53.11,177.44 54.08,177.37 55.05,177.32 56.02,177.28 56.98,177.26 57.95,177.25 58.92,177.27 59.89,177.30 60.86,177.35 61.82,177.42 62.79,177.51 63.76,177.62 64.73,177.74 65.70,177.89 66.66,178.05 67.63,178.24 68.60,178.44 69.57,178.66 70.54,178.89 71.50,179.15 72.47,179.42 73.44,179.71 74.41,180.01 75.38,180.33 76.34,180.67 77.31,181.02 78.28,181.38 79.25,181.76 80.22,182.15 81.18,182.55 82.15,182.96 83.12,183.38 84.09,183.80 85.06,184.24 86.03,184.68 86.99,185.13 87.96,185.58 88.93,186.03 89.90,186.48 90.87,186.94 91.83,187.39 92.80,187.84 93.77,188.28 94.74,188.73 95.71,189.16 96.67,189.59 97.64,190.00 98.61,190.41 99.58,190.80 100.55,191.18 101.51,191.55 102.48,191.90 103.45,192.23 104.42,192.54 105.39,192.82 106.35,193.09 107.32,193.33 108.29,193.55 109.26,193.74 110.23,193.90 111.19,194.03 112.16,194.13 113.13,194.20 114.10,194.24 115.07,194.24 116.03,194.21 117.00,194.13 117.97,194.02 118.94,193.87 119.91,193.69 120.88,193.45 121.84,193.18 122.81,192.87 123.78,192.51 124.75,192.11 125.72,191.66 126.68,191.16 127.65,190.62 128.62,190.04 129.59,189.40 130.56,188.72 131.52,187.99 132.49,187.22 133.46,186.39 134.43,185.52 135.40,184.60 136.36,183.63 137.33,182.61 138.30,181.55 139.27,180.44 140.24,179.28 141.20,178.07 142.17,176.82 143.14,175.53 144.11,174.19 145.08,172.80 146.04,171.38 147.01,169.91 147.98,168.40 148.95,166.85 149.92,165.26 150.88,163.63 151.85,161.97 152.82,160.27 153.79,158.54 154.76,156.77 155.73,154.98 156.69,153.15 157.66,151.30 158.63,149.42 159.60,147.51 160.57,145.59 161.53,143.64 162.50,141.67 163.47,139.68 164.44,137.68 165.41,135.66 166.37,133.63 167.34,131.59 168.31,129.54 169.28,127.49 170.25,125.43 171.21,123.37 172.18,121.31 173.15,119.24 174.12,117.19 175.09,115.13 176.05,113.09 177.02,111.05 177.99,109.02 178.96,107.01 179.93,105.01 180.89,103.03 181.86,101.07 182.83,99.12 183.80,97.20 184.77,95.31 185.73,93.43 186.70,91.59 187.67,89.77 188.64,87.98 189.61,86.23 190.57,84.50 191.54,82.82 192.51,81.16 193.48,79.55 194.45,77.97 195.42,76.43 196.38,74.93 197.35,73.48 198.32,72.06 199.29,70.69 200.26,69.37 201.22,68.08 202.19,66.85 203.16,65.66 204.13,64.51 205.10,63.41 206.06,62.36 207.03,61.36 208.00,60.41 208.97,59.50 209.94,58.64 210.90,57.83 211.87,57.07 212.84,56.35 213.81,55.69 214.78,55.07 215.74,54.49 216.71,53.97 217.68,53.49 218.65,53.05 219.62,52.66 220.58,52.32 221.55,52.01 222.52,51.75 223.49,51.54 224.46,51.36 225.42,51.22 226.39,51.12 227.36,51.06 228.33,51.04 229.30,51.05 230.27,51.09 231.23,51.17 232.20,51.28 233.17,51.42 234.14,51.59 235.11,51.79 236.07,52.02 237.04,52.27 238.01,52.54 238.98,52.83 239.95,53.15 240.91,53.48 241.88,53.84 242.85,54.21 243.82,54.59 244.79,54.99 245.75,55.40 246.72,55.82 247.69,56.25 248.66,56.68 249.63,57.13 250.59,57.57 251.56,58.02 252.53,58.48 253.50,58.93 254.47,59.39 255.43,59.84 256.40,60.29 257.37,60.73 258.34,61.17 259.31,61.60 260.27,62.03 261.24,62.44 262.21,62.85 263.18,63.25 264.15,63.63 265.12,64.00 266.08,64.36 267.05,64.71 268.02,65.04 268.99,65.36 269.96,65.66 270.92,65.94 271.89,66.21 272.86,66.46 273.83,66.69 274.80,66.90 275.76,67.10 276.73,67.28 277.70,67.44 278.67,67.58 279.64,67.70 280.60,67.80 281.57,67.88 282.54,67.95 283.51,67.99 284.48,68.02 285.44,68.03 286.41,68.02 287.38,67.99 288.35,67.95 289.32,67.89 290.28,67.81 291.25,67.72 292.22,67.61 293.19,67.49 294.16,67.35 295.12,67.19 296.09,67.03 297.06,66.85 298.03,66.66 299.00,66.46 299.97,66.25 300.93,66.03 301.90,65.80 302.87,65.56 303.84,65.32 304.81,65.07 305.77,64.81 306.74,64.55 307.71,64.28 308.68,64.01 309.65,63.74 310.61,63.46 311.58,63.19 312.55,62.91 313.52,62.64 314.49,62.36 315.45,62.09 316.42,61.82 317.39,61.56 318.36,61.30 319.33,61.04 320.29,60.79 321.26,60.55 322.23,60.31 323.20,60.09 324.17,59.86 325.13,59.65 326.10,59.45 327.07,59.26 328.04,59.07 329.01,58.90 329.98,58.74 330.94,58.58 331.91,58.44 332.88,58.32 333.85,58.20 334.82,58.10 335.78,58.00 336.75,57.92 337.72,57.86 338.69,57.80 339.66,57.76 340.62,57.73 341.59,57.72 342.56,57.71 343.53,57.72 344.50,57.74 345.46,57.77 346.43,57.82 347.40,57.87 348.37,57.94 349.34,58.02 350.30,58.11 351.27,58.21 352.24,58.32 353.21,58.44 354.18,58.56 355.14,58.70 356.11,58.85 357.08,59.00 358.05,59.16 359.02,59.33 359.98,59.50 360.95,59.68 361.92,59.86 362.89,60.05" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="53.11,183.22 53.71,183.02 54.30,182.82 54.90,182.62 55.49,182.43 56.09,182.25 56.69,182.08 57.28,181.92 57.88,181.77 58.47,181.63 59.07,181.52 59.66,181.42 60.26,181.34 60.86,181.28 61.45,181.24 62.05,181.22 62.64,181.23 63.24,181.25 63.83,181.30 64.43,181.37 65.03,181.46 65.62,181.58 66.22,181.71 66.81,181.86 67.41,182.03 68.00,182.21 68.60,182.41 69.20,182.62 69.79,182.84 70.39,183.06 70.98,183.29 71.58,183.53 72.17,183.76 72.77,183.99 73.37,184.22 73.96,184.44 74.56,184.65 75.15,184.85 75.75,185.04 76.34,185.20 76.94,185.36 77.54,185.49 78.13,185.59 78.73,185.68 79.32,185.74 79.92,185.78 80.51,185.79 81.11,185.77 81.71,185.73 82.30,185.66 82.90,185.56 83.49,185.44 84.09,185.30 84.68,185.13 85.28,184.94 85.88,184.73 86.47,184.50 87.07,184.26 87.66,184.00 88.26,183.73 88.85,183.45 89.45,183.17 90.05,182.89 90.64,182.60 91.24,182.32 91.83,182.05 92.43,181.78 93.02,181.53 93.62,181.29 94.22,181.07 94.81,180.88 95.41,180.70 96.00,180.55 96.60,180.43 97.19,180.34 97.79,180.27 98.39,180.24 98.98,180.24 99.58,180.28 100.17,180.34 100.77,180.44 101.36,180.58 101.96,180.74 102.56,180.93 103.15,181.16 103.75,181.41 104.34,181.68 104.94,181.98 105.54,182.30 106.13,182.63 106.73,182.98 107.32,183.33 107.92,183.70 108.51,184.06 109.11,184.42 109.71,184.78 110.30,185.13 110.90,185.47 111.49,185.79 112.09,186.08 112.68,186.36 113.28,186.61 113.88,186.82 114.47,187.00 115.07,187.15 115.66,187.26 116.26,187.32 116.85,187.35 117.45,187.33 118.05,187.26 118.64,187.16 119.24,187.00 119.83,186.81 120.43,186.57 121.02,186.29 121.62,185.97 122.22,185.62 122.81,185.23 123.41,184.81 124.00,184.36 124.60,183.90 125.19,183.41 125.79,182.91 126.39,182.40 126.98,181.89 127.58,181.38 128.17,180.88 128.77,180.39 129.36,179.92 129.96,179.48 130.56,179.06 131.15,178.69 131.75,178.35 132.34,178.05 132.94,177.81 133.53,177.62 134.13,177.48 134.73,177.41 135.32,177.40 135.92,177.46 136.51,177.58 137.11,177.77 137.70,178.03 138.30,178.36 138.90,178.75 139.49,179.22 140.09,179.74 140.68,180.32 141.28,180.96 141.87,181.65 142.47,182.39 143.07,183.16 143.66,183.97 144.26,184.80 144.85,185.66 145.45,186.52 146.04,187.38 146.64,188.23 147.24,189.07 147.83,189.87 148.43,190.64 149.02,191.36 149.62,192.02 150.21,192.61 150.81,193.12 151.41,193.54 152.00,193.86 152.60,194.08 153.19,194.17 153.79,194.13 154.38,193.96 154.98,193.65 155.58,193.18 156.17,192.56 156.77,191.77 157.36,190.82 157.96,189.70 158.55,188.40 159.15,186.92 159.75,185.27 160.34,183.44 160.94,181.43 161.53,179.25 162.13,176.90 162.72,174.38 163.32,171.69 163.92,168.85 164.51,165.86 165.11,162.73 165.70,159.47 166.30,156.08 166.89,152.58 167.49,148.98 168.09,145.29 168.68,141.51 169.28,137.68 169.87,133.79 170.47,129.86 171.06,125.91 171.66,121.94 172.26,117.98 172.85,114.03 173.45,110.11 174.04,106.24 174.64,102.43 175.24,98.68 175.83,95.02 176.43,91.45 177.02,87.99 177.62,84.64 178.21,81.43 178.81,78.34 179.41,75.41 180.00,72.62 180.60,69.99 181.19,67.53 181.79,65.24 182.38,63.12 182.98,61.17 183.58,59.41 184.17,57.82 184.77,56.40 185.36,55.17 185.96,54.10 186.55,53.21 187.15,52.48 187.75,51.92 188.34,51.50 188.94,51.24 189.53,51.12 190.13,51.13 190.72,51.27 191.32,51.52 191.92,51.87 192.51,52.33 193.11,52.87 193.70,53.48 194.30,54.17 194.89,54.90 195.49,55.69 196.09,56.51 196.68,57.35 197.28,58.20 197.87,59.07 198.47,59.93 199.06,60.77 199.66,61.60 200.26,62.39 200.85,63.16 201.45,63.88 202.04,64.55 202.64,65.17 203.23,65.73 203.83,66.23 204.43,66.67 205.02,67.04 205.62,67.35 206.21,67.58 206.81,67.75 207.40,67.85 208.00,67.88 208.60,67.85 209.19,67.76 209.79,67.60 210.38,67.39 210.98,67.13 211.57,66.82 212.17,66.47 212.77,66.07 213.36,65.65 213.96,65.19 214.55,64.72 215.15,64.22 215.74,63.72 216.34,63.21 216.94,62.70 217.53,62.19 218.13,61.70 218.72,61.22 219.32,60.76 219.91,60.32 220.51,59.91 221.11,59.53 221.70,59.19 222.30,58.89 222.89,58.62 223.49,58.40 224.08,58.22 224.68,58.08 225.28,57.99 225.87,57.94 226.47,57.94 227.06,57.98 227.66,58.06 228.25,58.18 228.85,58.34 229.45,58.53 230.04,58.76 230.64,59.01 231.23,59.30 231.83,59.60 232.42,59.93 233.02,60.27 233.62,60.62 234.21,60.98 234.81,61.35 235.40,61.71 236.00,62.07 236.59,62.43 237.19,62.77 237.79,63.10 238.38,63.41 238.98,63.70 239.57,63.96 240.17,64.20 240.76,64.42 241.36,64.60 241.96,64.76 242.55,64.88 243.15,64.96 243.74,65.02 244.34,65.04 244.94,65.03 245.53,64.99 246.13,64.92 246.72,64.81 247.32,64.68 247.91,64.52 248.51,64.34 249.11,64.13 249.70,63.90 250.30,63.66 250.89,63.41 251.49,63.14 252.08,62.86 252.68,62.58 253.28,62.29 253.87,62.01 254.47,61.73 255.06,61.45 255.66,61.19 256.25,60.94 256.85,60.70 257.45,60.47 258.04,60.27 258.64,60.09 259.23,59.93 259.83,59.79 260.42,59.68 261.02,59.59 261.62,59.53 262.21,59.50 262.81,59.49 263.40,59.51 264.00,59.56 264.59,59.63 265.19,59.72 265.79,59.84 266.38,59.98 266.98,60.13 267.57,60.31 268.17,60.50 268.76,60.70 269.36,60.92 269.96,61.14 270.55,61.37 271.15,61.60 271.74,61.84 272.34,62.07 272.93,62.30 273.53,62.52 274.13,62.74 274.72,62.94 275.32,63.13 275.91,63.31 276.51,63.48 277.10,63.62 277.70,63.75 278.30,63.85 278.89,63.94 279.49,64.00 280.08,64.04 280.68,64.06 281.27,64.06 281.87,64.03 282.47,63.98 283.06,63.92 283.66,63.83 284.25,63.72 284.85,63.60 285.44,63.46 286.04,63.31 286.64,63.14 287.23,62.97 287.83,62.78 288.42,62.59 289.02,62.39 289.61,62.19 290.21,61.99 290.81,61.79 291.40,61.60 292.00,61.41 292.59,61.23 293.19,61.06 293.78,60.90 294.38,60.75 294.98,60.62 295.57,60.50 296.17,60.40 296.76,60.31 297.36,60.25 297.95,60.20 298.55,60.17 299.15,60.17 299.74,60.18 300.34,60.21 300.93,60.25 301.53,60.32 302.12,60.40 302.72,60.50 303.32,60.61 303.91,60.74 304.51,60.88 305.10,61.03 305.70,61.18 306.29,61.35 306.89,61.52 307.49,61.69 308.08,61.87 308.68,62.04 309.27,62.21 309.87,62.38 310.46,62.54 311.06,62.70 311.66,62.85 312.25,62.98 312.85,63.11 313.44,63.22 314.04,63.32 314.64,63.40 315.23,63.47 315.83,63.52 316.42,63.55 317.02,63.57 317.61,63.57 318.21,63.55 318.81,63.52 319.40,63.47 320.00,63.41 320.59,63.33 321.19,63.24 321.78,63.13 322.38,63.01 322.98,62.89 323.57,62.75 324.17,62.61 324.76,62.46 325.36,62.31 325.95,62.15 326.55,62.00 327.15,61.84 327.74,61.69 328.34,61.54 328.93,61.40 329.53,61.26 330.12,61.13 330.72,61.02 331.32,60.91 331.91,60.81 332.51,60.73 333.10,60.66 333.70,60.61 334.29,60.57 334.89,60.54 335.49,60.54 336.08,60.54 336.68,60.56 337.27,60.60 337.87,60.65 338.46,60.71 339.06,60.79 339.66,60.88 340.25,60.97 340.85,61.08 341.44,61.20 342.04,61.33 342.63,61.46 343.23,61.60 343.83,61.73 344.42,61.88 345.02,62.02 345.61,62.16 346.21,62.29 346.80,62.43 347.40,62.55 348.00,62.67 348.59,62.79 349.19,62.89 349.78,62.98 350.38,63.06 350.97,63.13 351.57,63.19 352.17,63.23 352.76,63.26 353.36,63.28 353.95,63.28 354.55,63.27 355.14,63.25 355.74,63.21 356.34,63.16 356.93,63.10 357.53,63.02 358.12,62.94 358.72,62.84 359.31,62.74 359.91,62.63 360.51,62.51 361.10,62.39 361.70,62.26 362.29,62.14 362.89,62.01" fill="none" stroke="#dc2626" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="171.6" cy="122.6" r="4.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.8"/>
+<text x="271.8" y="40.1" fill="#dc2626" font-size="9.6" font-weight="700" text-anchor="middle">Đỉnh vọt lố ≈ 8.95% (~9%) KHÔNG giảm khi N→∞!</text>
+<text x="271.8" y="140.8" fill="#16a34a" font-size="9.5" font-weight="700" text-anchor="middle">Tăng N chỉ làm gợn sóng co sát về t = 0</text>
+</g>
+    </svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 2.1:</strong> Hiện tượng Gibbs khi tổng hợp sóng vuông quanh bước nhảy $t = 0$ với $N = 5, 15, 50$ sóng hài: điểm gián đoạn hội tụ tại trung bình cộng $0.5$, còn đỉnh vọt lố giữ nguyên mức $\approx 8.95\%$ ($\approx 9\%$).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 3 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-3">
+        <h2 class="sec-heading"><span class="sec-num">3</span>Chuỗi Fourier Thời gian Rời rạc (DTFS) &amp; So sánh CTFS vs DTFS</h2>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">💡 Bước ngoặt tạo nên sự khác biệt tuyệt đối của DTFS</div>
+          <p>
+            Xét tín hiệu rời rạc $x[n]$ tuần hoàn với chu kỳ cơ sở $N \in \mathbb{Z}^+$, tần số cơ sở $\omega_0 = \frac{2\pi}{N}$. Xét họ hàm cơ sở $e^{jk\omega_0 n}$ khi dịch chỉ số tần số $k$ đi $N$:
+          </p>
+          <div class="math-block">
+            $$e^{j(k + N)\omega_0 n} = e^{jk\frac{2\pi}{N}n} \cdot \underbrace{e^{j2\pi n}}_{=\,1\;\forall n\in\mathbb{Z}} = e^{jk\omega_0 n}$$
+          </div>
+          <p>
+            <strong>Hệ quả cốt lõi:</strong> Họ hàm mũ phức rời rạc $e^{jk\omega_0 n}$ <strong>tuần hoàn theo chỉ số $k$ với chu kỳ $N$</strong>! Do đó, chỉ tồn tại duy nhất <strong>$N$ hàm cơ sở độc lập</strong> ($k = 0, 1, \dots, N-1$), chuỗi tổng hợp chỉ là <strong>tổng hữu hạn $N$ số hạng</strong>, luôn hội tụ tuyệt đối và <strong>HOÀN TOÀN KHÔNG CÓ HIỆN TƯỢNG GIBBS!</strong>
+          </p>
+        </div>
+
+        <div class="callout callout-def">
+          <div class="callout-title">📘 Cặp Phương trình Chuỗi Fourier Rời rạc (DTFS)</div>
+          <div class="math-block">
+            $$\textbf{Tổng hợp (Synthesis):}\quad x[n] = \sum_{k=0}^{N-1} X(k)\,e^{jk\frac{2\pi}{N}n} = \sum_{k=\langle N \rangle} X(k)\,e^{jk\omega_0 n}$$
+            $$\textbf{Phân tích (Analysis):}\quad X(k) = \frac{1}{N}\sum_{n=0}^{N-1} x[n]\,e^{-jk\frac{2\pi}{N}n} = \frac{1}{N}\sum_{n=\langle N \rangle} x[n]\,e^{-jk\omega_0 n}$$
+          </div>
+          <p><strong>Tính tuần hoàn của hệ số DTFS:</strong> $X(k + N) = X(k)$ với mọi $k \in \mathbb{Z}$. Ta chỉ cần tính và vẽ trên $1$ chu kỳ $N$ điểm (thường chọn $k \in \{0, 1, \dots, N-1\}$).</p>
+        </div>
+
+        <h3 class="sub-heading">Bảng so sánh song song CTFS vs DTFS</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí so sánh</th>
+                <th>CTFS (Thời gian Liên tục)</th>
+                <th>DTFS (Thời gian Rời rạc)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tín hiệu thời gian</strong></td>
+                <td>Liên tục, tuần hoàn chu kỳ $T$ ($\omega_0 = \frac{2\pi}{T}$)</td>
+                <td>Rời rạc, tuần hoàn chu kỳ $N$ ($\omega_0 = \frac{2\pi}{N}$)</td>
+              </tr>
+              <tr>
+                <td><strong>Phương trình tổng hợp</strong></td>
+                <td>$x(t) = \displaystyle\sum_{k=-\infty}^{+\infty} X(k)\,e^{jk\omega_0 t}$</td>
+                <td>$x[n] = \displaystyle\sum_{k=0}^{N-1} X(k)\,e^{jk\omega_0 n}$</td>
+              </tr>
+              <tr>
+                <td><strong>Phương trình phân tích</strong></td>
+                <td>$X(k) = \dfrac{1}{T}\displaystyle\int_{T} x(t)\,e^{-jk\omega_0 t}\,dt$</td>
+                <td>$X(k) = \dfrac{1}{N}\displaystyle\sum_{n=0}^{N-1} x[n]\,e^{-jk\omega_0 n}$</td>
+              </tr>
+              <tr>
+                <td><strong>Số lượng sóng hài</strong></td>
+                <td><strong>Vô hạn</strong> ($k \in \mathbb{Z}$)</td>
+                <td><strong>Hữu hạn đúng $N$ hài</strong> ($k = \langle N \rangle$)</td>
+              </tr>
+              <tr>
+                <td><strong>Tính tuần hoàn của $X(k)$</strong></td>
+                <td><strong>KHÔNG</strong> tuần hoàn theo $k$</td>
+                <td><strong>Tuần hoàn</strong> theo $k$ với chu kỳ $N$: $X(k+N)=X(k)$</td>
+              </tr>
+              <tr>
+                <td><strong>Hội tụ &amp; Hiện tượng Gibbs</strong></td>
+                <td>Cần điều kiện Dirichlet; có hiện tượng Gibbs ($\approx 9\%$)</td>
+                <td><strong>Luôn hội tụ chính xác</strong>; KHÔNG có hiện tượng Gibbs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PHÒNG LAB TỔNG HỢP FOURIER & GIBBS -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-lab">
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4>🔬 Phòng thí nghiệm Tổng hợp Chuỗi Fourier &amp; Hiện tượng Gibbs</h4>
+          </div>
+
+          <div class="lab-btn-bar">
+            <span style="font-size:13px; font-weight:700; color:var(--text-muted);">Dạng sóng:</span>
+            <button class="lab-pill active" data-wave="square">Xung vuông (Square)</button>
+            <button class="lab-pill" data-wave="sawtooth">Sóng răng cưa (Sawtooth)</button>
+            <button class="lab-pill" data-wave="triangle">Xung tam giác (Triangle)</button>
+            <button class="lab-pill play-btn" id="fsPlayBtn">▶ Play M: 1→50</button>
+            <button class="lab-pill reset-btn" id="fsResetBtn">↺ Reset</button>
+            <label class="lab-checkbox">
+              <input type="checkbox" id="fsShowHarmonics" />
+              Hiện các hài riêng lẻ ($k=1,2,3$)
+            </label>
+          </div>
+
+          <div class="lab-controls-grid">
+            <div class="ctrl-item">
+              <div class="ctrl-label-row">
+                <span>Số sóng hài tối đa $M$ (xem Hiện tượng Gibbs!)</span>
+                <span class="val-badge" id="fsMVal">M = 7</span>
+              </div>
+              <input type="range" id="fsMSlider" min="1" max="50" step="1" value="7">
+            </div>
+
+            <div class="ctrl-item">
+              <div class="ctrl-label-row">
+                <span>Dịch thời gian $t_0$ (kiểm chứng $|X(k)|$ đứng im, $\Phi$ quay!)</span>
+                <span class="val-badge" id="fsT0Val">t₀ = 0.00</span>
+              </div>
+              <input type="range" id="fsT0Slider" min="-1.0" max="1.0" step="0.05" value="0">
+            </div>
+
+            <div class="ctrl-item" id="dutyCtrlWrap" style="grid-column: 1 / -1;">
+              <div class="ctrl-label-row">
+                <span>Tỷ lệ độ rộng xung (Duty Cycle $2T_1 / T$) — riêng cho Xung vuông</span>
+                <span class="val-badge" id="fsDutyVal">0.50 (50%)</span>
+              </div>
+              <input type="range" id="fsDutySlider" min="0.1" max="0.9" step="0.05" value="0.5">
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="fsTimeCanvas" class="fs-canvas"></canvas>
+          </div>
+
+          <div class="spec-grid">
+            <div class="canvas-wrap" style="margin-bottom:0;">
+              <canvas id="fsMagCanvas" class="fs-canvas"></canvas>
+            </div>
+            <div class="canvas-wrap" style="margin-bottom:0;">
+              <canvas id="fsPhaseCanvas" class="fs-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="parseval-bar">
+            <div id="fsParsevalText"></div>
+            <div class="power-meter-track">
+              <div class="power-meter-fill" id="fsPowerFill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 4 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-4">
+        <h2 class="sec-heading"><span class="sec-num">4</span>Phổ của Tín hiệu Tuần hoàn &amp; 5 Ví dụ Giải tay Kinh điển</h2>
+
+        <h3 class="sub-heading" id="muc-4-1">4.1. Phổ vạch (Line Spectrum): Phổ biên độ $|X(k)|$ &amp; Phổ pha $\Phi(X(k))$</h3>
+        <p>
+          Vì hệ số $X(k)$ nói chung là <strong>số phức</strong>, thay vì vẽ đồ thị 3 chiều $(\text{Re}, \text{Im}, k)$ rất khó quan sát, ta tách $X(k) = |X(k)|e^{j\Phi(X(k))}$ thành cặp hai đồ thị 2 chiều rời rạc theo trục $k$ (hoặc $k\omega_0$) gọi là <strong>Phổ vạch (Line Spectrum)</strong>:
+        </p>
+        <ul>
+          <li><strong>Phổ biên độ (Magnitude Spectrum):</strong> Đồ thị $|X(k)| = \sqrt{\text{Re}^2(X(k)) + \text{Im}^2(X(k))}$.</li>
+          <li><strong>Phổ pha (Phase Spectrum):</strong> Đồ thị $\Phi(X(k)) = \arg\{X(k)\}$ (đo bằng radian, chuẩn hóa trong $(-\pi, \pi]$).</li>
+        </ul>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Cạm bẫy phòng thi cực lớn: Dấu của $X(k)$ thực âm!</div>
+          <p>Khi $X(k)$ là <strong>số thực</strong> nhưng có cả giá trị âm lẫn dương (điển hình là hàm $\text{sinc}$ của xung vuông tuần hoàn), có <strong>2 cách vẽ hoàn toàn khác nhau</strong>:</p>
+          <ul>
+            <li><strong>Cách A:</strong> Vẽ 1 đồ thị duy nhất là giá trị thực có dấu $X(k)$ (lúc này không tách biên độ – pha).</li>
+            <li><strong>Cách B (Chuẩn đề thi yêu cầu vẽ Phổ biên độ &amp; Phổ pha):</strong> Vì biên độ $|X(k)| \ge 0$ phải lật dương mọi vạch âm lên trên, nên tại mọi chỉ số $k$ làm $X(k) < 0$, ta viết $X(k) = |X(k)|\cdot (-1) = |X(k)|e^{\pm j\pi} \implies$ <strong>Phổ pha tại đó PHẢI bằng $\pm\pi$ (chứ KHÔNG phải $0$!)</strong>.</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading" id="muc-4-2">4.2. 5 Ví dụ Giải tay Kinh điển (Đủ 2 phương pháp: Tích phân &amp; Euler)</h3>
+
+        <!-- Ví dụ 1 -->
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Ví dụ 1 (CTFS – Xung vuông tuần hoàn đối xứng)</div>
+          <p>Xét xung vuông tuần hoàn chu kỳ $T$ ($\omega_0 = \frac{2\pi}{T}$), trên $[-T/2, T/2]$ xác định bởi $x(t) = 1$ với $|t| \le T_1$ và $x(t) = 0$ với $T_1 < |t| \le T/2$.</p>
+          <ul>
+            <li><strong>Với $k = 0$ (Tính riêng để tránh chia $0$!):</strong>
+              $$X(0) = \frac{1}{T}\int_{-T_1}^{T_1} 1\,dt = \mathbf{\frac{2T_1}{T}}$$
+            </li>
+            <li><strong>Với $k \ne 0$:</strong>
+              $$X(k) = \frac{1}{T}\int_{-T_1}^{T_1} 1\cdot e^{-jk\omega_0 t}\,dt = \left.\frac{e^{-jk\omega_0 t}}{-jk\omega_0 T}\right|_{-T_1}^{T_1} = \frac{e^{jk\omega_0 T_1} - e^{-jk\omega_0 T_1}}{2j}\cdot\frac{2}{k\omega_0 T} = \mathbf{\frac{2\sin(k\omega_0 T_1)}{k\omega_0 T}}$$
+            </li>
+            <li><strong>Viết theo hàm $\text{sinc}$ (Chú ý phân biệt 2 quy ước trong các sách!):</strong>
+              <ul>
+                <li>Quy ước toán học $\text{sinc}(u) = \frac{\sin u}{u}$: $X(k) = \dfrac{2T_1}{T}\text{sinc}\!\left(\dfrac{2k\pi T_1}{T}\right)$.</li>
+                <li>Quy ước chuẩn hóa xử lý tín hiệu $\text{sinc}_{\text{norm}}(u) = \frac{\sin(\pi u)}{\pi u}$: $X(k) = \dfrac{2T_1}{T}\text{sinc}_{\text{norm}}\!\left(\dfrac{2k T_1}{T}\right)$.</li>
+              </ul>
+            </li>
+            <li><strong>2 Trường hợp đặc biệt hay gặp:</strong>
+              <ul>
+                <li><em>Tỷ lệ $T_1/T = 1/3$:</em> $X(k) = \frac{\sin(2k\pi/3)}{k\pi} \implies$ triệt tiêu tại $k = \pm 3, \pm 6, \pm 9, \dots$ (xem Hình 4.1).</li>
+                <li><em>Sóng vuông đối xứng $50\%$ ($2T_1 = T/2 \iff T_1/T = 1/4$):</em> $X(0) = \frac{1}{2}$, $X(k) = \frac{\sin(k\pi/2)}{k\pi} \implies$ <strong>triệt tiêu toàn bộ các hài chẵn $k = \pm 2, \pm 4, \dots$</strong>!</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 505" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="808" height="496" rx="10" class="svg-group-box"/>
+      <g transform="translate(20,10)">
+<text x="390.0" y="14" class="svg-title" text-anchor="middle">1. Chuỗi xung vuông tuần hoàn đối xứng x(t) với T₁/T = 1/3 (Bề rộng 2T₁, chu kỳ T)</text>
+<line x1="128.2" y1="26" x2="128.2" y2="108" class="svg-grid"/>
+<line x1="196.6" y1="26" x2="196.6" y2="108" class="svg-grid"/>
+<line x1="265.1" y1="26" x2="265.1" y2="108" class="svg-grid"/>
+<line x1="333.5" y1="26" x2="333.5" y2="108" class="svg-grid"/>
+<line x1="402.0" y1="26" x2="402.0" y2="108" class="svg-grid"/>
+<line x1="470.5" y1="26" x2="470.5" y2="108" class="svg-grid"/>
+<line x1="538.9" y1="26" x2="538.9" y2="108" class="svg-grid"/>
+<line x1="607.4" y1="26" x2="607.4" y2="108" class="svg-grid"/>
+<line x1="675.8" y1="26" x2="675.8" y2="108" class="svg-grid"/>
+<line x1="46" y1="47.7" x2="758" y2="47.7" class="svg-grid"/>
+<line x1="42" y1="95.9" x2="764" y2="95.9" class="svg-axis"/>
+<polygon points="766.0,95.9 758.5,92.6 758.5,99.3" class="svg-axis-arrow"/>
+<line x1="402.0" y1="112" x2="402.0" y2="20" class="svg-axis"/>
+<polygon points="402.0,18.0 398.6,25.5 405.4,25.5" class="svg-axis-arrow"/>
+<text x="408.0" y="22.0" class="svg-axis-label" text-anchor="start" font-style="italic">x(t)</text>
+<text x="766" y="108.9" class="svg-axis-label" text-anchor="end" font-style="italic">t</text>
+<text x="398.0" y="107.9" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="196.6" y1="92.9" x2="196.6" y2="98.9" class="svg-axis"/>
+<text x="196.6" y="108.9" class="svg-tick-label" text-anchor="middle">-T</text>
+<line x1="299.3" y1="92.9" x2="299.3" y2="98.9" class="svg-axis"/>
+<text x="299.3" y="108.9" class="svg-tick-label" text-anchor="middle">-T/2</text>
+<line x1="333.5" y1="92.9" x2="333.5" y2="98.9" class="svg-axis"/>
+<text x="333.5" y="108.9" class="svg-tick-label" text-anchor="middle">-T₁</text>
+<line x1="470.5" y1="92.9" x2="470.5" y2="98.9" class="svg-axis"/>
+<text x="470.5" y="108.9" class="svg-tick-label" text-anchor="middle">T₁</text>
+<line x1="504.7" y1="92.9" x2="504.7" y2="98.9" class="svg-axis"/>
+<text x="504.7" y="108.9" class="svg-tick-label" text-anchor="middle">T/2</text>
+<line x1="607.4" y1="92.9" x2="607.4" y2="98.9" class="svg-axis"/>
+<text x="607.4" y="108.9" class="svg-tick-label" text-anchor="middle">T</text>
+<line x1="399.0" y1="47.7" x2="405.0" y2="47.7" class="svg-axis"/>
+<text x="396.0" y="51.2" class="svg-tick-label" text-anchor="end">1</text>
+<polygon points="59.69,95.94 59.69,95.94 128.15,95.94 128.15,47.71 265.08,47.71 265.08,95.94 333.54,95.94 333.54,47.71 470.46,47.71 470.46,95.94 538.92,95.94 538.92,47.71 675.85,47.71 675.85,95.94 744.31,95.94 744.31,95.94" fill="#2563eb" fill-opacity="0.14"/>
+<polyline points="59.69,95.94 128.15,95.94 128.15,47.71 265.08,47.71 265.08,95.94 333.54,95.94 333.54,47.71 470.46,47.71 470.46,95.94 538.92,95.94 538.92,47.71 675.85,47.71 675.85,95.94 744.31,95.94" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+      <g transform="translate(20,148)">
+<text x="390.0" y="14" class="svg-title" text-anchor="middle">2. Hệ số thực có dấu X(k) = (2/3)·sinc(2kπ/3) — Triệt tiêu tại k = ±3, ±6, ±9...</text>
+<line x1="75.1" y1="26" x2="75.1" y2="126" class="svg-grid"/>
+<line x1="184.0" y1="26" x2="184.0" y2="126" class="svg-grid"/>
+<line x1="293.0" y1="26" x2="293.0" y2="126" class="svg-grid"/>
+<line x1="402.0" y1="26" x2="402.0" y2="126" class="svg-grid"/>
+<line x1="511.0" y1="26" x2="511.0" y2="126" class="svg-grid"/>
+<line x1="620.0" y1="26" x2="620.0" y2="126" class="svg-grid"/>
+<line x1="728.9" y1="26" x2="728.9" y2="126" class="svg-grid"/>
+<line x1="46" y1="118.9" x2="758" y2="118.9" class="svg-grid"/>
+<line x1="46" y1="83.5" x2="758" y2="83.5" class="svg-grid"/>
+<line x1="46" y1="65.8" x2="758" y2="65.8" class="svg-grid"/>
+<line x1="46" y1="41.9" x2="758" y2="41.9" class="svg-grid"/>
+<line x1="42" y1="101.2" x2="764" y2="101.2" class="svg-axis"/>
+<polygon points="766.0,101.2 758.5,97.8 758.5,104.6" class="svg-axis-arrow"/>
+<line x1="402.0" y1="130" x2="402.0" y2="20" class="svg-axis"/>
+<polygon points="402.0,18.0 398.6,25.5 405.4,25.5" class="svg-axis-arrow"/>
+<text x="408.0" y="22.0" class="svg-axis-label" text-anchor="start" font-style="italic">X(k)</text>
+<text x="766" y="114.2" class="svg-axis-label" text-anchor="end" font-style="italic">k</text>
+<text x="398.0" y="113.2" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="75.1" y1="98.2" x2="75.1" y2="104.2" class="svg-axis"/>
+<text x="75.1" y="114.2" class="svg-tick-label" text-anchor="middle">-9</text>
+<line x1="184.0" y1="98.2" x2="184.0" y2="104.2" class="svg-axis"/>
+<text x="184.0" y="114.2" class="svg-tick-label" text-anchor="middle">-6</text>
+<line x1="293.0" y1="98.2" x2="293.0" y2="104.2" class="svg-axis"/>
+<text x="293.0" y="114.2" class="svg-tick-label" text-anchor="middle">-3</text>
+<line x1="329.3" y1="98.2" x2="329.3" y2="104.2" class="svg-axis"/>
+<text x="329.3" y="114.2" class="svg-tick-label" text-anchor="middle">-2</text>
+<line x1="365.7" y1="98.2" x2="365.7" y2="104.2" class="svg-axis"/>
+<text x="365.7" y="114.2" class="svg-tick-label" text-anchor="middle">-1</text>
+<line x1="438.3" y1="98.2" x2="438.3" y2="104.2" class="svg-axis"/>
+<text x="438.3" y="114.2" class="svg-tick-label" text-anchor="middle">1</text>
+<line x1="474.7" y1="98.2" x2="474.7" y2="104.2" class="svg-axis"/>
+<text x="474.7" y="114.2" class="svg-tick-label" text-anchor="middle">2</text>
+<line x1="511.0" y1="98.2" x2="511.0" y2="104.2" class="svg-axis"/>
+<text x="511.0" y="114.2" class="svg-tick-label" text-anchor="middle">3</text>
+<line x1="620.0" y1="98.2" x2="620.0" y2="104.2" class="svg-axis"/>
+<text x="620.0" y="114.2" class="svg-tick-label" text-anchor="middle">6</text>
+<line x1="728.9" y1="98.2" x2="728.9" y2="104.2" class="svg-axis"/>
+<text x="728.9" y="114.2" class="svg-tick-label" text-anchor="middle">9</text>
+<line x1="399.0" y1="41.9" x2="405.0" y2="41.9" class="svg-axis"/>
+<text x="396.0" y="45.4" class="svg-tick-label" text-anchor="end">2/3</text>
+<polyline points="56.90,98.65 59.05,98.84 61.21,99.07 63.37,99.33 65.53,99.63 67.68,99.96 69.84,100.31 72.00,100.68 74.15,101.06 76.31,101.45 78.47,101.84 80.62,102.22 82.78,102.60 84.94,102.96 87.09,103.30 89.25,103.61 91.41,103.89 93.57,104.13 95.72,104.32 97.88,104.48 100.04,104.58 102.19,104.63 104.35,104.64 106.51,104.58 108.66,104.48 110.82,104.32 112.98,104.11 115.13,103.86 117.29,103.56 119.45,103.21 121.60,102.84 123.76,102.43 125.92,101.99 128.08,101.54 130.23,101.07 132.39,100.60 134.55,100.13 136.70,99.68 138.86,99.23 141.02,98.81 143.17,98.43 145.33,98.07 147.49,97.77 149.64,97.51 151.80,97.30 153.96,97.15 156.11,97.06 158.27,97.04 160.43,97.08 162.59,97.18 164.74,97.35 166.90,97.59 169.06,97.88 171.21,98.23 173.37,98.64 175.53,99.09 177.68,99.59 179.84,100.12 182.00,100.67 184.15,101.25 186.31,101.84 188.47,102.43 190.63,103.02 192.78,103.58 194.94,104.13 197.10,104.64 199.25,105.10 201.41,105.52 203.57,105.88 205.72,106.17 207.88,106.39 210.04,106.54 212.19,106.61 214.35,106.59 216.51,106.49 218.66,106.31 220.82,106.04 222.98,105.69 225.14,105.26 227.29,104.76 229.45,104.19 231.61,103.56 233.76,102.87 235.92,102.15 238.08,101.38 240.23,100.60 242.39,99.81 244.55,99.01 246.70,98.23 248.86,97.47 251.02,96.75 253.17,96.08 255.33,95.47 257.49,94.93 259.65,94.48 261.80,94.11 263.96,93.85 266.12,93.69 268.27,93.65 270.43,93.72 272.59,93.92 274.74,94.23 276.90,94.67 279.06,95.22 281.21,95.89 283.37,96.67 285.53,97.54 287.68,98.51 289.84,99.56 292.00,100.67 294.16,101.84 296.31,103.05 298.47,104.28 300.63,105.51 302.78,106.72 304.94,107.91 307.10,109.04 309.25,110.10 311.41,111.08 313.57,111.94 315.72,112.68 317.88,113.27 320.04,113.71 322.20,113.96 324.35,114.04 326.51,113.91 328.67,113.57 330.82,113.02 332.98,112.24 335.14,111.24 337.29,110.01 339.45,108.55 341.61,106.88 343.76,104.99 345.92,102.89 348.08,100.60 350.23,98.13 352.39,95.49 354.55,92.71 356.71,89.80 358.86,86.78 361.02,83.68 363.18,80.52 365.33,77.33 367.49,74.13 369.65,70.95 371.80,67.82 373.96,64.77 376.12,61.81 378.27,58.98 380.43,56.30 382.59,53.79 384.74,51.49 386.90,49.40 389.06,47.55 391.22,45.95 393.37,44.63 395.53,43.58 397.69,42.83 399.84,42.38 402.00,42.22 404.16,42.38 406.31,42.83 408.47,43.58 410.63,44.63 412.78,45.95 414.94,47.55 417.10,49.40 419.26,51.49 421.41,53.79 423.57,56.30 425.73,58.98 427.88,61.81 430.04,64.77 432.20,67.82 434.35,70.95 436.51,74.13 438.67,77.33 440.82,80.52 442.98,83.68 445.14,86.78 447.29,89.80 449.45,92.71 451.61,95.49 453.77,98.13 455.92,100.60 458.08,102.89 460.24,104.99 462.39,106.88 464.55,108.55 466.71,110.01 468.86,111.24 471.02,112.24 473.18,113.02 475.33,113.57 477.49,113.91 479.65,114.04 481.80,113.96 483.96,113.71 486.12,113.27 488.28,112.68 490.43,111.94 492.59,111.08 494.75,110.10 496.90,109.04 499.06,107.91 501.22,106.72 503.37,105.51 505.53,104.28 507.69,103.05 509.84,101.84 512.00,100.67 514.16,99.56 516.32,98.51 518.47,97.54 520.63,96.67 522.79,95.89 524.94,95.22 527.10,94.67 529.26,94.23 531.41,93.92 533.57,93.72 535.73,93.65 537.88,93.69 540.04,93.85 542.20,94.11 544.35,94.48 546.51,94.93 548.67,95.47 550.83,96.08 552.98,96.75 555.14,97.47 557.30,98.23 559.45,99.01 561.61,99.81 563.77,100.60 565.92,101.38 568.08,102.15 570.24,102.87 572.39,103.56 574.55,104.19 576.71,104.76 578.86,105.26 581.02,105.69 583.18,106.04 585.34,106.31 587.49,106.49 589.65,106.59 591.81,106.61 593.96,106.54 596.12,106.39 598.28,106.17 600.43,105.88 602.59,105.52 604.75,105.10 606.90,104.64 609.06,104.13 611.22,103.58 613.38,103.02 615.53,102.43 617.69,101.84 619.85,101.25 622.00,100.67 624.16,100.12 626.32,99.59 628.47,99.09 630.63,98.64 632.79,98.23 634.94,97.88 637.10,97.59 639.26,97.35 641.41,97.18 643.57,97.08 645.73,97.04 647.89,97.06 650.04,97.15 652.20,97.30 654.36,97.51 656.51,97.77 658.67,98.07 660.83,98.43 662.98,98.81 665.14,99.23 667.30,99.68 669.45,100.13 671.61,100.60 673.77,101.07 675.92,101.54 678.08,101.99 680.24,102.43 682.40,102.84 684.55,103.21 686.71,103.56 688.87,103.86 691.02,104.11 693.18,104.32 695.34,104.48 697.49,104.58 699.65,104.64 701.81,104.63 703.96,104.58 706.12,104.48 708.28,104.32 710.43,104.13 712.59,103.89 714.75,103.61 716.91,103.30 719.06,102.96 721.22,102.60 723.38,102.22 725.53,101.84 727.69,101.45 729.85,101.06 732.00,100.68 734.16,100.31 736.32,99.96 738.47,99.63 740.63,99.33 742.79,99.07 744.95,98.84 747.10,98.65" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="75.1" y1="101.2" x2="75.1" y2="101.2" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="75.1" cy="101.2" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="111.4" y1="101.2" x2="111.4" y2="104.3" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="111.4" cy="104.3" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="147.7" y1="101.2" x2="147.7" y2="97.7" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="147.7" cy="97.7" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="184.0" y1="101.2" x2="184.0" y2="101.2" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="184.0" cy="101.2" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="220.4" y1="101.2" x2="220.4" y2="106.1" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="220.4" cy="106.1" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="256.7" y1="101.2" x2="256.7" y2="95.1" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="256.7" cy="95.1" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="293.0" y1="101.2" x2="293.0" y2="101.2" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="293.0" cy="101.2" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="329.3" y1="101.2" x2="329.3" y2="113.4" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="329.3" cy="113.4" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="365.7" y1="101.2" x2="365.7" y2="76.8" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="365.7" cy="76.8" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="402.0" y1="101.2" x2="402.0" y2="42.2" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="402.0" cy="42.2" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="438.3" y1="101.2" x2="438.3" y2="76.8" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="438.3" cy="76.8" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="474.7" y1="101.2" x2="474.7" y2="113.4" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="474.7" cy="113.4" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="511.0" y1="101.2" x2="511.0" y2="101.2" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="511.0" cy="101.2" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="547.3" y1="101.2" x2="547.3" y2="95.1" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="547.3" cy="95.1" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="583.6" y1="101.2" x2="583.6" y2="106.1" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="583.6" cy="106.1" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="620.0" y1="101.2" x2="620.0" y2="101.2" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="620.0" cy="101.2" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="656.3" y1="101.2" x2="656.3" y2="97.7" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="656.3" cy="97.7" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="692.6" y1="101.2" x2="692.6" y2="104.3" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="692.6" cy="104.3" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="728.9" y1="101.2" x2="728.9" y2="101.2" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="728.9" cy="101.2" r="3.2" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<text x="329.3" y="121.6" fill="#dc2626" font-size="9.8" font-weight="700" text-anchor="middle">X(±2) < 0!</text>
+<text x="583.6" y="117.2" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle">X(±5) < 0</text>
+</g>
+      <g transform="translate(18,312)">
+<text x="191.0" y="14" class="svg-title" text-anchor="middle">3a. Phổ biên độ |X(k)| ≥ 0 (Hàm chẵn)</text>
+<line x1="93.2" y1="28" x2="93.2" y2="151" class="svg-grid"/>
+<line x1="148.1" y1="28" x2="148.1" y2="151" class="svg-grid"/>
+<line x1="203.0" y1="28" x2="203.0" y2="151" class="svg-grid"/>
+<line x1="257.9" y1="28" x2="257.9" y2="151" class="svg-grid"/>
+<line x1="312.8" y1="28" x2="312.8" y2="151" class="svg-grid"/>
+<line x1="42" y1="95.3" x2="364" y2="95.3" class="svg-grid"/>
+<line x1="42" y1="51.3" x2="364" y2="51.3" class="svg-grid"/>
+<line x1="38" y1="138.1" x2="370" y2="138.1" class="svg-axis"/>
+<polygon points="372.0,138.1 364.5,134.7 364.5,141.4" class="svg-axis-arrow"/>
+<line x1="203.0" y1="155" x2="203.0" y2="22" class="svg-axis"/>
+<polygon points="203.0,20.0 199.6,27.5 206.4,27.5" class="svg-axis-arrow"/>
+<text x="209.0" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">|X(k)|</text>
+<text x="372" y="151.1" class="svg-axis-label" text-anchor="end" font-style="italic">k</text>
+<text x="199.0" y="150.1" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="93.2" y1="135.1" x2="93.2" y2="141.1" class="svg-axis"/>
+<text x="93.2" y="151.1" class="svg-tick-label" text-anchor="middle">-6</text>
+<line x1="148.1" y1="135.1" x2="148.1" y2="141.1" class="svg-axis"/>
+<text x="148.1" y="151.1" class="svg-tick-label" text-anchor="middle">-3</text>
+<line x1="184.7" y1="135.1" x2="184.7" y2="141.1" class="svg-axis"/>
+<text x="184.7" y="151.1" class="svg-tick-label" text-anchor="middle">-1</text>
+<line x1="221.3" y1="135.1" x2="221.3" y2="141.1" class="svg-axis"/>
+<text x="221.3" y="151.1" class="svg-tick-label" text-anchor="middle">1</text>
+<line x1="257.9" y1="135.1" x2="257.9" y2="141.1" class="svg-axis"/>
+<text x="257.9" y="151.1" class="svg-tick-label" text-anchor="middle">3</text>
+<line x1="312.8" y1="135.1" x2="312.8" y2="141.1" class="svg-axis"/>
+<text x="312.8" y="151.1" class="svg-tick-label" text-anchor="middle">6</text>
+<line x1="200.0" y1="51.3" x2="206.0" y2="51.3" class="svg-axis"/>
+<text x="197.0" y="54.8" class="svg-tick-label" text-anchor="end">2/3</text>
+<line x1="56.6" y1="138.1" x2="56.6" y2="133.6" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="56.6" cy="133.6" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="74.9" y1="138.1" x2="74.9" y2="133.0" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="74.9" cy="133.0" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="93.2" y1="138.1" x2="93.2" y2="138.1" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="93.2" cy="138.1" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="111.5" y1="138.1" x2="111.5" y2="130.9" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="111.5" cy="130.9" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="129.8" y1="138.1" x2="129.8" y2="129.1" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="129.8" cy="129.1" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="148.1" y1="138.1" x2="148.1" y2="138.1" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="148.1" cy="138.1" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="166.4" y1="138.1" x2="166.4" y2="120.2" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="166.4" cy="120.2" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="184.7" y1="138.1" x2="184.7" y2="102.4" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="184.7" cy="102.4" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="203.0" y1="138.1" x2="203.0" y2="51.7" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="203.0" cy="51.7" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="221.3" y1="138.1" x2="221.3" y2="102.4" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="221.3" cy="102.4" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="239.6" y1="138.1" x2="239.6" y2="120.2" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="239.6" cy="120.2" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="257.9" y1="138.1" x2="257.9" y2="138.1" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="257.9" cy="138.1" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="276.2" y1="138.1" x2="276.2" y2="129.1" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="276.2" cy="129.1" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="294.5" y1="138.1" x2="294.5" y2="130.9" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="294.5" cy="130.9" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="312.8" y1="138.1" x2="312.8" y2="138.1" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="312.8" cy="138.1" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="331.1" y1="138.1" x2="331.1" y2="133.0" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="331.1" cy="133.0" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="349.4" y1="138.1" x2="349.4" y2="133.6" stroke="#ea580c" stroke-width="1.9"/>
+<circle cx="349.4" cy="133.6" r="3.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+</g>
+      <g transform="translate(418,312)">
+<text x="191.0" y="14" class="svg-title" text-anchor="middle">3b. Phổ pha Φ(X(k)): 0 khi X(k)>0; π khi X(k)<0!</text>
+<line x1="93.2" y1="28" x2="93.2" y2="151" class="svg-grid"/>
+<line x1="148.1" y1="28" x2="148.1" y2="151" class="svg-grid"/>
+<line x1="203.0" y1="28" x2="203.0" y2="151" class="svg-grid"/>
+<line x1="257.9" y1="28" x2="257.9" y2="151" class="svg-grid"/>
+<line x1="312.8" y1="28" x2="312.8" y2="151" class="svg-grid"/>
+<line x1="42" y1="49.7" x2="364" y2="49.7" class="svg-grid"/>
+<line x1="38" y1="139.6" x2="370" y2="139.6" class="svg-axis"/>
+<polygon points="372.0,139.6 364.5,136.2 364.5,142.9" class="svg-axis-arrow"/>
+<line x1="203.0" y1="155" x2="203.0" y2="22" class="svg-axis"/>
+<polygon points="203.0,20.0 199.6,27.5 206.4,27.5" class="svg-axis-arrow"/>
+<text x="209.0" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">Φ(k)</text>
+<text x="372" y="152.6" class="svg-axis-label" text-anchor="end" font-style="italic">k</text>
+<text x="199.0" y="151.6" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="56.6" y1="136.6" x2="56.6" y2="142.6" class="svg-axis"/>
+<text x="56.6" y="152.6" class="svg-tick-label" text-anchor="middle">-8</text>
+<line x1="111.5" y1="136.6" x2="111.5" y2="142.6" class="svg-axis"/>
+<text x="111.5" y="152.6" class="svg-tick-label" text-anchor="middle">-5</text>
+<line x1="166.4" y1="136.6" x2="166.4" y2="142.6" class="svg-axis"/>
+<text x="166.4" y="152.6" class="svg-tick-label" text-anchor="middle">-2</text>
+<line x1="239.6" y1="136.6" x2="239.6" y2="142.6" class="svg-axis"/>
+<text x="239.6" y="152.6" class="svg-tick-label" text-anchor="middle">2</text>
+<line x1="294.5" y1="136.6" x2="294.5" y2="142.6" class="svg-axis"/>
+<text x="294.5" y="152.6" class="svg-tick-label" text-anchor="middle">5</text>
+<line x1="349.4" y1="136.6" x2="349.4" y2="142.6" class="svg-axis"/>
+<text x="349.4" y="152.6" class="svg-tick-label" text-anchor="middle">8</text>
+<line x1="200.0" y1="49.7" x2="206.0" y2="49.7" class="svg-axis"/>
+<text x="197.0" y="53.2" class="svg-tick-label" text-anchor="end">π</text>
+<line x1="74.9" y1="139.6" x2="74.9" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="74.9" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="93.2" y1="139.6" x2="93.2" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="93.2" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="129.8" y1="139.6" x2="129.8" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="129.8" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="148.1" y1="139.6" x2="148.1" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="148.1" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="184.7" y1="139.6" x2="184.7" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="184.7" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="203.0" y1="139.6" x2="203.0" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="203.0" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="221.3" y1="139.6" x2="221.3" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="221.3" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="257.9" y1="139.6" x2="257.9" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="257.9" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="276.2" y1="139.6" x2="276.2" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="276.2" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="312.8" y1="139.6" x2="312.8" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="312.8" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="331.1" y1="139.6" x2="331.1" y2="139.6" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="331.1" cy="139.6" r="2.8" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="56.6" y1="139.6" x2="56.6" y2="49.7" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="56.6" cy="49.7" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<line x1="111.5" y1="139.6" x2="111.5" y2="49.7" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="111.5" cy="49.7" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<line x1="166.4" y1="139.6" x2="166.4" y2="49.7" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="166.4" cy="49.7" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<line x1="239.6" y1="139.6" x2="239.6" y2="49.7" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="239.6" cy="49.7" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<line x1="294.5" y1="139.6" x2="294.5" y2="49.7" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="294.5" cy="49.7" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<line x1="349.4" y1="139.6" x2="349.4" y2="49.7" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="349.4" cy="49.7" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<text x="203.0" y="39.4" fill="#dc2626" font-size="9.6" font-weight="700" text-anchor="middle">Tại k = ±2, ±5, ±8: X(k) < 0 ⇒ Φ = π</text>
+</g>
+    </svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 4.1:</strong> Phổ vạch của chuỗi xung vuông tuần hoàn ($T_1/T = 1/3$): (1) Tín hiệu $x(t)$; (2) Hệ số có dấu $X(k)$ trên đường bao $\text{sinc}$; (3a–3b) Phổ biên độ $|X(k)|$ và Phổ pha $\Phi(X(k))$ bật lên $\pi$ tại $k = \pm 2, \pm 5, \pm 8$.
+          </figcaption>
+        </figure>
+
+        <!-- Ví dụ 2 -->
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Ví dụ 2 (CTFS – Tín hiệu hàm mũ tuần hoàn)</div>
+          <p>Xét tín hiệu $x(t) = e^{-2t}$ trên $0 \le t < 2$, lặp lại tuần hoàn với chu kỳ $T = 2 \implies \omega_0 = \frac{2\pi}{2} = \pi$.</p>
+          <ul>
+            <li><strong>Tính $X(k)$:</strong>
+              $$X(k) = \frac{1}{2}\int_{0}^{2} e^{-2t} e^{-jk\pi t}\,dt = \frac{1}{2}\int_{0}^{2} e^{-(2 + jk\pi)t}\,dt = \left.\frac{e^{-(2 + jk\pi)t}}{-2(2 + jk\pi)}\right|_{0}^{2}$$
+              Vì $e^{-j2k\pi} = 1$ với mọi $k \in \mathbb{Z}$, ta có $e^{-2(2 + jk\pi)} = e^{-4}\cdot 1 = e^{-4}$. Suy ra:
+              $$X(k) = \mathbf{\frac{1 - e^{-4}}{2(2 + jk\pi)}}$$
+            </li>
+            <li><strong>Tách Phổ biên độ và Phổ pha (chú ý tử số $1 - e^{-4} > 0$ là số thực dương):</strong>
+              $$|X(k)| = \frac{1 - e^{-4}}{2\sqrt{4 + k^2\pi^2}}, \qquad \Phi(X(k)) = 0 - \arctan\!\left(\frac{k\pi}{2}\right) = \mathbf{-\arctan\!\left(\frac{k\pi}{2}\right)}$$
+            </li>
+          </ul>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 355" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="808" height="346" rx="10" class="svg-group-box"/>
+      <g transform="translate(20,10)">
+<text x="390.0" y="14" class="svg-title" text-anchor="middle">1. Tín hiệu hàm mũ tuần hoàn x(t) = e^(-2t) trên [0, 2), lặp lại chu kỳ T = 2 (ω₀ = π)</text>
+<line x1="84.2" y1="26" x2="84.2" y2="123" class="svg-grid"/>
+<line x1="245.1" y1="26" x2="245.1" y2="123" class="svg-grid"/>
+<line x1="406.0" y1="26" x2="406.0" y2="123" class="svg-grid"/>
+<line x1="566.9" y1="26" x2="566.9" y2="123" class="svg-grid"/>
+<line x1="727.8" y1="26" x2="727.8" y2="123" class="svg-grid"/>
+<line x1="44" y1="79.2" x2="760" y2="79.2" class="svg-grid"/>
+<line x1="44" y1="47.9" x2="760" y2="47.9" class="svg-grid"/>
+<line x1="40" y1="110.5" x2="766" y2="110.5" class="svg-axis"/>
+<polygon points="768.0,110.5 760.5,107.1 760.5,113.9" class="svg-axis-arrow"/>
+<line x1="245.1" y1="127" x2="245.1" y2="20" class="svg-axis"/>
+<polygon points="245.1,18.0 241.7,25.5 248.5,25.5" class="svg-axis-arrow"/>
+<text x="251.1" y="22.0" class="svg-axis-label" text-anchor="start" font-style="italic">x(t)</text>
+<text x="768" y="123.5" class="svg-axis-label" text-anchor="end" font-style="italic">t</text>
+<text x="241.1" y="122.5" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="84.2" y1="107.5" x2="84.2" y2="113.5" class="svg-axis"/>
+<text x="84.2" y="123.5" class="svg-tick-label" text-anchor="middle">-2</text>
+<line x1="406.0" y1="107.5" x2="406.0" y2="113.5" class="svg-axis"/>
+<text x="406.0" y="123.5" class="svg-tick-label" text-anchor="middle">2</text>
+<line x1="566.9" y1="107.5" x2="566.9" y2="113.5" class="svg-axis"/>
+<text x="566.9" y="123.5" class="svg-tick-label" text-anchor="middle">4</text>
+<line x1="727.8" y1="107.5" x2="727.8" y2="113.5" class="svg-axis"/>
+<text x="727.8" y="123.5" class="svg-tick-label" text-anchor="middle">6</text>
+<line x1="242.1" y1="47.9" x2="248.1" y2="47.9" class="svg-axis"/>
+<text x="239.1" y="51.4" class="svg-tick-label" text-anchor="end">1</text>
+<polygon points="84.63,110.48 84.63,48.53 86.63,51.53 88.63,54.39 90.63,57.12 92.63,59.71 94.63,62.17 96.63,64.52 98.64,66.75 100.64,68.87 102.64,70.89 104.64,72.81 106.64,74.64 108.64,76.38 110.64,78.03 112.64,79.61 114.64,81.11 116.65,82.53 118.65,83.89 120.65,85.18 122.65,86.41 124.65,87.58 126.65,88.69 128.65,89.75 130.65,90.75 132.66,91.71 134.66,92.62 136.66,93.49 138.66,94.31 140.66,95.10 142.66,95.84 144.66,96.56 146.66,97.23 148.66,97.87 150.67,98.49 152.67,99.07 154.67,99.62 156.67,100.15 158.67,100.65 160.67,101.13 162.67,101.58 164.67,102.01 166.68,102.43 168.68,102.82 170.68,103.19 172.68,103.54 174.68,103.88 176.68,104.20 178.68,104.51 180.68,104.80 182.68,105.07 184.69,105.33 186.69,105.58 188.69,105.82 190.69,106.05 192.69,106.26 194.69,106.47 196.69,106.66 198.69,106.85 200.70,107.02 202.70,107.19 204.70,107.35 206.70,107.50 208.70,107.65 210.70,107.79 212.70,107.92 214.70,108.04 216.70,108.16 218.71,108.27 220.71,108.38 222.71,108.48 224.71,108.58 226.71,108.67 228.71,108.76 230.71,108.84 232.71,108.92 234.72,109.00 236.72,109.07 238.72,109.14 240.72,109.21 242.72,109.27 244.72,109.33 244.72,110.48" fill="#2563eb" fill-opacity="0.14"/>
+<polyline points="84.63,48.53 86.63,51.53 88.63,54.39 90.63,57.12 92.63,59.71 94.63,62.17 96.63,64.52 98.64,66.75 100.64,68.87 102.64,70.89 104.64,72.81 106.64,74.64 108.64,76.38 110.64,78.03 112.64,79.61 114.64,81.11 116.65,82.53 118.65,83.89 120.65,85.18 122.65,86.41 124.65,87.58 126.65,88.69 128.65,89.75 130.65,90.75 132.66,91.71 134.66,92.62 136.66,93.49 138.66,94.31 140.66,95.10 142.66,95.84 144.66,96.56 146.66,97.23 148.66,97.87 150.67,98.49 152.67,99.07 154.67,99.62 156.67,100.15 158.67,100.65 160.67,101.13 162.67,101.58 164.67,102.01 166.68,102.43 168.68,102.82 170.68,103.19 172.68,103.54 174.68,103.88 176.68,104.20 178.68,104.51 180.68,104.80 182.68,105.07 184.69,105.33 186.69,105.58 188.69,105.82 190.69,106.05 192.69,106.26 194.69,106.47 196.69,106.66 198.69,106.85 200.70,107.02 202.70,107.19 204.70,107.35 206.70,107.50 208.70,107.65 210.70,107.79 212.70,107.92 214.70,108.04 216.70,108.16 218.71,108.27 220.71,108.38 222.71,108.48 224.71,108.58 226.71,108.67 228.71,108.76 230.71,108.84 232.71,108.92 234.72,109.00 236.72,109.07 238.72,109.14 240.72,109.21 242.72,109.27 244.72,109.33" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="84.2" y1="109.3" x2="84.2" y2="47.9" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="84.2" cy="47.9" r="3.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8"/>
+<polygon points="245.53,110.48 245.53,48.53 247.53,51.53 249.53,54.39 251.53,57.12 253.53,59.71 255.53,62.17 257.53,64.52 259.53,66.75 261.54,68.87 263.54,70.89 265.54,72.81 267.54,74.64 269.54,76.38 271.54,78.03 273.54,79.61 275.54,81.11 277.54,82.53 279.55,83.89 281.55,85.18 283.55,86.41 285.55,87.58 287.55,88.69 289.55,89.75 291.55,90.75 293.55,91.71 295.56,92.62 297.56,93.49 299.56,94.31 301.56,95.10 303.56,95.84 305.56,96.56 307.56,97.23 309.56,97.87 311.56,98.49 313.57,99.07 315.57,99.62 317.57,100.15 319.57,100.65 321.57,101.13 323.57,101.58 325.57,102.01 327.57,102.43 329.58,102.82 331.58,103.19 333.58,103.54 335.58,103.88 337.58,104.20 339.58,104.51 341.58,104.80 343.58,105.07 345.58,105.33 347.59,105.58 349.59,105.82 351.59,106.05 353.59,106.26 355.59,106.47 357.59,106.66 359.59,106.85 361.59,107.02 363.60,107.19 365.60,107.35 367.60,107.50 369.60,107.65 371.60,107.79 373.60,107.92 375.60,108.04 377.60,108.16 379.60,108.27 381.61,108.38 383.61,108.48 385.61,108.58 387.61,108.67 389.61,108.76 391.61,108.84 393.61,108.92 395.61,109.00 397.62,109.07 399.62,109.14 401.62,109.21 403.62,109.27 405.62,109.33 405.62,110.48" fill="#2563eb" fill-opacity="0.14"/>
+<polyline points="245.53,48.53 247.53,51.53 249.53,54.39 251.53,57.12 253.53,59.71 255.53,62.17 257.53,64.52 259.53,66.75 261.54,68.87 263.54,70.89 265.54,72.81 267.54,74.64 269.54,76.38 271.54,78.03 273.54,79.61 275.54,81.11 277.54,82.53 279.55,83.89 281.55,85.18 283.55,86.41 285.55,87.58 287.55,88.69 289.55,89.75 291.55,90.75 293.55,91.71 295.56,92.62 297.56,93.49 299.56,94.31 301.56,95.10 303.56,95.84 305.56,96.56 307.56,97.23 309.56,97.87 311.56,98.49 313.57,99.07 315.57,99.62 317.57,100.15 319.57,100.65 321.57,101.13 323.57,101.58 325.57,102.01 327.57,102.43 329.58,102.82 331.58,103.19 333.58,103.54 335.58,103.88 337.58,104.20 339.58,104.51 341.58,104.80 343.58,105.07 345.58,105.33 347.59,105.58 349.59,105.82 351.59,106.05 353.59,106.26 355.59,106.47 357.59,106.66 359.59,106.85 361.59,107.02 363.60,107.19 365.60,107.35 367.60,107.50 369.60,107.65 371.60,107.79 373.60,107.92 375.60,108.04 377.60,108.16 379.60,108.27 381.61,108.38 383.61,108.48 385.61,108.58 387.61,108.67 389.61,108.76 391.61,108.84 393.61,108.92 395.61,109.00 397.62,109.07 399.62,109.14 401.62,109.21 403.62,109.27 405.62,109.33" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="245.1" y1="109.3" x2="245.1" y2="47.9" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="245.1" cy="47.9" r="3.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8"/>
+<polygon points="406.42,110.48 406.42,48.53 408.43,51.53 410.43,54.39 412.43,57.12 414.43,59.71 416.43,62.17 418.43,64.52 420.43,66.75 422.43,68.87 424.44,70.89 426.44,72.81 428.44,74.64 430.44,76.38 432.44,78.03 434.44,79.61 436.44,81.11 438.44,82.53 440.44,83.89 442.45,85.18 444.45,86.41 446.45,87.58 448.45,88.69 450.45,89.75 452.45,90.75 454.45,91.71 456.45,92.62 458.46,93.49 460.46,94.31 462.46,95.10 464.46,95.84 466.46,96.56 468.46,97.23 470.46,97.87 472.46,98.49 474.46,99.07 476.47,99.62 478.47,100.15 480.47,100.65 482.47,101.13 484.47,101.58 486.47,102.01 488.47,102.43 490.47,102.82 492.48,103.19 494.48,103.54 496.48,103.88 498.48,104.20 500.48,104.51 502.48,104.80 504.48,105.07 506.48,105.33 508.48,105.58 510.49,105.82 512.49,106.05 514.49,106.26 516.49,106.47 518.49,106.66 520.49,106.85 522.49,107.02 524.49,107.19 526.50,107.35 528.50,107.50 530.50,107.65 532.50,107.79 534.50,107.92 536.50,108.04 538.50,108.16 540.50,108.27 542.50,108.38 544.51,108.48 546.51,108.58 548.51,108.67 550.51,108.76 552.51,108.84 554.51,108.92 556.51,109.00 558.51,109.07 560.52,109.14 562.52,109.21 564.52,109.27 566.52,109.33 566.52,110.48" fill="#2563eb" fill-opacity="0.14"/>
+<polyline points="406.42,48.53 408.43,51.53 410.43,54.39 412.43,57.12 414.43,59.71 416.43,62.17 418.43,64.52 420.43,66.75 422.43,68.87 424.44,70.89 426.44,72.81 428.44,74.64 430.44,76.38 432.44,78.03 434.44,79.61 436.44,81.11 438.44,82.53 440.44,83.89 442.45,85.18 444.45,86.41 446.45,87.58 448.45,88.69 450.45,89.75 452.45,90.75 454.45,91.71 456.45,92.62 458.46,93.49 460.46,94.31 462.46,95.10 464.46,95.84 466.46,96.56 468.46,97.23 470.46,97.87 472.46,98.49 474.46,99.07 476.47,99.62 478.47,100.15 480.47,100.65 482.47,101.13 484.47,101.58 486.47,102.01 488.47,102.43 490.47,102.82 492.48,103.19 494.48,103.54 496.48,103.88 498.48,104.20 500.48,104.51 502.48,104.80 504.48,105.07 506.48,105.33 508.48,105.58 510.49,105.82 512.49,106.05 514.49,106.26 516.49,106.47 518.49,106.66 520.49,106.85 522.49,107.02 524.49,107.19 526.50,107.35 528.50,107.50 530.50,107.65 532.50,107.79 534.50,107.92 536.50,108.04 538.50,108.16 540.50,108.27 542.50,108.38 544.51,108.48 546.51,108.58 548.51,108.67 550.51,108.76 552.51,108.84 554.51,108.92 556.51,109.00 558.51,109.07 560.52,109.14 562.52,109.21 564.52,109.27 566.52,109.33" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="406.0" y1="109.3" x2="406.0" y2="47.9" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="406.0" cy="47.9" r="3.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8"/>
+<polygon points="567.32,110.48 567.32,48.53 569.32,51.53 571.33,54.39 573.33,57.12 575.33,59.71 577.33,62.17 579.33,64.52 581.33,66.75 583.33,68.87 585.33,70.89 587.34,72.81 589.34,74.64 591.34,76.38 593.34,78.03 595.34,79.61 597.34,81.11 599.34,82.53 601.34,83.89 603.34,85.18 605.35,86.41 607.35,87.58 609.35,88.69 611.35,89.75 613.35,90.75 615.35,91.71 617.35,92.62 619.35,93.49 621.36,94.31 623.36,95.10 625.36,95.84 627.36,96.56 629.36,97.23 631.36,97.87 633.36,98.49 635.36,99.07 637.36,99.62 639.37,100.15 641.37,100.65 643.37,101.13 645.37,101.58 647.37,102.01 649.37,102.43 651.37,102.82 653.37,103.19 655.38,103.54 657.38,103.88 659.38,104.20 661.38,104.51 663.38,104.80 665.38,105.07 667.38,105.33 669.38,105.58 671.38,105.82 673.39,106.05 675.39,106.26 677.39,106.47 679.39,106.66 681.39,106.85 683.39,107.02 685.39,107.19 687.39,107.35 689.40,107.50 691.40,107.65 693.40,107.79 695.40,107.92 697.40,108.04 699.40,108.16 701.40,108.27 703.40,108.38 705.40,108.48 707.41,108.58 709.41,108.67 711.41,108.76 713.41,108.84 715.41,108.92 717.41,109.00 719.41,109.07 721.41,109.14 723.42,109.21 725.42,109.27 727.42,109.33 727.42,110.48" fill="#2563eb" fill-opacity="0.14"/>
+<polyline points="567.32,48.53 569.32,51.53 571.33,54.39 573.33,57.12 575.33,59.71 577.33,62.17 579.33,64.52 581.33,66.75 583.33,68.87 585.33,70.89 587.34,72.81 589.34,74.64 591.34,76.38 593.34,78.03 595.34,79.61 597.34,81.11 599.34,82.53 601.34,83.89 603.34,85.18 605.35,86.41 607.35,87.58 609.35,88.69 611.35,89.75 613.35,90.75 615.35,91.71 617.35,92.62 619.35,93.49 621.36,94.31 623.36,95.10 625.36,95.84 627.36,96.56 629.36,97.23 631.36,97.87 633.36,98.49 635.36,99.07 637.36,99.62 639.37,100.15 641.37,100.65 643.37,101.13 645.37,101.58 647.37,102.01 649.37,102.43 651.37,102.82 653.37,103.19 655.38,103.54 657.38,103.88 659.38,104.20 661.38,104.51 663.38,104.80 665.38,105.07 667.38,105.33 669.38,105.58 671.38,105.82 673.39,106.05 675.39,106.26 677.39,106.47 679.39,106.66 681.39,106.85 683.39,107.02 685.39,107.19 687.39,107.35 689.40,107.50 691.40,107.65 693.40,107.79 695.40,107.92 697.40,108.04 699.40,108.16 701.40,108.27 703.40,108.38 705.40,108.48 707.41,108.58 709.41,108.67 711.41,108.76 713.41,108.84 715.41,108.92 717.41,109.00 719.41,109.07 721.41,109.14 723.42,109.21 725.42,109.27 727.42,109.33" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="566.9" y1="109.3" x2="566.9" y2="47.9" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="566.9" cy="47.9" r="3.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8"/>
+<text x="317.5" y="40.4" fill="#2563eb" font-size="10.5" font-weight="700" text-anchor="middle">e^(-2t)</text>
+</g>
+      <g transform="translate(18,164)">
+<text x="191.0" y="14" class="svg-title" text-anchor="middle">2. Phổ biên độ |X(k)| = (1 - e⁻⁴) / [2√(4 + k²π²)]</text>
+<line x1="62.8" y1="28" x2="62.8" y2="154" class="svg-grid"/>
+<line x1="109.9" y1="28" x2="109.9" y2="154" class="svg-grid"/>
+<line x1="156.9" y1="28" x2="156.9" y2="154" class="svg-grid"/>
+<line x1="204.0" y1="28" x2="204.0" y2="154" class="svg-grid"/>
+<line x1="251.1" y1="28" x2="251.1" y2="154" class="svg-grid"/>
+<line x1="298.1" y1="28" x2="298.1" y2="154" class="svg-grid"/>
+<line x1="345.2" y1="28" x2="345.2" y2="154" class="svg-grid"/>
+<line x1="44" y1="104.4" x2="364" y2="104.4" class="svg-grid"/>
+<line x1="44" y1="66.2" x2="364" y2="66.2" class="svg-grid"/>
+<line x1="44" y1="49.0" x2="364" y2="49.0" class="svg-grid"/>
+<line x1="40" y1="142.5" x2="370" y2="142.5" class="svg-axis"/>
+<polygon points="372.0,142.5 364.5,139.2 364.5,145.9" class="svg-axis-arrow"/>
+<line x1="204.0" y1="158" x2="204.0" y2="22" class="svg-axis"/>
+<polygon points="204.0,20.0 200.6,27.5 207.4,27.5" class="svg-axis-arrow"/>
+<text x="210.0" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">|X(k)|</text>
+<text x="372" y="155.5" class="svg-axis-label" text-anchor="end" font-style="italic">k</text>
+<text x="200.0" y="154.5" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="62.8" y1="139.5" x2="62.8" y2="145.5" class="svg-axis"/>
+<text x="62.8" y="155.5" class="svg-tick-label" text-anchor="middle">-6</text>
+<line x1="109.9" y1="139.5" x2="109.9" y2="145.5" class="svg-axis"/>
+<text x="109.9" y="155.5" class="svg-tick-label" text-anchor="middle">-4</text>
+<line x1="156.9" y1="139.5" x2="156.9" y2="145.5" class="svg-axis"/>
+<text x="156.9" y="155.5" class="svg-tick-label" text-anchor="middle">-2</text>
+<line x1="251.1" y1="139.5" x2="251.1" y2="145.5" class="svg-axis"/>
+<text x="251.1" y="155.5" class="svg-tick-label" text-anchor="middle">2</text>
+<line x1="298.1" y1="139.5" x2="298.1" y2="145.5" class="svg-axis"/>
+<text x="298.1" y="155.5" class="svg-tick-label" text-anchor="middle">4</text>
+<line x1="345.2" y1="139.5" x2="345.2" y2="145.5" class="svg-axis"/>
+<text x="345.2" y="155.5" class="svg-tick-label" text-anchor="middle">6</text>
+<line x1="201.0" y1="104.4" x2="207.0" y2="104.4" class="svg-axis"/>
+<text x="198.0" y="107.9" class="svg-tick-label" text-anchor="end">0.1</text>
+<line x1="201.0" y1="47.1" x2="207.0" y2="47.1" class="svg-axis"/>
+<text x="198.0" y="50.6" class="svg-tick-label" text-anchor="end">0.25</text>
+<line x1="62.8" y1="142.5" x2="62.8" y2="132.7" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="62.8" cy="132.7" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="86.4" y1="142.5" x2="86.4" y2="130.7" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="86.4" cy="130.7" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="109.9" y1="142.5" x2="109.9" y2="127.8" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="109.9" cy="127.8" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="133.4" y1="142.5" x2="133.4" y2="123.1" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="133.4" cy="123.1" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="156.9" y1="142.5" x2="156.9" y2="114.1" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="156.9" cy="114.1" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="180.5" y1="142.5" x2="180.5" y2="92.2" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="180.5" cy="92.2" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="204.0" y1="142.5" x2="204.0" y2="48.8" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="204.0" cy="48.8" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="227.5" y1="142.5" x2="227.5" y2="92.2" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="227.5" cy="92.2" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="251.1" y1="142.5" x2="251.1" y2="114.1" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="251.1" cy="114.1" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="274.6" y1="142.5" x2="274.6" y2="123.1" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="274.6" cy="123.1" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="298.1" y1="142.5" x2="298.1" y2="127.8" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="298.1" cy="127.8" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="321.6" y1="142.5" x2="321.6" y2="130.7" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="321.6" cy="130.7" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<line x1="345.2" y1="142.5" x2="345.2" y2="132.7" stroke="#ea580c" stroke-width="2.1"/>
+<circle cx="345.2" cy="132.7" r="3.3" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<text x="269.9" y="47.1" fill="#ea580c" font-size="9.8" font-weight="700" text-anchor="middle">|X(0)| ≈ 0.245 (chẵn)</text>
+</g>
+      <g transform="translate(418,164)">
+<text x="191.0" y="14" class="svg-title" text-anchor="middle">3. Phổ pha Φ(X(k)) = -arctan(kπ / 2) (Hàm lẻ)</text>
+<line x1="62.8" y1="28" x2="62.8" y2="154" class="svg-grid"/>
+<line x1="109.9" y1="28" x2="109.9" y2="154" class="svg-grid"/>
+<line x1="156.9" y1="28" x2="156.9" y2="154" class="svg-grid"/>
+<line x1="204.0" y1="28" x2="204.0" y2="154" class="svg-grid"/>
+<line x1="251.1" y1="28" x2="251.1" y2="154" class="svg-grid"/>
+<line x1="298.1" y1="28" x2="298.1" y2="154" class="svg-grid"/>
+<line x1="345.2" y1="28" x2="345.2" y2="154" class="svg-grid"/>
+<line x1="44" y1="143.1" x2="364" y2="143.1" class="svg-grid"/>
+<line x1="44" y1="38.9" x2="364" y2="38.9" class="svg-grid"/>
+<line x1="40" y1="91.0" x2="370" y2="91.0" class="svg-axis"/>
+<polygon points="372.0,91.0 364.5,87.6 364.5,94.4" class="svg-axis-arrow"/>
+<line x1="204.0" y1="158" x2="204.0" y2="22" class="svg-axis"/>
+<polygon points="204.0,20.0 200.6,27.5 207.4,27.5" class="svg-axis-arrow"/>
+<text x="210.0" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">Φ(k)</text>
+<text x="372" y="104.0" class="svg-axis-label" text-anchor="end" font-style="italic">k</text>
+<text x="200.0" y="103.0" class="svg-tick-label" text-anchor="end">0</text>
+<line x1="62.8" y1="88.0" x2="62.8" y2="94.0" class="svg-axis"/>
+<text x="62.8" y="104.0" class="svg-tick-label" text-anchor="middle">-6</text>
+<line x1="109.9" y1="88.0" x2="109.9" y2="94.0" class="svg-axis"/>
+<text x="109.9" y="104.0" class="svg-tick-label" text-anchor="middle">-4</text>
+<line x1="156.9" y1="88.0" x2="156.9" y2="94.0" class="svg-axis"/>
+<text x="156.9" y="104.0" class="svg-tick-label" text-anchor="middle">-2</text>
+<line x1="251.1" y1="88.0" x2="251.1" y2="94.0" class="svg-axis"/>
+<text x="251.1" y="104.0" class="svg-tick-label" text-anchor="middle">2</text>
+<line x1="298.1" y1="88.0" x2="298.1" y2="94.0" class="svg-axis"/>
+<text x="298.1" y="104.0" class="svg-tick-label" text-anchor="middle">4</text>
+<line x1="345.2" y1="88.0" x2="345.2" y2="94.0" class="svg-axis"/>
+<text x="345.2" y="104.0" class="svg-tick-label" text-anchor="middle">6</text>
+<line x1="201.0" y1="143.1" x2="207.0" y2="143.1" class="svg-axis"/>
+<text x="198.0" y="146.6" class="svg-tick-label" text-anchor="end">-π/2</text>
+<line x1="201.0" y1="38.9" x2="207.0" y2="38.9" class="svg-axis"/>
+<text x="198.0" y="42.4" class="svg-tick-label" text-anchor="end">+π/2</text>
+<line x1="51.1" y1="38.9" x2="356.9" y2="38.9" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,3"/>
+<line x1="51.1" y1="143.1" x2="356.9" y2="143.1" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,3"/>
+<line x1="62.8" y1="91.0" x2="62.8" y2="42.4" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="62.8" cy="42.4" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="86.4" y1="91.0" x2="86.4" y2="43.1" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="86.4" cy="43.1" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="109.9" y1="91.0" x2="109.9" y2="44.1" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="109.9" cy="44.1" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="133.4" y1="91.0" x2="133.4" y2="45.8" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="133.4" cy="45.8" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="156.9" y1="91.0" x2="156.9" y2="49.1" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="156.9" cy="49.1" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="180.5" y1="91.0" x2="180.5" y2="57.7" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="180.5" cy="57.7" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="204.0" y1="91.0" x2="204.0" y2="91.0" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="204.0" cy="91.0" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="227.5" y1="91.0" x2="227.5" y2="124.3" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="227.5" cy="124.3" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="251.1" y1="91.0" x2="251.1" y2="132.9" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="251.1" cy="132.9" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="274.6" y1="91.0" x2="274.6" y2="136.2" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="274.6" cy="136.2" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="298.1" y1="91.0" x2="298.1" y2="137.9" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="298.1" cy="137.9" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="321.6" y1="91.0" x2="321.6" y2="138.9" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="321.6" cy="138.9" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="345.2" y1="91.0" x2="345.2" y2="139.6" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="345.2" cy="139.6" r="3.3" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<text x="293.4" y="49.6" fill="#dc2626" font-size="9.6" font-weight="700" text-anchor="middle">Tiệm cận ∓π/2</text>
+</g>
+    </svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 4.2:</strong> Tín hiệu hàm mũ tuần hoàn $x(t) = e^{-2t}$ trên $[0, 2)$ ($T=2$) cùng đồ thị Phổ biên độ $|X(k)|$ (chẵn) và Phổ pha $\Phi(X(k)) = -\arctan(k\pi/2)$ (lẻ, tiệm cận $\mp\frac{\pi}{2}$).
+          </figcaption>
+        </figure>
+
+        <!-- Ví dụ 3 -->
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Ví dụ 3 (CTFS – Phương pháp Euler &amp; Đồng nhất hệ số — Cực nhanh!)</div>
+          <p>Tìm hệ số CTFS và vẽ phổ của $x(t) = 1 + \frac{1}{2}\cos(2\pi t) + \sin(3\pi t)$.</p>
+          <ol>
+            <li><strong>Tìm chu kỳ cơ sở:</strong> $T_1 = \frac{2\pi}{2\pi} = 1$, $T_2 = \frac{2\pi}{3\pi} = \frac{2}{3} \implies T = \text{BCNN}\!\left(1, \frac{2}{3}\right) = 2 \implies \omega_0 = \frac{2\pi}{2} = \pi$.</li>
+            <li><strong>Bung Euler theo $e^{jk\pi t}$:</strong>
+              $$x(t) = 1\cdot e^{j0\cdot\pi t} + \frac{1}{4}e^{j2\pi t} + \frac{1}{4}e^{-j2\pi t} + \frac{1}{2j}e^{j3\pi t} - \frac{1}{2j}e^{-j3\pi t}$$
+            </li>
+            <li><strong>Đồng nhất với $\sum_{k=-\infty}^{\infty} X(k)e^{jk\pi t}$ và tính mô-đun, pha (nhớ $\frac{1}{2j} = -\frac{j}{2}$, $-\frac{1}{2j} = +\frac{j}{2}$):</strong>
+              <div class="table-wrap" style="margin:8px 0;">
+                <table>
+                  <thead>
+                    <tr><th>$k$</th><th>$k\omega_0$</th><th>$X(k)$</th><th>Biên độ $|X(k)|$</th><th>Pha $\Phi(X(k))$</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$-3$</td><td>$-3\pi$</td><td>$-\frac{1}{2j} = +\frac{j}{2}$</td><td>$\frac{1}{2}$</td><td>$+\frac{\pi}{2}$</td></tr>
+                    <tr><td>$-2$</td><td>$-2\pi$</td><td>$\frac{1}{4}$</td><td>$\frac{1}{4}$</td><td>$0$</td></tr>
+                    <tr><td>$0$</td><td>$0$</td><td>$1$</td><td>$1$</td><td>$0$</td></tr>
+                    <tr><td>$+2$</td><td>$+2\pi$</td><td>$\frac{1}{4}$</td><td>$\frac{1}{4}$</td><td>$0$</td></tr>
+                    <tr><td>$+3$</td><td>$+3\pi$</td><td>$\frac{1}{2j} = -\frac{j}{2}$</td><td>$\frac{1}{2}$</td><td>$-\frac{\pi}{2}$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <em>(Các chỉ số $k$ còn lại đều có $X(k) = 0$).</em>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 820 250" class="sig-svg" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="808" height="240" rx="10" class="svg-group-box"/>
+      <g transform="translate(14,12)">
+<text x="194.0" y="14" class="svg-title" text-anchor="middle">Phổ biên độ |X(k)| (Đối xứng chẵn)</text>
+<line x1="81.2" y1="28" x2="81.2" y2="180" class="svg-grid"/>
+<line x1="122.4" y1="28" x2="122.4" y2="180" class="svg-grid"/>
+<line x1="163.7" y1="28" x2="163.7" y2="180" class="svg-grid"/>
+<line x1="205.0" y1="28" x2="205.0" y2="180" class="svg-grid"/>
+<line x1="246.3" y1="28" x2="246.3" y2="180" class="svg-grid"/>
+<line x1="287.6" y1="28" x2="287.6" y2="180" class="svg-grid"/>
+<line x1="328.8" y1="28" x2="328.8" y2="180" class="svg-grid"/>
+<line x1="44" y1="138.6" x2="366" y2="138.6" class="svg-grid"/>
+<line x1="44" y1="112.8" x2="366" y2="112.8" class="svg-grid"/>
+<line x1="44" y1="61.1" x2="366" y2="61.1" class="svg-grid"/>
+<line x1="40" y1="164.5" x2="372" y2="164.5" class="svg-axis"/>
+<polygon points="374.0,164.5 366.5,161.1 366.5,167.9" class="svg-axis-arrow"/>
+<line x1="205.0" y1="184" x2="205.0" y2="22" class="svg-axis"/>
+<polygon points="205.0,20.0 201.6,27.5 208.4,27.5" class="svg-axis-arrow"/>
+<text x="211.0" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">|X(k)|</text>
+<text x="374" y="177.5" class="svg-axis-label" text-anchor="end" font-style="italic">k / kω₀</text>
+<line x1="81.2" y1="161.5" x2="81.2" y2="167.5" class="svg-axis"/>
+<text x="81.2" y="177.5" class="svg-tick-label" text-anchor="middle">-3</text>
+<text x="81.2" y="189.5" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">-3π</text>
+<line x1="122.4" y1="161.5" x2="122.4" y2="167.5" class="svg-axis"/>
+<text x="122.4" y="177.5" class="svg-tick-label" text-anchor="middle">-2</text>
+<text x="122.4" y="189.5" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">-2π</text>
+<line x1="163.7" y1="161.5" x2="163.7" y2="167.5" class="svg-axis"/>
+<text x="163.7" y="177.5" class="svg-tick-label" text-anchor="middle">-1</text>
+<text x="163.7" y="189.5" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">-π</text>
+<line x1="205.0" y1="161.5" x2="205.0" y2="167.5" class="svg-axis"/>
+<text x="205.0" y="177.5" class="svg-tick-label" text-anchor="middle">0</text>
+<text x="205.0" y="189.5" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">0</text>
+<line x1="246.3" y1="161.5" x2="246.3" y2="167.5" class="svg-axis"/>
+<text x="246.3" y="177.5" class="svg-tick-label" text-anchor="middle">1</text>
+<text x="246.3" y="189.5" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">π</text>
+<line x1="287.6" y1="161.5" x2="287.6" y2="167.5" class="svg-axis"/>
+<text x="287.6" y="177.5" class="svg-tick-label" text-anchor="middle">2</text>
+<text x="287.6" y="189.5" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">2π</text>
+<line x1="328.8" y1="161.5" x2="328.8" y2="167.5" class="svg-axis"/>
+<text x="328.8" y="177.5" class="svg-tick-label" text-anchor="middle">3</text>
+<text x="328.8" y="189.5" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">3π</text>
+<line x1="202.0" y1="138.6" x2="208.0" y2="138.6" class="svg-axis"/>
+<text x="199.0" y="142.1" class="svg-tick-label" text-anchor="end">¼</text>
+<line x1="202.0" y1="112.8" x2="208.0" y2="112.8" class="svg-axis"/>
+<text x="199.0" y="116.3" class="svg-tick-label" text-anchor="end">½</text>
+<line x1="202.0" y1="61.1" x2="208.0" y2="61.1" class="svg-axis"/>
+<text x="199.0" y="64.6" class="svg-tick-label" text-anchor="end">1</text>
+<line x1="81.2" y1="164.5" x2="81.2" y2="112.8" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="81.2" cy="112.8" r="4.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<text x="81.2" y="104.8" fill="#ea580c" font-size="9.5" font-weight="700" text-anchor="middle">½</text>
+<line x1="122.4" y1="164.5" x2="122.4" y2="138.6" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="122.4" cy="138.6" r="4.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<text x="122.4" y="130.6" fill="#ea580c" font-size="9.5" font-weight="700" text-anchor="middle">¼</text>
+<line x1="205.0" y1="164.5" x2="205.0" y2="61.1" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="205.0" cy="61.1" r="4.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<text x="205.0" y="53.1" fill="#ea580c" font-size="9.5" font-weight="700" text-anchor="middle">1</text>
+<line x1="287.6" y1="164.5" x2="287.6" y2="138.6" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="287.6" cy="138.6" r="4.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<text x="287.6" y="130.6" fill="#ea580c" font-size="9.5" font-weight="700" text-anchor="middle">¼</text>
+<line x1="328.8" y1="164.5" x2="328.8" y2="112.8" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="328.8" cy="112.8" r="4.0" fill="#ea580c" stroke="#ea580c" stroke-width="1.7"/>
+<text x="328.8" y="104.8" fill="#ea580c" font-size="9.5" font-weight="700" text-anchor="middle">½</text>
+<text x="60.5" y="45.6" fill="#4f46e5" font-size="9.2" font-weight="700" text-anchor="start">k (trên) | kω₀ (tím)</text>
+</g>
+      <g transform="translate(416,12)">
+<text x="194.0" y="14" class="svg-title" text-anchor="middle">Phổ pha Φ(X(k)) (Đối xứng lẻ)</text>
+<line x1="81.2" y1="28" x2="81.2" y2="180" class="svg-grid"/>
+<line x1="122.4" y1="28" x2="122.4" y2="180" class="svg-grid"/>
+<line x1="163.7" y1="28" x2="163.7" y2="180" class="svg-grid"/>
+<line x1="205.0" y1="28" x2="205.0" y2="180" class="svg-grid"/>
+<line x1="246.3" y1="28" x2="246.3" y2="180" class="svg-grid"/>
+<line x1="287.6" y1="28" x2="287.6" y2="180" class="svg-grid"/>
+<line x1="328.8" y1="28" x2="328.8" y2="180" class="svg-grid"/>
+<line x1="44" y1="160.8" x2="366" y2="160.8" class="svg-grid"/>
+<line x1="44" y1="47.2" x2="366" y2="47.2" class="svg-grid"/>
+<line x1="40" y1="104.0" x2="372" y2="104.0" class="svg-axis"/>
+<polygon points="374.0,104.0 366.5,100.6 366.5,107.4" class="svg-axis-arrow"/>
+<line x1="205.0" y1="184" x2="205.0" y2="22" class="svg-axis"/>
+<polygon points="205.0,20.0 201.6,27.5 208.4,27.5" class="svg-axis-arrow"/>
+<text x="211.0" y="24.0" class="svg-axis-label" text-anchor="start" font-style="italic">Φ(k)</text>
+<text x="374" y="117.0" class="svg-axis-label" text-anchor="end" font-style="italic">k / kω₀</text>
+<line x1="81.2" y1="101.0" x2="81.2" y2="107.0" class="svg-axis"/>
+<text x="81.2" y="117.0" class="svg-tick-label" text-anchor="middle">-3</text>
+<text x="81.2" y="129.0" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">-3π</text>
+<line x1="122.4" y1="101.0" x2="122.4" y2="107.0" class="svg-axis"/>
+<text x="122.4" y="117.0" class="svg-tick-label" text-anchor="middle">-2</text>
+<text x="122.4" y="129.0" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">-2π</text>
+<line x1="163.7" y1="101.0" x2="163.7" y2="107.0" class="svg-axis"/>
+<text x="163.7" y="117.0" class="svg-tick-label" text-anchor="middle">-1</text>
+<text x="163.7" y="129.0" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">-π</text>
+<line x1="205.0" y1="101.0" x2="205.0" y2="107.0" class="svg-axis"/>
+<text x="205.0" y="117.0" class="svg-tick-label" text-anchor="middle">0</text>
+<text x="205.0" y="129.0" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">0</text>
+<line x1="246.3" y1="101.0" x2="246.3" y2="107.0" class="svg-axis"/>
+<text x="246.3" y="117.0" class="svg-tick-label" text-anchor="middle">1</text>
+<text x="246.3" y="129.0" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">π</text>
+<line x1="287.6" y1="101.0" x2="287.6" y2="107.0" class="svg-axis"/>
+<text x="287.6" y="117.0" class="svg-tick-label" text-anchor="middle">2</text>
+<text x="287.6" y="129.0" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">2π</text>
+<line x1="328.8" y1="101.0" x2="328.8" y2="107.0" class="svg-axis"/>
+<text x="328.8" y="117.0" class="svg-tick-label" text-anchor="middle">3</text>
+<text x="328.8" y="129.0" fill="#4f46e5" font-size="9.5" font-weight="700" text-anchor="middle">3π</text>
+<line x1="202.0" y1="160.8" x2="208.0" y2="160.8" class="svg-axis"/>
+<text x="199.0" y="164.3" class="svg-tick-label" text-anchor="end">-π/2</text>
+<line x1="202.0" y1="47.2" x2="208.0" y2="47.2" class="svg-axis"/>
+<text x="199.0" y="50.7" class="svg-tick-label" text-anchor="end">+π/2</text>
+<line x1="81.2" y1="104.0" x2="81.2" y2="47.2" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="81.2" cy="47.2" r="4.0" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<text x="81.2" y="39.2" fill="#16a34a" font-size="9.5" font-weight="700" text-anchor="middle">+π/2</text>
+<line x1="122.4" y1="104.0" x2="122.4" y2="104.0" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="122.4" cy="104.0" r="4.0" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="205.0" y1="104.0" x2="205.0" y2="104.0" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="205.0" cy="104.0" r="4.0" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="287.6" y1="104.0" x2="287.6" y2="104.0" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="287.6" cy="104.0" r="4.0" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<line x1="328.8" y1="104.0" x2="328.8" y2="160.8" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="328.8" cy="160.8" r="4.0" fill="#16a34a" stroke="#16a34a" stroke-width="1.7"/>
+<text x="328.8" y="173.8" fill="#16a34a" font-size="9.5" font-weight="700" text-anchor="middle">-π/2</text>
+<text x="205.0" y="40.7" fill="#16a34a" font-size="9.5" font-weight="700" text-anchor="middle">X(3) = -j/2 ⇒ -π/2  |  X(-3) = +j/2 ⇒ +π/2</text>
+</g>
+    </svg>
+          <figcaption class="figure-caption">
+            <strong>Hình 4.3:</strong> Phổ biên độ $|X(k)|$ và Phổ pha $\Phi(X(k))$ của $x(t) = 1 + \frac{1}{2}\cos(2\pi t) + \sin(3\pi t)$ biểu diễn đồng thời trên cả hai trục đối chiếu $k$ và $k\omega_0$.
+          </figcaption>
+        </figure>
+
+        <!-- Ví dụ 4 & 5 -->
+        <div class="callout callout-example">
+          <div class="callout-title">✍️ Ví dụ 4 (DTFS – Mẹo cộng $2\pi$ quy về $[0, N-1]$) &amp; Ví dụ 5 (Lược Dirac)</div>
+          <p><strong>Ví dụ 4 (DTFS):</strong> Tìm các hệ số DTFS trong $1$ chu kỳ $k \in [0, N-1]$ của $x[n] = 1 + 2\cos\!\left(\frac{1}{4}\pi n\right) + 4\sin\!\left(\frac{1}{2}\pi n\right)$.</p>
+          <ul>
+            <li><em>Chu kỳ cơ sở:</em> $N_1 = \frac{2\pi}{\pi/4} = 8$, $N_2 = \frac{2\pi}{\pi/2} = 4 \implies N = \text{BCNN}(8, 4) = 8 \implies \omega_0 = \frac{2\pi}{8} = \frac{\pi}{4}$.</li>
+            <li><em>Bung Euler:</em> $x[n] = 1 + e^{j\frac{\pi}{4}n} + e^{-j\frac{\pi}{4}n} + \frac{2}{j}e^{j\frac{2\pi}{4}n} - \frac{2}{j}e^{-j\frac{2\pi}{4}n}$.</li>
+            <li><em>Mẹo cộng $2\pi n$ để đưa mũ âm về khoảng $k \in [0, 7]$:</em> Vì $e^{j2\pi n} = 1$:
+              $$e^{-j\frac{1}{4}\pi n} = e^{j\left(2 - \frac{1}{4}\right)\pi n} = e^{j7\frac{\pi}{4}n} \;\;(k=7), \qquad e^{-j\frac{2}{4}\pi n} = e^{j\left(2 - \frac{2}{4}\right)\pi n} = e^{j6\frac{\pi}{4}n} \;\;(k=6)$$
+            </li>
+            <li><em>Đọc trọn vẹn 8 hệ số $X(0)\dots X(7)$:</em>
+              $$X(0)=1,\; X(1)=1,\; X(2)=-2j,\; X(3)=0,\; X(4)=0,\; X(5)=0,\; X(6)=2j,\; X(7)=1$$
+            </li>
+          </ul>
+
+          <hr style="border:none; border-top:1px dashed var(--border-strong); margin:12px 0;">
+
+          <p><strong>Ví dụ 5 (CTFS của Chuỗi xung Dirac tuần hoàn / Lược Dirac — Cầu nối sang Định lý Lấy mẫu Chương 3B):</strong></p>
+          <p>
+            Xét $p(t) = \displaystyle\sum_{m=-\infty}^{+\infty} \delta(t - mT)$ (chu kỳ $T$). Lấy tích phân trên $[-T/2, T/2]$ chỉ chứa đúng $1$ xung $\delta(t)$ tại $t=0$:
+            $$X(k) = \frac{1}{T}\int_{-T/2}^{T/2} \delta(t)\,e^{-jk\omega_0 t}\,dt = \frac{1}{T}\,e^{0} = \mathbf{\frac{1}{T}}, \qquad \forall k \in \mathbb{Z}$$
+            <em>Ý nghĩa cực đẹp:</em> Lược Dirac trong miền thời gian chứa <strong>tất cả các sóng hài với biên độ hoàn toàn bằng nhau</strong> $\frac{1}{T}$!
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 5 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-5">
+        <h2 class="sec-heading"><span class="sec-num">5</span>Trọn bộ 10 Tính chất Chuỗi Fourier &amp; Định lý Parseval</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tính chất</th>
+                <th>CTFS (chu kỳ $T, \omega_0 = \frac{2\pi}{T}$)</th>
+                <th>DTFS (chu kỳ $N, \omega_0 = \frac{2\pi}{N}$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tuyến tính</strong></td>
+                <td>$a x(t) + b y(t) \leftrightarrow a X(k) + b Y(k)$</td>
+                <td>$a x[n] + b y[n] \leftrightarrow a X(k) + b Y(k)$</td>
+              </tr>
+              <tr>
+                <td><strong>2. Dịch thời gian</strong><br><small>(Cực quan trọng!)</small></td>
+                <td>$x(t - t_0) \leftrightarrow X(k)\,e^{-jk\omega_0 t_0}$</td>
+                <td>$x[n - n_0] \leftrightarrow X(k)\,e^{-jk\omega_0 n_0}$</td>
+              </tr>
+              <tr>
+                <td><strong>3. Dịch tần số (Điều chế)</strong></td>
+                <td>$e^{jM\omega_0 t}x(t) \leftrightarrow X(k - M)$</td>
+                <td>$e^{jM\omega_0 n}x[n] \leftrightarrow X(k - M)$</td>
+              </tr>
+              <tr>
+                <td><strong>4. Đảo thời gian</strong></td>
+                <td>$x(-t) \leftrightarrow X(-k)$</td>
+                <td>$x[-n] \leftrightarrow X(-k)$</td>
+              </tr>
+              <tr>
+                <td><strong>5. Co giãn thời gian</strong></td>
+                <td>$x(\alpha t)\;(\alpha>0)$: chu kỳ $T/\alpha$, hệ số giữ nguyên $X(k)$ đặt tại tần số $k(\alpha\omega_0)$</td>
+                <td><em>(Không tổng quát do chỉ số nguyên; chèn $0$ làm chu kỳ tăng thành $mN$)</em></td>
+              </tr>
+              <tr>
+                <td><strong>6. Đạo hàm / Sai phân</strong></td>
+                <td>$\dfrac{dx(t)}{dt} \leftrightarrow jk\omega_0 X(k)$</td>
+                <td>$x[n] - x[n - 1] \leftrightarrow \big(1 - e^{-jk\omega_0}\big)X(k)$</td>
+              </tr>
+              <tr>
+                <td><strong>7. Tích chập tuần hoàn</strong><br><small>(Circular Convolution)</small></td>
+                <td>$\displaystyle\int_{T} x(\tau)y(t-\tau)\,d\tau \leftrightarrow T\,X(k)Y(k)$</td>
+                <td>$\displaystyle\sum_{m=\langle N\rangle} x[m]y[n-m] \leftrightarrow N\,X(k)Y(k)$</td>
+              </tr>
+              <tr>
+                <td><strong>8. Phép nhân 2 tín hiệu</strong></td>
+                <td>$x(t)y(t) \leftrightarrow \displaystyle\sum_{l=-\infty}^{+\infty} X(l)Y(k - l)$</td>
+                <td>$x[n]y[n] \leftrightarrow \displaystyle\sum_{l=\langle N\rangle} X(l)Y(k - l)$</td>
+              </tr>
+              <tr>
+                <td><strong>9. Đối xứng (Tín hiệu thực)</strong></td>
+                <td colspan="2">
+                  • $x \in \mathbb{R} \implies X(-k) = X^*(k)$ (<strong>Hermitian</strong>: $|X(k)|, \text{Re}$ chẵn; $\Phi(X(k)), \text{Im}$ lẻ).<br>
+                  • $x$ thực &amp; <strong>chẵn</strong> $\implies X(k)$ <strong>thuần thực và chẵn</strong>.<br>
+                  • $x$ thực &amp; <strong>lẻ</strong> $\implies X(k)$ <strong>thuần ảo và lẻ</strong> (và $X(0) = 0$).<br>
+                  • <strong>Đối xứng nửa sóng</strong> ($x(t + T/2) = -x(t)$) $\implies$ <strong>mọi hài chẵn $= 0$</strong> ($X(2m) = 0$).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>10. Định lý Parseval</strong><br><small>(Bảo toàn Công suất)</small></td>
+                <td>$$P_x = \frac{1}{T}\int_{T} |x(t)|^2\,dt = \sum_{k=-\infty}^{+\infty} |X(k)|^2$$</td>
+                <td>$$P_x = \frac{1}{N}\sum_{n=0}^{N-1} |x[n]|^2 = \sum_{k=0}^{N-1} |X(k)|^2$$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">⚡ 3 Hệ quả sâu sắc cần khắc ghi để ăn điểm nhanh</div>
+          <ul>
+            <li><strong>Phân tích cực của Dịch thời gian:</strong> $X_{\text{mới}}(k) = |X(k)|e^{j[\Phi(X(k)) - k\omega_0 t_0]} \implies$ <strong>Dịch thời gian KHÔNG làm thay đổi phổ biên độ $|X(k)|$, chỉ làm pha quay tuyến tính một lượng $-k\omega_0 t_0$!</strong> (Hãy kéo thanh trượt $t_0$ ở Phòng Lab phía trên để thấy ngay điều này).</li>
+            <li><strong>Mẹo tính nhanh CTFS xung tam giác bằng tính chất Đạo hàm:</strong> Đạo hàm một xung tam giác tuần hoàn $x(t)$ sẽ thu được một xung vuông tuần hoàn $x'(t)$ có $X'(k)$ đã biết; khi đó với $k \ne 0$: $X(k) = \dfrac{X'(k)}{jk\omega_0}$ (tỉ lệ với $1/k^2$, tắt rất nhanh nên hầu như không thấy gợn Gibbs!).</li>
+            <li><strong>Ý nghĩa vật lý Định lý Parseval:</strong> Đại lượng $|X(k)|^2$ chính là <strong>công suất đóng góp của sóng hài bậc $k$</strong> (đồ thị $|X(k)|^2$ gọi là <strong>Phổ công suất – Power Spectrum</strong>). Tổng công suất trên miền tần số luôn bằng đúng công suất trung bình trên miền thời gian!</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MỤC 6 -->
+      <!-- ================================================================== -->
+      <section class="chapter-sec" id="muc-6">
+        <h2 class="sec-heading"><span class="sec-num">6</span>Bảng Tóm tắt &amp; 6 Bài tập Tự luận Sát Đề thi</h2>
+
+        <h3 class="sub-heading">6.1. Bảng Công thức Tóm tắt Chương 3A (Ôn thi 30 giây)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Công cụ</th><th>Công thức cốt lõi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Euler</strong></td><td>$e^{j\phi}=\cos\phi+j\sin\phi$; $\cos\phi=\frac{e^{j\phi}+e^{-j\phi}}{2}$; $\sin\phi=\frac{e^{j\phi}-e^{-j\phi}}{2j}$</td></tr>
+              <tr><td><strong>CTFS</strong></td><td>$x(t)=\sum_{k=-\infty}^{\infty}X(k)e^{jk\omega_0 t}$; $\quad X(k)=\frac{1}{T}\int_T x(t)e^{-jk\omega_0 t}dt$ ($\omega_0=\frac{2\pi}{T}$)</td></tr>
+              <tr><td><strong>DTFS</strong></td><td>$x[n]=\sum_{k=0}^{N-1}X(k)e^{jk\omega_0 n}$; $\quad X(k)=\frac{1}{N}\sum_{n=0}^{N-1}x[n]e^{-jk\omega_0 n}$ ($\omega_0=\frac{2\pi}{N}$, $X(k+N)=X(k)$)</td></tr>
+              <tr><td><strong>Xung vuông</strong></td><td>$X(0)=\frac{2T_1}{T}$; $\quad X(k)=\frac{2\sin(k\omega_0 T_1)}{k\omega_0 T}$ ($k\ne 0$)</td></tr>
+              <tr><td><strong>Dịch &amp; Đạo hàm</strong></td><td>$x(t-t_0)\leftrightarrow X(k)e^{-jk\omega_0 t_0}$; $\quad x'(t)\leftrightarrow jk\omega_0 X(k)$</td></tr>
+              <tr><td><strong>Parseval</strong></td><td>$P_x = \frac{1}{T}\int_T|x(t)|^2dt = \sum_{k=-\infty}^{\infty}|X(k)|^2$ (CT) $\quad|\quad P_x = \frac{1}{N}\sum_{n=0}^{N-1}|x[n]|^2 = \sum_{k=0}^{N-1}|X(k)|^2$ (DT)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">6.2. 6 Bài tập Tự luận Chọn lọc (Có lời giải chi tiết)</h3>
+
+        <!-- Bài 1 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 1</span>
+            <span class="ex-tag">CTFS bằng Euler &amp; Vẽ phổ biên độ, pha</span>
+          </div>
+          <p>Tìm các hệ số khai triển chuỗi Fourier CTFS và xác định bảng giá trị phổ biên độ $|X(k)|$, phổ pha $\Phi(X(k))$ của:
+            $$x(t) = 2 + 4\cos(4\pi t) - 2\sin(6\pi t)$$
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-1">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-1">
+            <ol>
+              <li><strong>Tìm chu kỳ &amp; tần số cơ sở:</strong> $T_1 = \frac{2\pi}{4\pi} = \frac{1}{2}$, $T_2 = \frac{2\pi}{6\pi} = \frac{1}{3} \implies T = \text{BCNN}\!\left(\frac{1}{2}, \frac{1}{3}\right) = 1 \implies \omega_0 = \frac{2\pi}{1} = 2\pi$.</li>
+              <li><strong>Bung Euler theo $e^{jk(2\pi)t}$:</strong>
+                $$x(t) = 2 + 2e^{j4\pi t} + 2e^{-j4\pi t} - \frac{2}{2j}\big(e^{j6\pi t} - e^{-j6\pi t}\big) = 2 + 2e^{j2\omega_0 t} + 2e^{-j2\omega_0 t} + j\,e^{j3\omega_0 t} - j\,e^{-j3\omega_0 t}$$
+                <em>(Chú ý dấu: $-\frac{1}{j} = +j$ và $+\frac{1}{j} = -j$!).</em>
+              </li>
+              <li><strong>Bảng hệ số, Phổ biên độ &amp; Phổ pha:</strong>
+                <ul>
+                  <li>$k = 0$: $X(0) = 2 \implies |X(0)| = 2,\; \Phi = 0$.</li>
+                  <li>$k = \pm 2$ ($k\omega_0 = \pm 4\pi$): $X(\pm 2) = 2 \implies |X(\pm 2)| = 2,\; \Phi = 0$.</li>
+                  <li>$k = +3$ ($k\omega_0 = +6\pi$): $X(3) = +j \implies |X(3)| = 1,\; \Phi = +\frac{\pi}{2}$.</li>
+                  <li>$k = -3$ ($k\omega_0 = -6\pi$): $X(-3) = -j \implies |X(-3)| = 1,\; \Phi = -\frac{\pi}{2}$.</li>
+                  <li>Các giá trị $k$ còn lại: $X(k) = 0$.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Bài 2 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 2</span>
+            <span class="ex-tag">CTFS xung vuông lệch tâm (2 cách đối chiếu)</span>
+          </div>
+          <p>
+            Cho tín hiệu xung vuông tuần hoàn chu kỳ $T = 2$ xác định trên $[0, 2)$ bởi $x(t) = 3$ với $0 \le t < 1$ và $x(t) = 0$ với $1 \le t < 2$. Hãy tìm hệ số CTFS $X(k)$ bằng <strong>2 cách</strong>: (1) tính tích phân trực tiếp; và (2) dùng kết quả xung vuông đối xứng kết hợp <strong>tính chất dịch thời gian</strong> để kiểm chứng.
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-2">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-2">
+            <p>Chu kỳ $T = 2 \implies \omega_0 = \pi$. Với $k = 0$: $X(0) = \frac{1}{2}\int_0^1 3\,dt = \mathbf{1.5}$.</p>
+            <p><strong>Cách 1 (Tích phân trực tiếp với $k \ne 0$):</strong></p>
+            $$X(k) = \frac{1}{2}\int_{0}^{1} 3e^{-jk\pi t}\,dt = \frac{3}{-j2k\pi}\big(e^{-jk\pi} - 1\big) = \frac{3\big(1 - (-1)^k\big)}{j2k\pi}$$
+            <p>Suy ra $X(k) = 0$ khi $k$ chẵn ($k \ne 0$), và $X(k) = \dfrac{3}{jk\pi} = -\dfrac{3j}{k\pi}$ khi $k$ lẻ.</p>
+            <p><strong>Cách 2 (Dùng xung đối xứng + Dịch thời gian):</strong> Gọi $x_0(t)$ là xung vuông cao $3$ đối xứng trên $[-0.5, 0.5]$ ($T_1 = 0.5, T = 2$). Ta có $x(t) = x_0(t - 0.5)$ (dịch phải $t_0 = 0.5$).</p>
+            <ul>
+              <li>Theo Ví dụ 1 (nhân biên độ $3$): $X_0(k) = 3\cdot\dfrac{2\sin(k\pi\cdot 0.5)}{k\pi\cdot 2} = \dfrac{3\sin(k\pi/2)}{k\pi}$.</li>
+              <li>Áp dụng tính chất dịch thời gian với $t_0 = 0.5$:
+                $$X(k) = X_0(k)\,e^{-jk\pi/2} = \frac{3\sin(k\pi/2)}{k\pi}e^{-jk\pi/2}$$
+              </li>
+              <li>Kiểm chứng: Khi $k$ chẵn $\Rightarrow \sin(k\pi/2) = 0 \Rightarrow X(k)=0$. Khi $k = 4m+1$: $\sin = 1, e^{-jk\pi/2} = -j \Rightarrow X(k) = -\frac{3j}{k\pi}$. Khi $k = 4m+3$: $\sin = -1, e^{-jk\pi/2} = +j \Rightarrow X(k) = -\frac{3j}{k\pi}$. <strong>Hai cách trùng khớp 100%!</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bài 3 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 3</span>
+            <span class="ex-tag">DTFS trực tiếp &amp; Kiểm chứng Parseval</span>
+          </div>
+          <p>
+            Cho tín hiệu rời rạc tuần hoàn chu kỳ $N = 4$ có $1$ chu kỳ $x[n] = \{1, 2, 1, 0\}$ (ứng với $n = 0, 1, 2, 3$). Tính các hệ số DTFS $X(0), X(1), X(2), X(3)$ bằng công thức phân tích trực tiếp, sau đó kiểm chứng bằng <strong>Định lý Parseval</strong>.
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-3">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-3">
+            <p>Với $N = 4$, ta có $\omega_0 = \frac{2\pi}{4} = \frac{\pi}{2}$ và $e^{-j\frac{\pi}{2}} = -j$. Công thức $X(k) = \frac{1}{4}\sum_{n=0}^{3} x[n](-j)^{kn}$:</p>
+            <ul>
+              <li>$X(0) = \frac{1}{4}(1 + 2 + 1 + 0) = \mathbf{1}$.</li>
+              <li>$X(1) = \frac{1}{4}\big(1\cdot 1 + 2(-j) + 1(-1) + 0\big) = \frac{1}{4}(-2j) = \mathbf{-\frac{j}{2}}$.</li>
+              <li>$X(2) = \frac{1}{4}\big(1\cdot 1 + 2(-1) + 1(1) + 0\big) = \mathbf{0}$.</li>
+              <li>$X(3) = \frac{1}{4}\big(1\cdot 1 + 2(j) + 1(-1) + 0\big) = \frac{1}{4}(2j) = \mathbf{+\frac{j}{2}}$ <em>(khớp đối xứng $X(3) = X(-1) = X^*(1)$!).</em></li>
+            </ul>
+            <p><strong>Kiểm chứng bằng Định lý Parseval:</strong></p>
+            <ul>
+              <li><em>Miền thời gian:</em> $P_x = \frac{1}{4}(1^2 + 2^2 + 1^2 + 0^2) = \frac{6}{4} = \mathbf{1.5}$.</li>
+              <li><em>Miền tần số:</em> $\sum_{k=0}^{3}|X(k)|^2 = 1^2 + \left|-\frac{j}{2}\right|^2 + 0^2 + \left|\frac{j}{2}\right|^2 = 1 + \frac{1}{4} + 0 + \frac{1}{4} = \mathbf{1.5}$. Khớp chính xác!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bài 4 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 4</span>
+            <span class="ex-tag">DTFS bằng Euler &amp; Quy đổi chỉ số mod $N$</span>
+          </div>
+          <p>Dùng phương pháp Euler và đồng nhất hệ số tìm các hệ số DTFS $X(k)$ ($k \in \{0, 1, 2, 3, 4\}$) của:
+            $$x[n] = \cos\!\left(\frac{2\pi}{5}n\right) + 2\sin\!\left(\frac{4\pi}{5}n\right)$$
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-4">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-4">
+            <ol>
+              <li><strong>Chu kỳ cơ sở:</strong> $N_1 = 5$, $N_2 = 5 \implies N = 5$ và $\omega_0 = \frac{2\pi}{5}$.</li>
+              <li><strong>Bung Euler:</strong>
+                $$x[n] = \frac{1}{2}e^{j\frac{2\pi}{5}n} + \frac{1}{2}e^{-j\frac{2\pi}{5}n} + \frac{1}{j}e^{j2\frac{2\pi}{5}n} - \frac{1}{j}e^{-j2\frac{2\pi}{5}n}$$
+              </li>
+              <li><strong>Cộng $2\pi n = 5\omega_0 n$ cho các số mũ âm để đưa về $k \in \{0, 1, 2, 3, 4\}$:</strong>
+                <ul>
+                  <li>$k = -1 \equiv 4 \pmod 5 \implies X(4) = \frac{1}{2}$.</li>
+                  <li>$k = -2 \equiv 3 \pmod 5 \implies X(3) = -\frac{1}{j} = +j$.</li>
+                </ul>
+              </li>
+              <li><strong>Kết quả trọn chu kỳ $k \in \{0, 1, 2, 3, 4\}$:</strong>
+                $$X(0) = 0,\quad X(1) = \frac{1}{2},\quad X(2) = -j,\quad X(3) = +j,\quad X(4) = \frac{1}{2}$$
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Bài 5 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 5</span>
+            <span class="ex-tag">Vận dụng Tính chất Chuỗi Fourier</span>
+          </div>
+          <p>
+            Cho tín hiệu tuần hoàn $x(t)$ có chu kỳ cơ sở $T = 4$ và các hệ số CTFS là $X(k)$. Hãy biểu diễn các hệ số Fourier $Y(k)$ của tín hiệu:
+            $$y(t) = \frac{d}{dt}x(t - 1) + 2x(-t)$$
+            theo $X(k)$ mà không cần biết biểu thức tường minh của $x(t)$.
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-5">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-5">
+            <p>Vì $T = 4 \implies \omega_0 = \frac{2\pi}{4} = \frac{\pi}{2}$. Áp dụng lần lượt từng tính chất CTFS:</p>
+            <ul>
+              <li><strong>Thành phần 1:</strong>
+                <ul>
+                  <li>Dịch thời gian $t_0 = 1$: $x(t - 1) \leftrightarrow X(k)\,e^{-jk\omega_0 \cdot 1} = X(k)\,e^{-jk\frac{\pi}{2}} = (-j)^k X(k)$.</li>
+                  <li>Lấy đạo hàm theo $t$: $\dfrac{d}{dt}x(t - 1) \leftrightarrow jk\omega_0 \cdot X(k)e^{-jk\frac{\pi}{2}} = j\dfrac{k\pi}{2}e^{-jk\frac{\pi}{2}}X(k)$.</li>
+                </ul>
+              </li>
+              <li><strong>Thành phần 2:</strong> Dùng tính chất đảo thời gian $x(-t) \leftrightarrow X(-k)$, nhân hệ số $2 \implies 2x(-t) \leftrightarrow 2X(-k)$.</li>
+              <li><strong>Cộng lại nhờ tính Tuyến tính:</strong>
+                $$Y(k) = \mathbf{j\frac{k\pi}{2}\,e^{-jk\frac{\pi}{2}} X(k) + 2X(-k)}$$
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bài 6 -->
+        <div class="exercise-card">
+          <div class="ex-header">
+            <span class="ex-badge">Bài tập 6</span>
+            <span class="ex-tag">Bài toán tổng hợp dùng Parseval &amp; Đối xứng</span>
+          </div>
+          <p>
+            Biết một tín hiệu thực tuần hoàn $x(t)$ có chu kỳ $T = 4$, là hàm lẻ ($x(t) = -x(-t)$), chỉ có các hệ số CTFS khác $0$ tại $|k| \le 2$ với $X(1) = 2j$ và công suất trung bình $P_x = 26$. Hãy xác định $X(0), X(-1), |X(2)|$ và viết biểu thức tường minh của $x(t)$ (biết $\text{Im}\{X(2)\} > 0$).
+          </p>
+          <button class="sol-toggle-btn" data-target="sol-6">👁️ Xem lời giải chi tiết</button>
+          <div class="solution-box" id="sol-6">
+            <ol>
+              <li><strong>Dùng tính chất đối xứng (thực &amp; lẻ):</strong>
+                <ul>
+                  <li>$x(t)$ thực và lẻ $\implies X(k)$ <strong>thuần ảo và lẻ</strong> ($X(-k) = -X(k)$), đồng thời <strong>$X(0) = 0$</strong>.</li>
+                  <li>Từ $X(1) = 2j \implies \mathbf{X(-1) = -X(1) = -2j}$.</li>
+                  <li>Do $X(2)$ thuần ảo và $\text{Im}\{X(2)\} > 0$, đặt $X(2) = jB$ ($B > 0$) $\implies X(-2) = -jB$.</li>
+                </ul>
+              </li>
+              <li><strong>Dùng Định lý Parseval để tìm $|X(2)| = B$:</strong>
+                $$P_x = \sum_{k=-2}^{2}|X(k)|^2 = |X(-2)|^2 + |X(-1)|^2 + |X(0)|^2 + |X(1)|^2 + |X(2)|^2$$
+                $$26 = B^2 + 2^2 + 0 + 2^2 + B^2 = 2B^2 + 8 \implies 2B^2 = 18 \implies B^2 = 9 \implies \mathbf{|X(2)| = B = 3}$$
+                Vậy $X(2) = 3j$ và $X(-2) = -3j$.
+              </li>
+              <li><strong>Tổng hợp lại tín hiệu $x(t)$ với $\omega_0 = \frac{2\pi}{4} = \frac{\pi}{2}$:</strong>
+                $$x(t) = 2j\big(e^{j\frac{\pi}{2}t} - e^{-j\frac{\pi}{2}t}\big) + 3j\big(e^{j\pi t} - e^{-j\pi t}\big)$$
+                Dùng $e^{j\theta} - e^{-j\theta} = 2j\sin\theta$ và $j\cdot 2j = -2$:
+                $$x(t) = 2(-2)\sin\!\left(\frac{\pi}{2}t\right) + 3(-2)\sin(\pi t) = \mathbf{-4\sin\!\left(\frac{\pi}{2}t\right) - 6\sin(\pi t)}$$
+                <em>Kiểm chứng nhanh Parseval:</em> $P_x = \frac{(-4)^2}{2} + \frac{(-6)^2}{2} = 8 + 18 = 26$ (chuẩn tuyệt đối!).
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Way Footer Navigation -->
+      <footer class="chapter-footer">
+        <div class="footer-nav-row">
+          <a href="03_Chuong2_LTI_MienThoiGian.html" class="nav-btn prev-btn">
+            <span>←</span>
+            <span>Bài trước: Chương 2 – Hệ thống LTI trong miền thời gian</span>
+          </a>
+          <a href="05_Chuong3B_BienDoiFourier_Loc_LayMau.html" class="nav-btn next-btn">
+            <span>Bài tiếp: Chương 3B – Biến đổi Fourier, Bộ lọc &amp; Lấy mẫu</span>
+            <span>→</span>
+          </a>
+        </div>
+        <div class="footer-meta">
+          Tài liệu hiện tại: <span class="file-chip">04_Chuong3A_ChuoiFourier.html</span> • Bộ tài liệu tổng hợp môn Tín hiệu và Hệ thống (Chuẩn Haykin &amp; Van Veen)
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- INLINE JAVASCRIPT: KaTeX, Theme, ScrollSpy, Exercises, Fourier Lab -->
+  <!-- ================================================================== -->
+  <script>
+    (function () {
+      // 1. KaTeX auto-render helper
+      function renderAllMath(rootEl) {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(rootEl || document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      // 2. DOM references (declared upfront to avoid TDZ)
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const progressBar = document.getElementById("reading-progress");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      // Lab elements
+      const waveBtns = Array.from(document.querySelectorAll("[data-wave]"));
+      const fsPlayBtn = document.getElementById("fsPlayBtn");
+      const fsResetBtn = document.getElementById("fsResetBtn");
+      const fsShowHarmonics = document.getElementById("fsShowHarmonics");
+      const fsMSlider = document.getElementById("fsMSlider");
+      const fsMVal = document.getElementById("fsMVal");
+      const fsT0Slider = document.getElementById("fsT0Slider");
+      const fsT0Val = document.getElementById("fsT0Val");
+      const fsDutySlider = document.getElementById("fsDutySlider");
+      const fsDutyVal = document.getElementById("fsDutyVal");
+      const dutyCtrlWrap = document.getElementById("dutyCtrlWrap");
+
+      const fsTimeCanvas = document.getElementById("fsTimeCanvas");
+      const fsMagCanvas = document.getElementById("fsMagCanvas");
+      const fsPhaseCanvas = document.getElementById("fsPhaseCanvas");
+      const fsTimeCtx = fsTimeCanvas ? fsTimeCanvas.getContext("2d") : null;
+      const fsMagCtx = fsMagCanvas ? fsMagCanvas.getContext("2d") : null;
+      const fsPhaseCtx = fsPhaseCanvas ? fsPhaseCanvas.getContext("2d") : null;
+      const fsParsevalText = document.getElementById("fsParsevalText");
+      const fsPowerFill = document.getElementById("fsPowerFill");
+
+      let currentWave = "square";
+      let fsPlaying = false;
+      let fsTimer = null;
+
+      // Period T = 2 (w0 = pi) for clean display on t in [-2, 2]
+      const T_PER = 2.0;
+      const W0 = Math.PI;
+
+      function wrapAngle(rad) {
+        let a = ((rad + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+        if (Math.abs(a + Math.PI) < 1e-6) a = Math.PI;
+        return a;
+      }
+
+      // Compute complex Fourier coefficient X(k) = {re, im} with time-shift t0 applied!
+      function getCoeff(wave, k, duty, t0) {
+        let re0 = 0, im0 = 0;
+        if (wave === "square") {
+          // Periodic pulse of height 1 on [-d*T/2, +d*T/2], duty = 2T1/T
+          if (k === 0) {
+            re0 = duty;
+          } else {
+            re0 = Math.sin(k * Math.PI * duty) / (k * Math.PI);
+          }
+        } else if (wave === "sawtooth") {
+          // Odd sawtooth on (-1, 1): x(t) = t (height -1 to +1)
+          // X(k) = j * (-1)^k / (k * pi) for k != 0
+          if (k === 0) {
+            re0 = 0;
+          } else {
+            const sign = (Math.abs(k) % 2 === 0) ? 1 : -1;
+            im0 = sign / (k * Math.PI);
+          }
+        } else {
+          // Even triangle wave on [-1, 1]: x(t) = 1 - |t| (height 0 to 1)
+          // X(0) = 0.5; X(k) = 2 / (k*pi)^2 for odd k, 0 for even k
+          if (k === 0) {
+            re0 = 0.5;
+          } else if (Math.abs(k) % 2 === 1) {
+            re0 = 2.0 / ((k * Math.PI) * (k * Math.PI));
+          }
+        }
+        // Apply time-shift x(t - t0) => multiply by exp(-j * k * W0 * t0)
+        const rot = -k * W0 * t0;
+        const c = Math.cos(rot), s = Math.sin(rot);
+        return { re: re0 * c - im0 * s, im: re0 * s + im0 * c };
+      }
+
+      function evalIdealWave(wave, t, duty, t0) {
+        // Shift time by t0 and wrap into [-1, 1)
+        let u = (((t - t0) + 1.0) % 2.0 + 2.0) % 2.0 - 1.0;
+        if (wave === "square") {
+          return (Math.abs(u) <= duty) ? 1.0 : 0.0;
+        } else if (wave === "sawtooth") {
+          return u;
+        } else {
+          return 1.0 - Math.abs(u);
+        }
+      }
+
+      function getTotalPower(wave, duty) {
+        if (wave === "square") return duty; // (1/T) * int 1^2 dt = duty
+        if (wave === "sawtooth") return 1.0 / 3.0; // (1/2) * int_{-1}^1 t^2 dt = 1/3
+        return 1.0 / 3.0; // (1/2) * int_{-1}^1 (1-|t|)^2 dt = 1/3
+      }
+
+      function setupCanvas(canvas, ctx, H) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(260, rect.width || 440);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { W, H };
+      }
+
+      function drawFourierLab() {
+        if (!fsTimeCanvas || !fsTimeCtx || !fsMagCanvas || !fsMagCtx || !fsPhaseCanvas || !fsPhaseCtx) return;
+
+        const M = parseInt(fsMSlider.value, 10);
+        const t0 = parseFloat(fsT0Slider.value);
+        const duty = parseFloat(fsDutySlider.value);
+
+        fsMVal.textContent = "M = " + M;
+        fsT0Val.textContent = "t₀ = " + t0.toFixed(2);
+        fsDutyVal.textContent = duty.toFixed(2) + " (" + Math.round(duty * 100) + "%)";
+        if (dutyCtrlWrap) dutyCtrlWrap.style.display = (currentWave === "square") ? "flex" : "none";
+
+        const isDark = htmlEl.getAttribute("data-theme") === "dark";
+        const bgCol = isDark ? "#0f172a" : "#ffffff";
+        const gridCol = isDark ? "#1e293b" : "#e2e8f0";
+        const axisCol = isDark ? "#cbd5e1" : "#334155";
+        const txtCol = isDark ? "#94a3b8" : "#475569";
+
+        // Precompute coefficients for k in [-M, M]
+        const coeffs = {};
+        let cumPower = 0;
+        for (let k = -M; k <= M; k++) {
+          const c = getCoeff(currentWave, k, duty, t0);
+          coeffs[k] = c;
+          cumPower += c.re * c.re + c.im * c.im;
+        }
+        const totalP = getTotalPower(currentWave, duty);
+        const pct = Math.min(100, (cumPower / totalP) * 100);
+
+        // ==================================================================
+        // 1. TIME-DOMAIN CANVAS (Ideal + Synthesized x_M(t) + optional harmonics)
+        // ==================================================================
+        {
+          const { W, H } = setupCanvas(fsTimeCanvas, fsTimeCtx, 240);
+          const pad = { l: 42, r: 20, t: 26, b: 26 };
+          const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+          const xmin = -2.0, xmax = 2.0;
+          const ymin = (currentWave === "sawtooth") ? -1.35 : -0.35;
+          const ymax = 1.35;
+          const sx = x => pad.l + ((x - xmin) / (xmax - xmin)) * pw;
+          const sy = y => pad.t + ((ymax - y) / (ymax - ymin)) * ph;
+          const py0 = sy(0), px0 = sx(0);
+
+          fsTimeCtx.fillStyle = bgCol;
+          fsTimeCtx.fillRect(0, 0, W, H);
+
+          // Grid
+          fsTimeCtx.strokeStyle = gridCol;
+          fsTimeCtx.lineWidth = 1;
+          for (let gx = -2; gx <= 2; gx += 0.5) {
+            fsTimeCtx.beginPath(); fsTimeCtx.moveTo(sx(gx), pad.t); fsTimeCtx.lineTo(sx(gx), H - pad.b); fsTimeCtx.stroke();
+          }
+          for (let gy = -1; gy <= 1; gy += 0.5) {
+            if (gy < ymin) continue;
+            fsTimeCtx.beginPath(); fsTimeCtx.moveTo(pad.l, sy(gy)); fsTimeCtx.lineTo(W - pad.r, sy(gy)); fsTimeCtx.stroke();
+          }
+
+          // Axes
+          fsTimeCtx.strokeStyle = axisCol; fsTimeCtx.fillStyle = axisCol; fsTimeCtx.lineWidth = 1.5;
+          fsTimeCtx.beginPath(); fsTimeCtx.moveTo(pad.l - 4, py0); fsTimeCtx.lineTo(W - pad.r + 8, py0); fsTimeCtx.stroke();
+          fsTimeCtx.beginPath(); fsTimeCtx.moveTo(px0, H - pad.b + 4); fsTimeCtx.lineTo(px0, pad.t - 6); fsTimeCtx.stroke();
+
+          fsTimeCtx.font = "600 11px system-ui, sans-serif"; fsTimeCtx.fillStyle = txtCol; fsTimeCtx.textAlign = "center";
+          [-2, -1, 1, 2].forEach(gx => fsTimeCtx.fillText(String(gx), sx(gx), py0 + 14));
+          fsTimeCtx.textAlign = "right";
+          [-1, 0.5, 1].forEach(gy => { if (gy >= ymin) fsTimeCtx.fillText(String(gy), px0 - 6, sy(gy) + 4); });
+
+          fsTimeCtx.fillStyle = txtCol; fsTimeCtx.font = "700 11px system-ui, sans-serif"; fsTimeCtx.textAlign = "left";
+          fsTimeCtx.fillText("Miền thời gian: Lý tưởng (nét đứt xanh) vs Tổng hợp x_M(t) (xanh lá)", pad.l, 16);
+
+          const Npts = 560;
+          // Ideal waveform (dashed blue)
+          fsTimeCtx.save();
+          fsTimeCtx.strokeStyle = "#2563eb";
+          fsTimeCtx.lineWidth = 1.8;
+          fsTimeCtx.setLineDash([5, 4]);
+          fsTimeCtx.beginPath();
+          for (let i = 0; i <= Npts; i++) {
+            const tv = xmin + (xmax - xmin) * (i / Npts);
+            const yv = evalIdealWave(currentWave, tv, duty, t0);
+            if (i === 0) fsTimeCtx.moveTo(sx(tv), sy(yv));
+            else fsTimeCtx.lineTo(sx(tv), sy(yv));
+          }
+          fsTimeCtx.stroke();
+          fsTimeCtx.restore();
+
+          // Optional individual harmonics k = 1, 2, 3
+          if (fsShowHarmonics && fsShowHarmonics.checked) {
+            const hCols = ["#ea580c", "#8b5cf6", "#ec4899"];
+            for (let k = 1; k <= Math.min(3, M); k++) {
+              const ck = coeffs[k];
+              const mag = Math.hypot(ck.re, ck.im);
+              if (mag < 1e-5) continue;
+              const phs = Math.atan2(ck.im, ck.re);
+              fsTimeCtx.save();
+              fsTimeCtx.strokeStyle = hCols[k - 1];
+              fsTimeCtx.lineWidth = 1.3;
+              fsTimeCtx.globalAlpha = 0.65;
+              fsTimeCtx.beginPath();
+              for (let i = 0; i <= 320; i++) {
+                const tv = xmin + (xmax - xmin) * (i / 320);
+                const yv = 2 * mag * Math.cos(k * W0 * tv + phs);
+                if (i === 0) fsTimeCtx.moveTo(sx(tv), sy(yv));
+                else fsTimeCtx.lineTo(sx(tv), sy(yv));
+              }
+              fsTimeCtx.stroke();
+              fsTimeCtx.restore();
+            }
+          }
+
+          // Synthesized x_M(t) (solid green)
+          fsTimeCtx.beginPath();
+          fsTimeCtx.strokeStyle = "#16a34a";
+          fsTimeCtx.lineWidth = 2.5;
+          for (let i = 0; i <= Npts; i++) {
+            const tv = xmin + (xmax - xmin) * (i / Npts);
+            let sum = coeffs[0].re;
+            for (let k = 1; k <= M; k++) {
+              const ck = coeffs[k];
+              const ang = k * W0 * tv;
+              // 2 * Re(X(k) e^(jk w0 t))
+              sum += 2 * (ck.re * Math.cos(ang) - ck.im * Math.sin(ang));
+            }
+            if (i === 0) fsTimeCtx.moveTo(sx(tv), sy(sum));
+            else fsTimeCtx.lineTo(sx(tv), sy(sum));
+          }
+          fsTimeCtx.stroke();
+        }
+
+        // ==================================================================
+        // 2. MAGNITUDE SPECTRUM |X(k)| (k in [-Kshow, Kshow])
+        // ==================================================================
+        const Kshow = Math.min(12, Math.max(7, M));
+        {
+          const { W, H } = setupCanvas(fsMagCanvas, fsMagCtx, 190);
+          const pad = { l: 38, r: 16, t: 26, b: 24 };
+          const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+          const sx = k => pad.l + ((k + Kshow + 0.6) / (2 * Kshow + 1.2)) * pw;
+          const ymax = (currentWave === "square") ? Math.max(0.55, duty + 0.15) : 0.65;
+          const sy = v => pad.t + ((ymax - v) / (ymax + 0.06)) * ph;
+          const py0 = sy(0);
+
+          fsMagCtx.fillStyle = bgCol;
+          fsMagCtx.fillRect(0, 0, W, H);
+
+          fsMagCtx.strokeStyle = axisCol; fsMagCtx.lineWidth = 1.4;
+          fsMagCtx.beginPath(); fsMagCtx.moveTo(pad.l - 2, py0); fsMagCtx.lineTo(W - pad.r + 4, py0); fsMagCtx.stroke();
+          fsMagCtx.beginPath(); fsMagCtx.moveTo(sx(0), H - pad.b + 2); fsMagCtx.lineTo(sx(0), pad.t - 4); fsMagCtx.stroke();
+
+          fsMagCtx.fillStyle = "#ea580c"; fsMagCtx.font = "700 11px system-ui, sans-serif"; fsMagCtx.textAlign = "left";
+          fsMagCtx.fillText("Phổ biên độ |X(k)| (KHÔNG đổi khi kéo t₀!)", pad.l, 16);
+
+          fsMagCtx.font = "600 10px system-ui, sans-serif"; fsMagCtx.fillStyle = txtCol; fsMagCtx.textAlign = "center";
+          const step = Kshow > 8 ? 2 : 1;
+          for (let k = -Kshow; k <= Kshow; k++) {
+            const c = coeffs[k] || { re: 0, im: 0 };
+            const mag = Math.hypot(c.re, c.im);
+            const px = sx(k), py = sy(mag);
+            fsMagCtx.strokeStyle = "#ea580c";
+            fsMagCtx.lineWidth = 2.2;
+            fsMagCtx.beginPath(); fsMagCtx.moveTo(px, py0); fsMagCtx.lineTo(px, py); fsMagCtx.stroke();
+            fsMagCtx.beginPath(); fsMagCtx.arc(px, py, 3.2, 0, Math.PI * 2);
+            fsMagCtx.fillStyle = "#ea580c"; fsMagCtx.fill();
+            if (k % step === 0) {
+              fsMagCtx.fillStyle = txtCol;
+              fsMagCtx.fillText(String(k), px, py0 + 13);
+            }
+          }
+        }
+
+        // ==================================================================
+        // 3. PHASE SPECTRUM Phi(X(k)) in [-pi, pi]
+        // ==================================================================
+        {
+          const { W, H } = setupCanvas(fsPhaseCanvas, fsPhaseCtx, 190);
+          const pad = { l: 38, r: 16, t: 26, b: 24 };
+          const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+          const sx = k => pad.l + ((k + Kshow + 0.6) / (2 * Kshow + 1.2)) * pw;
+          const sy = v => pad.t + ((3.6 - v) / 7.2) * ph;
+          const py0 = sy(0);
+
+          fsPhaseCtx.fillStyle = bgCol;
+          fsPhaseCtx.fillRect(0, 0, W, H);
+
+          // +-pi dashed lines
+          fsPhaseCtx.save();
+          fsPhaseCtx.strokeStyle = gridCol; fsPhaseCtx.setLineDash([4, 3]);
+          [Math.PI, -Math.PI].forEach(yv => {
+            fsPhaseCtx.beginPath(); fsPhaseCtx.moveTo(pad.l, sy(yv)); fsPhaseCtx.lineTo(W - pad.r, sy(yv)); fsPhaseCtx.stroke();
+          });
+          fsPhaseCtx.restore();
+
+          fsPhaseCtx.strokeStyle = axisCol; fsPhaseCtx.lineWidth = 1.4;
+          fsPhaseCtx.beginPath(); fsPhaseCtx.moveTo(pad.l - 2, py0); fsPhaseCtx.lineTo(W - pad.r + 4, py0); fsPhaseCtx.stroke();
+          fsPhaseCtx.beginPath(); fsPhaseCtx.moveTo(sx(0), H - pad.b + 2); fsPhaseCtx.lineTo(sx(0), pad.t - 4); fsPhaseCtx.stroke();
+
+          fsPhaseCtx.fillStyle = "#16a34a"; fsPhaseCtx.font = "700 11px system-ui, sans-serif"; fsPhaseCtx.textAlign = "left";
+          fsPhaseCtx.fillText("Phổ pha Φ(X(k)) ∈ (-π, π] (Quay khi kéo t₀!)", pad.l, 16);
+
+          fsPhaseCtx.font = "600 10px system-ui, sans-serif"; fsPhaseCtx.fillStyle = txtCol; fsPhaseCtx.textAlign = "right";
+          fsPhaseCtx.fillText("+π", pad.l - 5, sy(Math.PI) + 3);
+          fsPhaseCtx.fillText("-π", pad.l - 5, sy(-Math.PI) + 3);
+
+          const step = Kshow > 8 ? 2 : 1;
+          fsPhaseCtx.textAlign = "center";
+          for (let k = -Kshow; k <= Kshow; k++) {
+            const c = coeffs[k] || { re: 0, im: 0 };
+            const mag = Math.hypot(c.re, c.im);
+            const pha = (mag > 1e-5) ? wrapAngle(Math.atan2(c.im, c.re)) : 0;
+            const px = sx(k), py = sy(pha);
+            fsPhaseCtx.strokeStyle = (mag > 1e-5) ? "#16a34a" : gridCol;
+            fsPhaseCtx.lineWidth = 2.0;
+            fsPhaseCtx.beginPath(); fsPhaseCtx.moveTo(px, py0); fsPhaseCtx.lineTo(px, py); fsPhaseCtx.stroke();
+            fsPhaseCtx.beginPath(); fsPhaseCtx.arc(px, py, 3.0, 0, Math.PI * 2);
+            fsPhaseCtx.fillStyle = (mag > 1e-5) ? "#16a34a" : txtCol; fsPhaseCtx.fill();
+            if (k % step === 0) {
+              fsPhaseCtx.fillStyle = txtCol;
+              fsPhaseCtx.fillText(String(k), px, H - 8);
+            }
+          }
+        }
+
+        // Parseval readout
+        if (fsParsevalText) {
+          fsParsevalText.innerHTML =
+            "<strong>Định lý Parseval (Công suất tích lũy đến bậc $M = " + M + "$):</strong> " +
+            "$\\displaystyle\\sum_{k=-" + M + "}^{" + M + "}|X(k)|^2 = \\mathbf{" + cumPower.toFixed(4) + "}$ / $P_x = " + totalP.toFixed(4) + "$ " +
+            "($\\mathbf{" + pct.toFixed(2) + "\\%}$ tổng công suất).";
+          renderAllMath(fsParsevalText);
+        }
+        if (fsPowerFill) fsPowerFill.style.width = pct.toFixed(1) + "%";
+      }
+
+      // Bind Lab Controls
+      waveBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          waveBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentWave = btn.getAttribute("data-wave");
+          drawFourierLab();
+        });
+      });
+
+      [fsMSlider, fsT0Slider, fsDutySlider, fsShowHarmonics].forEach(el => {
+        if (el) el.addEventListener("input", drawFourierLab);
+      });
+
+      function stopFsAnim() {
+        fsPlaying = false;
+        if (fsTimer) { clearInterval(fsTimer); fsTimer = null; }
+        if (fsPlayBtn) fsPlayBtn.textContent = "▶ Play M: 1→50";
+      }
+
+      if (fsPlayBtn) {
+        fsPlayBtn.addEventListener("click", () => {
+          if (fsPlaying) {
+            stopFsAnim();
+          } else {
+            fsPlaying = true;
+            fsPlayBtn.textContent = "⏸ Pause";
+            let cur = parseInt(fsMSlider.value, 10);
+            if (cur >= 50) cur = 0;
+            fsTimer = setInterval(() => {
+              cur++;
+              if (cur > 50) { stopFsAnim(); return; }
+              fsMSlider.value = cur;
+              drawFourierLab();
+            }, 130);
+          }
+        });
+      }
+
+      if (fsResetBtn) {
+        fsResetBtn.addEventListener("click", () => {
+          stopFsAnim();
+          fsMSlider.value = 7;
+          fsT0Slider.value = 0;
+          fsDutySlider.value = 0.5;
+          if (fsShowHarmonics) fsShowHarmonics.checked = false;
+          drawFourierLab();
+        });
+      }
+
+      // 3. Theme Toggle (synced across files 01-04 via ss_theme)
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        try { localStorage.setItem("ss_theme", theme); } catch (e) {}
+        if (themeBtn) {
+          themeBtn.textContent = theme === "dark" ? "☀️ Light Mode" : "🌓 Dark Mode";
+        }
+        drawFourierLab();
+      }
+      const savedTheme = (function () {
+        try { return localStorage.getItem("ss_theme"); } catch (e) { return null; }
+      })() || "light";
+      applyTheme(savedTheme);
+
+      function toggleTheme() {
+        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      }
+      if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+      if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
+
+      // 4. Mobile Sidebar
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+      }
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener("click", () => {
+          sidebar.classList.toggle("open");
+          overlay.classList.toggle("open");
+        });
+      }
+      if (overlay) overlay.addEventListener("click", closeSidebar);
+      tocLinks.forEach(a => {
+        a.addEventListener("click", () => {
+          if (window.innerWidth <= 1024) closeSidebar();
+        });
+      });
+
+      // 5. ScrollSpy & Reading Progress
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docH > 0) {
+          progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / docH) * 100)) + "%";
+        }
+        let currentId = sections[0] ? sections[0].id : "";
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= 130) {
+            currentId = sections[i].id;
+          }
+        }
+        tocLinks.forEach(link => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+        });
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 6. Exercise Solutions Toggle
+      document.querySelectorAll(".sol-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-target"));
+          if (!target) return;
+          const isOpen = target.classList.toggle("open");
+          btn.textContent = isOpen ? "🙈 Ẩn lời giải" : "👁️ Xem lời giải chi tiết";
+          if (isOpen) renderAllMath(target);
+        });
+      });
+
+      window.addEventListener("resize", drawFourierLab);
+
+      window.addEventListener("load", () => {
+        renderAllMath(document.body);
+        drawFourierLab();
+      });
+    })();
+  </script>
+</body>
+</html>
