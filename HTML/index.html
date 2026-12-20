@@ -1092,6 +1092,98 @@
       transform: translateY(0);
     }
 
+    /* Past Exams Hub */
+    .past-exams-section {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent-indigo);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .past-exams-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .past-exams-head h2 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+    .past-exams-head p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .past-exams-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .exam-sol-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .exam-sol-card:hover {
+      border-color: var(--sig-orig);
+      transform: translateY(-1px);
+    }
+    .exam-sol-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-def-title);
+    }
+    .exam-sol-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .exam-sol-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .exam-sol-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .exam-sol-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .exam-sol-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
     /* Footer */
     .page-footer {
       margin-top: 32px;
@@ -1117,6 +1209,7 @@
       .hero-grid { grid-template-columns: 1fr; }
       .section-list { grid-template-columns: 1fr; }
       .quick-pills { grid-template-columns: repeat(2, 1fr); }
+      .past-exams-grid { grid-template-columns: 1fr; }
       .chap-right-meta { align-items: flex-start; }
       .reader-drawer {
         position: absolute;
@@ -1230,7 +1323,7 @@
     <section class="quick-strip" aria-label="Chuyển nhanh 8 tập tài liệu">
       <div class="quick-strip-label">
         <span>⚡ Chuyển nhanh 8 tập tài liệu</span>
-        <span style="font-weight:500; text-transform:none; letter-spacing:0;">Nhấn để cuộn tới tập tương ứng</span>
+        <a href="#pastExamsSection" style="font-weight:700; text-transform:none; letter-spacing:0; color:var(--accent-indigo);">📝 Nhảy tới 4 Đề thi KTHP có lời giải ↓</a>
       </div>
       <div class="quick-pills" id="quickPills"></div>
     </section>
@@ -1259,6 +1352,90 @@
 
     <!-- 8 Chapter Cards -->
     <section class="chapters-list" id="chaptersList" aria-label="Danh sách các tập tài liệu"></section>
+
+    <!-- Past Exams With Full Solutions -->
+    <section class="past-exams-section" id="pastExamsSection" aria-label="Kho Đề Thi KTHP Có Lời Giải Chi Tiết">
+      <div class="past-exams-head">
+        <div>
+          <h2>📝 Kho Đề Thi KTHP Có Lời Giải Chi Tiết (ELT2035 – UET)</h2>
+          <p>4 đề thi thật đầy đủ lời giải từng bước, đồ thị SVG, hộp cảnh báo bẫy/lỗi in đề, đồng hồ 90 phút &amp; tự chấm điểm.</p>
+        </div>
+        <a class="btn btn-sm" href="08_PhuLuc_BangCongThuc_DangBaiThi.html">📘 Mở Siêu Bảng Công thức</a>
+      </div>
+      <div class="past-exams-grid">
+        <article class="exam-sol-card">
+          <div class="exam-sol-meta">
+            <span>HK2 • 2024–2025 • Đề 1</span>
+            <span>📅 11/06/2025</span>
+          </div>
+          <h3 class="exam-sol-title">Đề thi KTHP – HK2 2024–2025 (Đề số 1)</h3>
+          <p class="exam-sol-desc">Tính $E_x, P_x$ của sóng sin nhân $u[n]$, hệ $e^{x(t)}$, PTVP bậc 2 (cực kép &amp; góc phần tư II) và hệ rời rạc ổn định phi nhân quả ($\frac{1}{2}&lt;|z|&lt;2$).</p>
+          <div class="exam-sol-tags">
+            <span class="exam-sol-tag">3 hình SVG</span>
+            <span class="exam-sol-tag">2 góc nhìn Câu 4d</span>
+            <span class="exam-sol-tag">Kiểm chứng ngược</span>
+          </div>
+          <div class="exam-sol-actions">
+            <a class="btn btn-primary btn-sm" href="DeThi_2024-2025_HK2_De1.html">Mở lời giải chi tiết ↗</a>
+            <a class="btn btn-sm" href="../%C4%90%E1%BB%81%20thi%20KTHP/2024-2025_HK2_DE1.pdf" target="_blank" rel="noopener">📄 PDF gốc</a>
+          </div>
+        </article>
+
+        <article class="exam-sol-card">
+          <div class="exam-sol-meta">
+            <span>HK2 • 2024–2025 • Đề 2</span>
+            <span>📅 11/06/2025</span>
+          </div>
+          <h3 class="exam-sol-title">Đề thi KTHP – HK2 2024–2025 (Đề số 2)</h3>
+          <p class="exam-sol-desc">Vẽ đồ thị 4 bước $x(-2t+1)$, hệ $\sin(x[n+1])$, vẽ đáp ứng biên độ thông thấp $|H(\omega)|$, cực kép $s=-1$ và ghép nối tiếp $S_1 \to S_2$.</p>
+          <div class="exam-sol-tags">
+            <span class="exam-sol-tag">3 hình SVG</span>
+            <span class="exam-sol-tag">Đồ thị |H(ω)|</span>
+            <span class="exam-sol-tag">Kiểm chứng tích chập</span>
+          </div>
+          <div class="exam-sol-actions">
+            <a class="btn btn-primary btn-sm" href="DeThi_2024-2025_HK2_De2.html">Mở lời giải chi tiết ↗</a>
+            <a class="btn btn-sm" href="../%C4%90%E1%BB%81%20thi%20KTHP/2024-2025_HK2_DE2.pdf" target="_blank" rel="noopener">📄 PDF gốc</a>
+          </div>
+        </article>
+
+        <article class="exam-sol-card">
+          <div class="exam-sol-meta">
+            <span>HK1 • 2025–2026 • Đề 1</span>
+            <span>📅 06/01/2026</span>
+          </div>
+          <h3 class="exam-sol-title">Đề thi KTHP – HK1 2025–2026 (Đề số 1)</h3>
+          <p class="exam-sol-desc">Vẽ $x(1-t)[u(t+1)-u(2t-1)]$, hệ $x[2^n]$, hệ liên tục từ $H(s)$ (cảnh báo lỗi in đề 3b) và ghép nối tiếp có bẫy dịch $(1/2)^n u[n-1]$.</p>
+          <div class="exam-sol-tags">
+            <span class="exam-sol-tag">3 hình SVG</span>
+            <span class="exam-sol-tag">Lưu ý lỗi in đề 3b</span>
+            <span class="exam-sol-tag">Cực kép z = 1/2</span>
+          </div>
+          <div class="exam-sol-actions">
+            <a class="btn btn-primary btn-sm" href="DeThi_2025-2026_HK1_De1.html">Mở lời giải chi tiết ↗</a>
+            <a class="btn btn-sm" href="../%C4%90%E1%BB%81%20thi%20KTHP/2025-2026-HK1_De1.pdf" target="_blank" rel="noopener">📄 PDF gốc</a>
+          </div>
+        </article>
+
+        <article class="exam-sol-card">
+          <div class="exam-sol-meta">
+            <span>HK1 • 2025–2026 • Đề 2</span>
+            <span>📅 06/01/2026</span>
+          </div>
+          <h3 class="exam-sol-title">Đề thi KTHP – HK1 2025–2026 (Đề số 2)</h3>
+          <p class="exam-sol-desc">Bẫy cửa sổ lật $u(t+1)-u(2-3t)$ (nhận 3 mức $-1,0,+1$), hệ $x[n]+(x[n-1])^2$, bộ lọc thông dải $|H(\omega)|$ (AM-GM) và ghép song song.</p>
+          <div class="exam-sol-tags">
+            <span class="exam-sol-tag">3 hình SVG</span>
+            <span class="exam-sol-tag">Bẫy u(2−3t)</span>
+            <span class="exam-sol-tag">Đồ thị BPF</span>
+          </div>
+          <div class="exam-sol-actions">
+            <a class="btn btn-primary btn-sm" href="DeThi_2025-2026_HK1_De2.html">Mở lời giải chi tiết ↗</a>
+            <a class="btn btn-sm" href="../%C4%90%E1%BB%81%20thi%20KTHP/2025-2026-HK1_De2.pdf" target="_blank" rel="noopener">📄 PDF gốc</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <footer class="page-footer">
       <div>Tiến độ được lưu tự động trên trình duyệt (<code>localStorage</code>) • Đồng bộ chế độ Sáng/Tối với cả 8 tập.</div>
@@ -2397,6 +2574,7 @@
       initTheme();
       populateReaderSelect();
       refreshAll();
+      renderMath(document.getElementById("pastExamsSection"));
       window.addEventListener("load", () => {
         renderMath(document.body);
       });

@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giải chi tiết Đề 2 – HK2 2024–2025 (ELT2035) | Tín hiệu và Hệ thống</title>
+
+  <!-- KaTeX CDN (Synchronized 0.16.11) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-sidebar: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --sig-orig: #2563eb;
+      --sig-mid: #ea580c;
+      --sig-res: #16a34a;
+      --sig-acc: #dc2626;
+      --accent-indigo: #4f46e5;
+
+      --c-intuition-bg: #eff6ff;
+      --c-intuition-border: #2563eb;
+      --c-intuition-title: #1d4ed8;
+
+      --c-def-bg: #eef2ff;
+      --c-def-border: #4f46e5;
+      --c-def-title: #4338ca;
+
+      --c-ex-bg: #f0fdf4;
+      --c-ex-border: #16a34a;
+      --c-ex-title: #15803d;
+
+      --c-warn-bg: #fef2f2;
+      --c-warn-border: #dc2626;
+      --c-warn-title: #b91c1c;
+
+      --svg-grid-color: #e2e8f0;
+      --svg-axis-color: #334155;
+      --svg-text-color: #334155;
+      --svg-group-bg: #f8fafc;
+      --svg-group-border: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 280px;
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-sidebar: #0f172a;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --c-intuition-bg: rgba(37, 99, 235, 0.14);
+      --c-intuition-border: #60a5fa;
+      --c-intuition-title: #93c5fd;
+
+      --c-def-bg: rgba(79, 70, 229, 0.16);
+      --c-def-border: #818cf8;
+      --c-def-title: #a5b4fc;
+
+      --c-ex-bg: rgba(22, 163, 74, 0.14);
+      --c-ex-border: #4ade80;
+      --c-ex-title: #86efac;
+
+      --c-warn-bg: rgba(220, 38, 38, 0.15);
+      --c-warn-border: #f87171;
+      --c-warn-title: #fca5a5;
+
+      --svg-grid-color: #1e293b;
+      --svg-axis-color: #cbd5e1;
+      --svg-text-color: #e2e8f0;
+      --svg-group-bg: #0f172a;
+      --svg-group-border: #334155;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.68;
+      font-size: 15.5px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      overflow-y: auto;
+      padding: 18px 16px 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .brand-badge {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .sidebar-controls { display: flex; gap: 8px; margin-bottom: 14px; }
+    .ctrl-btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+
+    .toc-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 12px 0 6px 6px;
+    }
+    .toc-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-bottom: 2px;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .toc-link.active {
+      background: var(--c-intuition-bg);
+      color: var(--sig-orig);
+      border-left-color: var(--sig-orig);
+      font-weight: 600;
+    }
+    .toc-link.sub { padding-left: 22px; font-size: 12.2px; }
+
+    .sidebar-mini-links {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-mini-links a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .sidebar-mini-links a:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0; z-index: 45;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 24px 32px 60px;
+      max-width: calc(var(--sidebar-w) + 1060px);
+    }
+
+    .hub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .hub-pill:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+    .hub-pill.active { background: var(--sig-orig); color: #fff; border-color: var(--sig-orig); }
+    .hub-sep { width: 1px; height: 20px; background: var(--border-strong); margin: 0 2px; }
+
+    .exam-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sig-orig);
+      border-radius: var(--radius);
+      padding: 24px 26px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .uet-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-strong);
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .uet-header strong { display: block; font-size: 14.5px; color: var(--text-main); }
+    .uet-meta { font-style: italic; color: var(--text-muted); font-size: 13px; margin-top: 3px; }
+    .exam-hero h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.3; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--c-intuition-bg);
+      color: var(--c-intuition-title);
+      border: 1px solid var(--c-intuition-border);
+    }
+    .badge-green { background: var(--c-ex-bg); color: var(--c-ex-title); border-color: var(--c-ex-border); }
+    .badge-orange { background: rgba(234, 88, 12, 0.12); color: #ea580c; border-color: #ea580c; }
+
+    .practice-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 35;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .timer-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--sig-orig);
+      min-width: 82px;
+      text-align: center;
+    }
+    .timer-display.warning { color: #dc2626; border-color: #dc2626; }
+    .p-btn {
+      padding: 6px 12px;
+      font-size: 12.8px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .p-btn:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+    .p-btn.primary { background: var(--sig-orig); color: #fff; border-color: var(--sig-orig); }
+    .p-btn.primary:hover { filter: brightness(1.06); color: #fff; }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--c-ex-bg);
+      border: 1px solid var(--c-ex-border);
+      color: var(--c-ex-title);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--bg-subtle); font-weight: 700; }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .q-badge {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .q-topic { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .q-points {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--c-def-title);
+      background: var(--c-def-bg);
+      border: 1px solid var(--c-def-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .q-statement {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--text-secondary);
+      border-radius: 0 10px 10px 0;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+    }
+    .q-statement p:first-child { margin-top: 0; }
+    .q-statement p:last-child { margin-bottom: 0; }
+
+    .sol-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--sig-orig);
+      background: var(--c-intuition-bg);
+      color: var(--c-intuition-title);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: all 0.15s ease;
+    }
+    .sol-toggle-btn:hover { background: var(--sig-orig); color: #fff; }
+
+    .solution-box { display: none; padding-top: 4px; }
+    .solution-box.open { display: block; }
+
+    .step-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--sig-orig);
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--sig-orig);
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-left: 4px solid;
+      break-inside: avoid;
+    }
+    .callout-title { font-weight: 700; font-size: 13.8px; margin-bottom: 5px; }
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+    .callout-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-border); }
+    .callout-intuition .callout-title { color: var(--c-intuition-title); }
+    .callout-def { background: var(--c-def-bg); border-color: var(--c-def-border); }
+    .callout-def .callout-title { color: var(--c-def-title); }
+    .callout-ex { background: var(--c-ex-bg); border-color: var(--c-ex-border); }
+    .callout-ex .callout-title { color: var(--c-ex-title); }
+    .callout-warn { background: var(--c-warn-bg); border-color: var(--c-warn-border); }
+    .callout-warn .callout-title { color: var(--c-warn-title); }
+
+    .answer-box {
+      background: var(--c-ex-bg);
+      border: 1.5px solid var(--c-ex-border);
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin: 12px 0;
+      break-inside: avoid;
+    }
+    .answer-box strong.ans-label { color: var(--c-ex-title); }
+
+    .fig-wrap {
+      margin: 16px 0;
+      padding: 14px;
+      background: var(--svg-group-bg);
+      border: 1px solid var(--svg-group-border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+    .fig-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .fig-caption { font-size: 12.8px; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+
+    .barem-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .barem-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .self-score-input {
+      width: 68px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+    .bottom-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .nav-card {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .nav-card:hover { border-color: var(--sig-orig); color: var(--sig-orig); }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.2s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-bar { display: flex; }
+      .main { margin-left: 0; padding: 16px 14px 48px; }
+      .uet-header { grid-template-columns: 1fr; }
+      .practice-bar { position: static; }
+    }
+
+    @media print {
+      .sidebar, .mobile-bar, .hub-nav, .practice-bar, .sol-toggle-btn, .bottom-nav, .barem-row label { display: none !important; }
+      .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .solution-box { display: block !important; }
+      .question-card, .exam-hero { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: auto; }
+      .callout, .fig-wrap, .answer-box { break-inside: avoid; }
+      body { background: #fff !important; color: #000 !important; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <button class="ctrl-btn" style="flex:0 0 auto;" id="mobileMenuBtn" type="button">☰ Mục lục</button>
+    <strong style="font-size:13.5px;">Đề 2 – HK2 2024–2025</strong>
+    <button class="ctrl-btn" style="flex:0 0 auto;" id="themeBtnMobile" type="button">🌓</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">Đ2</div>
+        <div>
+          <div class="brand-title">HK2 2024–2025 • Đề 2</div>
+          <div class="brand-sub">ELT2035 • 11/06/2025</div>
+        </div>
+      </div>
+
+      <div class="sidebar-controls">
+        <button class="ctrl-btn" id="themeBtn" type="button">🌓 Giao diện</button>
+        <button class="ctrl-btn" id="printBtn" type="button">🖨️ In PDF</button>
+      </div>
+
+      <div class="toc-group-label">Điều hướng nhanh</div>
+      <a class="toc-link active" href="#tong-quan">📋 Đề bài &amp; Cấu trúc</a>
+      <a class="toc-link" href="#cau-1">Câu 1: Vẽ x(−2t + 1)</a>
+      <a class="toc-link" href="#cau-2">Câu 2: 4 Đặc trưng y[n]=sin(x[n+1])</a>
+      <a class="toc-link" href="#cau-3">Câu 3: Hệ liên tục từ h(t)</a>
+      <a class="toc-link sub" href="#cau-3a">3a. Hàm truyền H(s)</a>
+      <a class="toc-link sub" href="#cau-3b">3b. Vẽ đáp ứng biên độ |H(ω)|</a>
+      <a class="toc-link sub" href="#cau-3c">3c. Đầu vào t·e⁻ᵗu(t)</a>
+      <a class="toc-link sub" href="#cau-3d">3d. Đầu vào sin(3t) − 1</a>
+      <a class="toc-link" href="#cau-4">Câu 4: Ghép nối tiếp S₁ → S₂</a>
+      <a class="toc-link sub" href="#cau-4a">4a. Hàm truyền H(z)</a>
+      <a class="toc-link sub" href="#cau-4b">4b. Ổn định BIBO</a>
+      <a class="toc-link sub" href="#cau-4c">4c. h[n] &amp; H(eʲω)</a>
+      <a class="toc-link sub" href="#cau-4d">4d. x[n] = (1/2)²ⁿu[n]</a>
+
+      <div class="sidebar-mini-links">
+        <a href="index.html">🏠 Về Dashboard chính</a>
+        <a href="08_PhuLuc_BangCongThuc_DangBaiThi.html">📘 Siêu bảng công thức (08)</a>
+        <a href="../%C4%90%E1%BB%81%20thi%20KTHP/2024-2025_HK2_DE2.pdf" target="_blank" rel="noopener">📄 Mở file PDF đề gốc ↗</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Top Exam Hub -->
+      <nav class="hub-nav" aria-label="Điều hướng bộ 4 đề thi">
+        <a class="hub-pill" href="index.html">🏠 Dashboard</a>
+        <a class="hub-pill" href="08_PhuLuc_BangCongThuc_DangBaiThi.html">📘 Bảng công thức</a>
+        <span class="hub-sep"></span>
+        <a class="hub-pill" href="DeThi_2024-2025_HK2_De1.html">HK2 24–25 • Đề 1</a>
+        <a class="hub-pill active" href="DeThi_2024-2025_HK2_De2.html">HK2 24–25 • Đề 2</a>
+        <a class="hub-pill" href="DeThi_2025-2026_HK1_De1.html">HK1 25–26 • Đề 1</a>
+        <a class="hub-pill" href="DeThi_2025-2026_HK1_De2.html">HK1 25–26 • Đề 2</a>
+        <span class="hub-sep"></span>
+        <a class="hub-pill" href="../%C4%90%E1%BB%81%20thi%20KTHP/2024-2025_HK2_DE2.pdf" target="_blank" rel="noopener">📄 PDF gốc ↗</a>
+      </nav>
+
+      <!-- Hero Header -->
+      <section class="exam-hero" id="tong-quan">
+        <div class="uet-header">
+          <div>
+            <strong>ĐẠI HỌC QUỐC GIA HÀ NỘI</strong>
+            <strong>Trường Đại học Công Nghệ</strong>
+            <div class="uet-meta">Ngày thi: 11/06/2025</div>
+          </div>
+          <div>
+            <strong>Đề thi cuối học kỳ II, 2024–2025</strong>
+            <strong>Môn Tín hiệu hệ thống (ELT2035)</strong>
+            <div class="uet-meta">Thời gian: 90 phút • Không sử dụng tài liệu</div>
+          </div>
+        </div>
+
+        <div class="hero-badges">
+          <span class="badge">Đề số 2</span>
+          <span class="badge badge-green">Lời giải chuẩn giảng viên + 3 Hình SVG</span>
+          <span class="badge badge-orange">Có đồ thị 4 bước &amp; |H(ω)|</span>
+        </div>
+        <h1>Lời giải chi tiết Đề thi KTHP – HK2 2024–2025 (Đề 2)</h1>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Câu</th>
+              <th>Chủ đề trọng tâm</th>
+              <th>Công cụ giải chính</th>
+              <th>Bẫy / Điểm dễ mất điểm</th>
+              <th>Barem tham khảo*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Câu 1</strong></td>
+              <td>Vẽ $y(t) = x(-2t+1)$ từ $x(t) = e^{-2t}[u(t)-u(t-3)]$</td>
+              <td>Dịch $\to$ Lật $\to$ Nén (hoặc giải bất đẳng thức)</td>
+              <td>Nhầm thứ tự dịch và co giãn khi hệ số $a=-2&lt;0$</td>
+              <td>1.50 điểm</td>
+            </tr>
+            <tr>
+              <td><strong>Câu 2</strong></td>
+              <td>Khảo sát 4 tính chất hệ $y[n] = \sin(x[n+1])$</td>
+              <td>Định nghĩa 2 nhánh &amp; phản ví dụ</td>
+              <td>Chọn sai phản ví dụ tuyến tính hoặc nhầm tính bất biến</td>
+              <td>2.00 điểm</td>
+            </tr>
+            <tr>
+              <td><strong>Câu 3</strong></td>
+              <td>Hệ liên tục từ $h(t) = e^{-2t}u(t)+e^{-3t}u(t)$</td>
+              <td>Laplace, vẽ $|H(\omega)|$, cực kép $s=-1$, $H(j\omega)$</td>
+              <td>Quên thành phần DC ($-1$ nhân $H(0)=\frac{5}{6}$) ở ý d</td>
+              <td>3.25 điểm</td>
+            </tr>
+            <tr>
+              <td><strong>Câu 4</strong></td>
+              <td>Ghép nối tiếp $S_1 \to S_2$ rời rạc nhân quả</td>
+              <td>$H(z)=H_1(z)H_2(z)$, phân thức tối giản</td>
+              <td>Quên biến đổi $\left(\frac{1}{2}\right)^{2n} = \left(\frac{1}{4}\right)^n$ ở ý d</td>
+              <td>3.25 điểm</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px; color:var(--text-muted); margin:6px 0 0;"><em>*Đề gốc PDF không ghi điểm từng câu; barem 10.00 điểm trên là phân bổ tham khảo chuẩn học phần ELT2035 để bạn tự chấm khi luyện đề.</em></p>
+      </section>
+
+      <!-- Interactive Timer & Toggle Bar -->
+      <div class="practice-bar" aria-label="Thanh công cụ luyện đề">
+        <div class="timer-group">
+          <span class="timer-display" id="timerDisplay">90:00</span>
+          <button type="button" class="p-btn primary" id="timerStartBtn">▶ Bắt đầu</button>
+          <button type="button" class="p-btn" id="timerPauseBtn">⏸ Tạm dừng</button>
+          <button type="button" class="p-btn" id="timerResetBtn">↺ Đặt lại</button>
+        </div>
+        <div class="timer-group">
+          <button type="button" class="p-btn" id="toggleAllSolBtn">🙈 Ẩn tất cả lời giải (Tự làm đề)</button>
+          <span class="score-pill">Điểm tự chấm: <span id="totalScoreDisplay">0.00</span> / 10.00</span>
+        </div>
+      </div>
+
+      <!-- CÂU 1 -->
+      <article class="question-card" id="cau-1">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-badge">Câu 1</span>
+            <span class="q-topic">Chương 1 • Phép biến đổi thời gian (Dịch – Lật – Nén)</span>
+          </div>
+          <span class="q-points">Barem tham khảo: 1.50 điểm</span>
+        </div>
+
+        <div class="q-statement">
+          <p><strong>Đề bài:</strong> Cho tín hiệu $x(t) = e^{-2t}[u(t) - u(t-3)]$. Vẽ đồ thị tín hiệu $y(t) = x(-2t + 1)$.</p>
+        </div>
+
+        <button type="button" class="sol-toggle-btn" data-target="sol-1">🙈 Ẩn lời giải Câu 1</button>
+        <div class="solution-box open" id="sol-1">
+          <div class="callout callout-intuition">
+            <div class="callout-title">💡 Quy tắc vàng tránh nhầm dấu</div>
+            <p>Với biểu thức $x(at + b)$, luôn thực hiện đúng thứ tự: <strong>(1) Dịch thời gian</strong> $x(t+b) \to$ <strong>(2) Lật qua trục tung</strong> (nếu $a&lt;0$) $\to$ <strong>(3) Co/giãn theo hệ số $|a|$</strong>. Sau đó luôn kiểm tra lại bằng cách giải bất đẳng thức miền xác định!</p>
+          </div>
+
+          <div class="step-heading">Bước 1: Xác định tín hiệu gốc $x(t)$</div>
+          <p>Cửa sổ $u(t) - u(t-3) = 1$ khi $0 \le t &lt; 3$ và bằng $0$ ở ngoài. Do đó:</p>
+          $$x(t) = \begin{cases} e^{-2t}, &amp; 0 \le t &lt; 3 \\ 0, &amp; \text{ngược lại.} \end{cases}$$
+          <p>Các điểm mốc: $x(0) = 1$, $x(1) = e^{-2} \approx 0.1353$, $x(3^-) = e^{-6} \approx 0.0025$.</p>
+
+          <div class="step-heading">Bước 2: Chuỗi 3 phép biến đổi $x(t) \to x(-2t + 1)$</div>
+          <ol>
+            <li><strong>Dịch trái $1$ đơn vị:</strong> $x_1(t) = x(t + 1)$. Miền xác định dịch từ $[0, 3)$ sang $[-1, 2)$.</li>
+            <li><strong>Lật qua trục tung ($t \to -t$):</strong> $x_2(t) = x_1(-t) = x(-t + 1)$. Miền xác định lật từ $[-1, 2)$ sang $(-2, 1]$.</li>
+            <li><strong>Nén thời gian $2$ lần ($t \to 2t$):</strong> $y(t) = x_2(2t) = x(-2t + 1)$. Mọi hoành độ chia cho $2$, miền xác định trở thành $\mathbf{(-1,\; 0.5]}$.</li>
+          </ol>
+
+          <div class="step-heading">Bước 3: Biểu thức giải tích &amp; kiểm chứng điểm mốc</div>
+          <p>Giải bất đẳng thức $0 \le -2t + 1 &lt; 3 \iff -1 \le -2t &lt; 2 \iff -1 &lt; t \le \dfrac{1}{2}$. Thay $\tau = -2t+1$ vào $e^{-2\tau}$:</p>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Biểu thức đồ thị $y(t)$:</strong>
+            $$y(t) = \begin{cases} e^{-2(-2t+1)} = \mathbf{e^{4t - 2}}, &amp; -1 &lt; t \le 0.5 \\ 0, &amp; \text{ngược lại.} \end{cases}$$
+            <p style="margin:6px 0 0; font-size:13.5px;">Các điểm mốc kiểm chứng: $y(-1^+) = e^{-6} \approx 0.0025$; &nbsp; $y(0) = e^{-2} \approx 0.1353$; &nbsp; $y(0.5) = e^{0} = 1$ (đồ thị tăng hàm mũ hướng về $t=0.5$).</p>
+          </div>
+
+          <div class="fig-wrap">
+            <svg viewBox="0 0 740 310" width="720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4 bước biến đổi đồ thị x(t) sang x(-2t+1)">
+              <defs>
+                <marker id="arr-e2q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-axis-color)"/>
+                </marker>
+              </defs>
+              <!-- Panel 1: x(t) on [0, 3) -->
+              <g transform="translate(20, 15)">
+                <rect x="0" y="0" width="335" height="130" rx="8" fill="var(--bg-card)" stroke="var(--border)"/>
+                <text x="12" y="18" font-size="11.5" font-weight="700" fill="#2563eb">(1) x(t) = e⁻²ᵗ [u(t)−u(t−3)]</text>
+                <!-- x scale: t=0 at 140, 1 unit = 45px; y=0 at 108, y=1 at 36 (72px height) -->
+                <line x1="25" y1="108" x2="315" y2="108" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <line x1="140" y1="118" x2="140" y2="24" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <text x="318" y="112" font-size="10.5" fill="var(--svg-text-color)">t</text>
+                <text x="134" y="40" text-anchor="end" font-size="10" fill="var(--svg-text-color)">1</text>
+                <!-- curve t from 0 to 3 -->
+                <path d="M 140 108 L 140 36 Q 158 76, 185 98.3 Q 212 106.7, 275 107.8 L 275 108" fill="#2563eb" fill-opacity="0.16" stroke="none"/>
+                <path d="M 140 36 Q 158 76, 185 98.3 Q 212 106.7, 275 107.8" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+                <circle cx="140" cy="36" r="3.2" fill="#2563eb"/>
+                <circle cx="185" cy="98.3" r="2.8" fill="#2563eb"/>
+                <line x1="275" y1="104" x2="275" y2="112" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="140" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">0</text>
+                <text x="185" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">1</text>
+                <text x="275" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">3</text>
+                <text x="187" y="88" font-size="9.5" fill="#2563eb">e⁻²</text>
+                <text x="275" y="96" text-anchor="middle" font-size="9.5" fill="#2563eb">e⁻⁶</text>
+              </g>
+
+              <!-- Panel 2: x(t+1) on [-1, 2) -->
+              <g transform="translate(385, 15)">
+                <rect x="0" y="0" width="335" height="130" rx="8" fill="var(--bg-card)" stroke="var(--border)"/>
+                <text x="12" y="18" font-size="11.5" font-weight="700" fill="#ea580c">(2) Dịch trái 1: x₁(t) = x(t+1)</text>
+                <line x1="25" y1="108" x2="315" y2="108" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <line x1="140" y1="118" x2="140" y2="24" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <text x="318" y="112" font-size="10.5" fill="var(--svg-text-color)">t</text>
+                <!-- t=-1 at 95, t=0 at 140, t=2 at 230 -->
+                <path d="M 95 108 L 95 36 Q 113 76, 140 98.3 Q 167 106.7, 230 107.8 L 230 108" fill="#ea580c" fill-opacity="0.16" stroke="none"/>
+                <path d="M 95 36 Q 113 76, 140 98.3 Q 167 106.7, 230 107.8" fill="none" stroke="#ea580c" stroke-width="2.4"/>
+                <circle cx="95" cy="36" r="3.2" fill="#ea580c"/>
+                <circle cx="140" cy="98.3" r="2.8" fill="#ea580c"/>
+                <text x="95" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">−1</text>
+                <text x="140" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">0</text>
+                <text x="230" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">2</text>
+                <text x="89" y="40" text-anchor="end" font-size="10" fill="#ea580c">1</text>
+                <text x="148" y="90" font-size="9.5" fill="#ea580c">e⁻²</text>
+              </g>
+
+              <!-- Panel 3: x(-t+1) on (-2, 1] -->
+              <g transform="translate(20, 165)">
+                <rect x="0" y="0" width="335" height="130" rx="8" fill="var(--bg-card)" stroke="var(--border)"/>
+                <text x="12" y="18" font-size="11.5" font-weight="700" fill="#ea580c">(3) Lật qua t=0: x₂(t) = x(−t+1)</text>
+                <line x1="25" y1="108" x2="315" y2="108" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <line x1="140" y1="118" x2="140" y2="24" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <text x="318" y="112" font-size="10.5" fill="var(--svg-text-color)">t</text>
+                <!-- t=-2 at 50, t=0 at 140, t=1 at 185 -->
+                <path d="M 50 108 L 50 107.8 Q 113 106.7, 140 98.3 Q 167 76, 185 36 L 185 108" fill="#ea580c" fill-opacity="0.16" stroke="none"/>
+                <path d="M 50 107.8 Q 113 106.7, 140 98.3 Q 167 76, 185 36" fill="none" stroke="#ea580c" stroke-width="2.4"/>
+                <circle cx="185" cy="36" r="3.2" fill="#ea580c"/>
+                <circle cx="140" cy="98.3" r="2.8" fill="#ea580c"/>
+                <text x="50" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">−2</text>
+                <text x="140" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">0</text>
+                <text x="185" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">1</text>
+                <text x="191" y="40" font-size="10" fill="#ea580c">1</text>
+                <text x="132" y="90" text-anchor="end" font-size="9.5" fill="#ea580c">e⁻²</text>
+              </g>
+
+              <!-- Panel 4: FINAL y(t) = x(-2t+1) on (-1, 0.5] -->
+              <g transform="translate(385, 165)">
+                <rect x="0" y="0" width="335" height="130" rx="8" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.6"/>
+                <text x="12" y="18" font-size="11.5" font-weight="700" fill="#16a34a">(4) Nén 2 lần: y(t) = x(−2t+1) = e⁴ᵗ⁻²</text>
+                <line x1="25" y1="108" x2="315" y2="108" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <line x1="175" y1="118" x2="175" y2="24" stroke="var(--svg-axis-color)" stroke-width="1.3" marker-end="url(#arr-e2q1)"/>
+                <text x="318" y="112" font-size="10.5" fill="var(--svg-text-color)">t</text>
+                <!-- Zoomed x scale: t=0 at 175, 1 unit = 90px => t=-1 at 85, t=0.5 at 220 -->
+                <path d="M 85 108 L 85 107.8 Q 148 106.7, 175 98.3 Q 202 76, 220 36 L 220 108" fill="#16a34a" fill-opacity="0.20" stroke="none"/>
+                <path d="M 85 107.8 Q 148 106.7, 175 98.3 Q 202 76, 220 36" fill="none" stroke="#16a34a" stroke-width="2.6"/>
+                <line x1="220" y1="36" x2="220" y2="108" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,3"/>
+                <circle cx="220" cy="36" r="3.6" fill="#16a34a"/>
+                <circle cx="175" cy="98.3" r="3.2" fill="#16a34a"/>
+                <circle cx="85" cy="107.8" r="2.8" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.6"/>
+                <text x="85" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">−1</text>
+                <text x="175" y="122" text-anchor="middle" font-size="10" fill="var(--svg-text-color)">0</text>
+                <text x="220" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">0.5</text>
+                <text x="227" y="40" font-size="10" font-weight="700" fill="#16a34a">1</text>
+                <text x="167" y="90" text-anchor="end" font-size="9.5" font-weight="700" fill="#16a34a">e⁻² ≈ 0.135</text>
+                <text x="85" y="96" text-anchor="middle" font-size="9.5" fill="#16a34a">e⁻⁶</text>
+              </g>
+            </svg>
+            <div class="fig-caption">Hình 2.1: Quá trình 3 bước biến đổi đồ thị $x(t) \to x(t+1) \to x(-t+1) \to y(t) = x(-2t+1)$ (khung 4 được phóng ngang 2× để thấy rõ mốc $-1, 0, 0.5$).</div>
+          </div>
+
+          <div class="barem-row">
+            <span><strong>Barem tham khảo Câu 1 (1.50đ):</strong> $x(t)$ đúng (0.25đ) • Miền $(-1, 0.5]$ &amp; biểu thức $e^{4t-2}$ (0.50đ) • Đồ thị + mốc $1, e^{-2}, e^{-6}$ (0.75đ)</span>
+            <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="1.5" min="0" max="1.5" step="0.25" value="0" /> / 1.50</label>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 2 -->
+      <article class="question-card" id="cau-2">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-badge">Câu 2</span>
+            <span class="q-topic">Chương 1 • Khảo sát tính chất hệ thống rời rạc</span>
+          </div>
+          <span class="q-points">Barem tham khảo: 2.00 điểm</span>
+        </div>
+
+        <div class="q-statement">
+          <p><strong>Đề bài:</strong> Khảo sát các đặc trưng: tính nhân quả, tuyến tính, bất biến theo thời gian, và ổn định của một hệ thống rời rạc được diễn tả bởi quan hệ vào–ra sau đây:</p>
+          $$y[n] = \sin(x[n+1]).$$
+        </div>
+
+        <button type="button" class="sol-toggle-btn" data-target="sol-2">🙈 Ẩn lời giải Câu 2</button>
+        <div class="solution-box open" id="sol-2">
+          <div class="step-heading">1. Tính nhân quả (Causality)</div>
+          <p>Tại thời điểm $n$ (ví dụ $n = 0$), đầu ra $y[0] = \sin(x[1])$ phụ thuộc vào giá trị đầu vào ở thời điểm tương lai $n + 1 = 1 &gt; 0$.</p>
+          <p><strong>Kết luận:</strong> Hệ thống <strong>KHÔNG nhân quả</strong>.</p>
+
+          <div class="step-heading">2. Tính tuyến tính (Linearity)</div>
+          <p>Vì hệ vẫn thỏa $\mathcal{T}\{0\} = \sin(0) = 0$, ta không dùng được phép thử đầu vào không mà phải kiểm tra <strong>tính đồng nhất</strong> $\mathcal{T}\{a x[n]\} = a \mathcal{T}\{x[n]\}$ bằng phản ví dụ:</p>
+          <ul>
+            <li>Chọn $x[n] \equiv \dfrac{\pi}{2}$ và $a = 2$:</li>
+            <li>$\mathcal{T}\{2x[n]\} = \sin\!\left(2\cdot\frac{\pi}{2}\right) = \sin(\pi) = 0$.</li>
+            <li>$2\mathcal{T}\{x[n]\} = 2\sin\!\left(\frac{\pi}{2}\right) = 2\cdot 1 = 2$.</li>
+          </ul>
+          <p>Vì $0 \ne 2$, hệ vi phạm tính đồng nhất.</p>
+          <p><strong>Kết luận:</strong> Hệ thống <strong>KHÔNG tuyến tính (phi tuyến)</strong>.</p>
+
+          <div class="step-heading">3. Tính bất biến theo thời gian (Time-Invariance)</div>
+          <p>Xét độ dịch nguyên bất kỳ $n_0 \in \mathbb{Z}$:</p>
+          <ul>
+            <li><strong>Nhánh 1 (Qua hệ trước, dịch sau):</strong> $y_1[n] = y[n - n_0] = \sin(x[(n - n_0) + 1]) = \sin(x[n - n_0 + 1])$.</li>
+            <li><strong>Nhánh 2 (Dịch trước, qua hệ sau):</strong> Đặt $x_2[n] = x[n - n_0]$, khi đó $y_2[n] = \sin(x_2[n + 1]) = \sin(x[n + 1 - n_0])$.</li>
+          </ul>
+          <p>Vì $y_1[n] = y_2[n]$ với mọi $n, n_0 \in \mathbb{Z}$.</p>
+          <p><strong>Kết luận:</strong> Hệ thống <strong>CÓ bất biến theo thời gian</strong>.</p>
+
+          <div class="step-heading">4. Tính ổn định BIBO (Stability)</div>
+          <p>Với mọi đầu vào thực bị chặn $|x[n]| \le M_x &lt; \infty$, ta luôn có:</p>
+          $$|y[n]| = |\sin(x[n+1])| \le 1 = M_y &lt; +\infty \quad \forall n \in \mathbb{Z}.$$
+          <p><strong>Kết luận:</strong> Hệ thống <strong>CÓ ổn định BIBO</strong>.</p>
+
+          <table>
+            <thead>
+              <tr><th>Tính chất</th><th>Kết quả</th><th>Lý do cốt lõi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nhân quả</td><td><strong>KHÔNG</strong></td><td>Phụ thuộc mẫu tương lai $x[n+1]$</td></tr>
+              <tr><td>Tuyến tính</td><td><strong>KHÔNG</strong></td><td>$\sin(\pi)=0 \ne 2\sin(\pi/2)=2$</td></tr>
+              <tr><td>Bất biến thời gian</td><td><strong>CÓ</strong></td><td>$y_1[n] = y_2[n] = \sin(x[n - n_0 + 1])$</td></tr>
+              <tr><td>Ổn định BIBO</td><td><strong>CÓ</strong></td><td>$|\sin(\cdot)| \le 1 &lt; \infty$</td></tr>
+            </tbody>
+          </table>
+
+          <div class="barem-row">
+            <span><strong>Barem tham khảo Câu 2 (2.00đ):</strong> Mỗi tính chất 0.50đ</span>
+            <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="2.0" min="0" max="2.0" step="0.25" value="0" /> / 2.00</label>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 3 -->
+      <article class="question-card" id="cau-3">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-badge">Câu 3</span>
+            <span class="q-topic">Chương 3B &amp; 4 • Hệ LTI liên tục, Vẽ |H(ω)| &amp; Cực kép</span>
+          </div>
+          <span class="q-points">Barem tham khảo: 3.25 điểm</span>
+        </div>
+
+        <div class="q-statement">
+          <p><strong>Đề bài:</strong> Xét một hệ thống tuyến tính bất biến liên tục có đáp ứng xung:</p>
+          $$h(t) = e^{-2t}u(t) + e^{-3t}u(t)$$
+          <p><strong>(a)</strong> Xác định hàm truyền $H(s)$ của hệ thống.<br>
+          <strong>(b)</strong> Vẽ đáp ứng biên độ của hệ thống $|H(\omega)|$.<br>
+          <strong>(c)</strong> Xác định đáp ứng của hệ thống với tín hiệu vào $x(t) = t e^{-t}u(t)$.<br>
+          <strong>(d)</strong> Xác định đáp ứng của hệ thống với tín hiệu vào $x(t) = \sin(3t) - 1$.</p>
+        </div>
+
+        <button type="button" class="sol-toggle-btn" data-target="sol-3">🙈 Ẩn lời giải Câu 3</button>
+        <div class="solution-box open" id="sol-3">
+          <div class="step-heading" id="cau-3a">(a) Hàm truyền $H(s)$ và miền hội tụ ROC</div>
+          <p>Áp dụng cặp biến đổi Laplace $e^{-at}u(t) \leftrightarrow \dfrac{1}{s+a}$ với $\text{ROC}: \text{Re}(s) &gt; -a$:</p>
+          $$H(s) = \frac{1}{s+2} + \frac{1}{s+3} = \frac{(s+3) + (s+2)}{(s+2)(s+3)} = \frac{2s + 5}{(s+2)(s+3)}.$$
+          <p>Miền hội tụ giao: $\text{ROC}_H = \{\text{Re}(s) &gt; -2\} \cap \{\text{Re}(s) &gt; -3\} = \mathbf{\text{Re}(s) &gt; -2}$.</p>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Kết luận 3a:</strong> $\displaystyle \mathbf{H(s) = \frac{2s+5}{(s+2)(s+3)}, \quad \text{ROC}: \text{Re}(s) &gt; -2}$ (hệ nhân quả &amp; ổn định BIBO vì chứa trục ảo $s=j\omega$).
+          </div>
+
+          <div class="step-heading" id="cau-3b">(b) Vẽ đáp ứng biên độ $|H(\omega)|$</div>
+          <p>Do ROC chứa trục ảo $s = j\omega$, đáp ứng tần số tồn tại và bằng:</p>
+          $$H(j\omega) = \frac{5 + j2\omega}{(2 + j\omega)(3 + j\omega)} \implies \mathbf{|H(\omega)| = \frac{\sqrt{25 + 4\omega^2}}{\sqrt{(4 + \omega^2)(9 + \omega^2)}}}.$$
+          <p>Khảo sát dáng điệu để vẽ chính xác:</p>
+          <ul>
+            <li><strong>Tính chẵn:</strong> $|H(-\omega)| = |H(\omega)|$ (đồ thị đối xứng qua trục tung).</li>
+            <li><strong>Cực đại tại $\omega = 0$:</strong> $|H(0)| = \dfrac{5}{6} \approx 0.8333$.</li>
+            <li><strong>Tiệm cận ngang:</strong> Khi $|\omega| \to \infty$, $|H(\omega)| \sim \dfrac{2}{|\omega|} \to 0$ (giảm đơn điệu — đây là <strong>bộ lọc thông thấp LPF</strong>).</li>
+          </ul>
+          <table>
+            <thead>
+              <tr><th>$\omega$ (rad/s)</th><th>$0$</th><th>$\pm 1$</th><th>$\pm 2$</th><th>$\pm 3$</th><th>$\pm 5$</th><th>$\pm 10$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$|H(\omega)|$</td><td><strong>0.833</strong> ($5/6$)</td><td>0.762</td><td>0.628</td><td>0.511</td><td>0.356</td><td>0.194</td></tr>
+            </tbody>
+          </table>
+
+          <div class="fig-wrap">
+            <svg viewBox="0 0 640 240" width="620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị đáp ứng biên độ |H(omega)| của Câu 3b">
+              <defs>
+                <marker id="arr-e2q3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-axis-color)"/>
+                </marker>
+              </defs>
+              <!-- Grid: x = 320 + 26*omega (omega in [-10,10]); y = 198 - 180*|H| -->
+              <g stroke="var(--svg-grid-color)" stroke-width="1">
+                <line x1="50" y1="48" x2="590" y2="48"/>
+                <line x1="50" y1="108" x2="590" y2="108"/>
+                <line x1="50" y1="153" x2="590" y2="153"/>
+                <line x1="190" y1="24" x2="190" y2="198"/>
+                <line x1="450" y1="24" x2="450" y2="198"/>
+              </g>
+              <!-- Axes -->
+              <line x1="40" y1="198" x2="605" y2="198" stroke="var(--svg-axis-color)" stroke-width="1.5" marker-end="url(#arr-e2q3)"/>
+              <line x1="320" y1="210" x2="320" y2="18" stroke="var(--svg-axis-color)" stroke-width="1.5" marker-end="url(#arr-e2q3)"/>
+              <text x="610" y="202" font-size="12" font-weight="700" fill="var(--svg-text-color)">ω</text>
+              <text x="330" y="24" font-size="12" font-weight="700" fill="var(--svg-text-color)">|H(ω)|</text>
+              <!-- Y ticks -->
+              <text x="312" y="52" text-anchor="end" font-size="10" font-weight="700" fill="#2563eb">5/6</text>
+              <text x="312" y="112" text-anchor="end" font-size="10" fill="var(--svg-text-color)">0.5</text>
+              <text x="312" y="157" text-anchor="end" font-size="10" fill="var(--svg-text-color)">0.25</text>
+              <!-- Area & Curve using exact computed points -->
+              <path d="M 60 198 L 60 163.1 L 190 133.9 L 242 106.1 L 268 85.0 L 294 60.9 L 320 48.0 L 346 60.9 L 372 85.0 L 398 106.1 L 450 133.9 L 580 163.1 L 580 198 Z" fill="#2563eb" fill-opacity="0.12"/>
+              <polyline points="60,163.1 112,152.5 164,140.4 190,133.9 216,125.1 242,106.1 268,85.0 294,60.9 320,48.0 346,60.9 372,85.0 398,106.1 424,125.1 450,133.9 476,140.4 528,152.5 580,163.1" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- Key dots -->
+              <g fill="#dc2626">
+                <circle cx="320" cy="48.0" r="4"/>
+                <circle cx="294" cy="60.9" r="3"/>
+                <circle cx="346" cy="60.9" r="3"/>
+                <circle cx="242" cy="106.1" r="3"/>
+                <circle cx="398" cy="106.1" r="3"/>
+                <circle cx="190" cy="133.9" r="3"/>
+                <circle cx="450" cy="133.9" r="3"/>
+              </g>
+              <text x="320" y="37" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Max: (0, 5/6 ≈ 0.833)</text>
+              <text x="415" y="102" font-size="9.5" fill="#dc2626">(3, 0.511)</text>
+              <text x="460" y="128" font-size="9.5" fill="#dc2626">(5, 0.356)</text>
+              <!-- X ticks -->
+              <g font-size="10" fill="var(--svg-text-color)" text-anchor="middle">
+                <text x="60" y="213">−10</text>
+                <text x="190" y="213">−5</text>
+                <text x="242" y="213">−3</text>
+                <text x="294" y="213">−1</text>
+                <text x="320" y="213">0</text>
+                <text x="346" y="213">1</text>
+                <text x="398" y="213">3</text>
+                <text x="450" y="213">5</text>
+                <text x="580" y="213">10</text>
+              </g>
+            </svg>
+            <div class="fig-caption">Hình 2.2: Đáp ứng biên độ $|H(\omega)| = \frac{\sqrt{25+4\omega^2}}{\sqrt{(4+\omega^2)(9+\omega^2)}}$ — đặc trưng bộ lọc thông thấp (LPF) đối xứng chẵn.</div>
+          </div>
+
+          <div class="step-heading" id="cau-3c">(c) Đáp ứng với $x(t) = t e^{-t} u(t)$</div>
+          <p>Biến đổi Laplace đầu vào: $X(s) = \dfrac{1}{(s+1)^2}$ với $\text{ROC}_X: \text{Re}(s) &gt; -1$.</p>
+          <p>Tích trong miền $s$:</p>
+          $$Y(s) = H(s)X(s) = \frac{2s + 5}{(s+1)^2(s+2)(s+3)}, \qquad \text{ROC}_Y: \text{Re}(s) &gt; -1.$$
+          <p>Phân tích phân thức tối giản:</p>
+          $$Y(s) = \frac{A}{s+1} + \frac{B}{(s+1)^2} + \frac{C}{s+2} + \frac{D}{s+3}.$$
+          <ul>
+            <li>$B = \left.\dfrac{2s+5}{(s+2)(s+3)}\right|_{s=-1} = \dfrac{3}{1\cdot 2} = \dfrac{3}{2}$.</li>
+            <li>$C = \left.\dfrac{2s+5}{(s+1)^2(s+3)}\right|_{s=-2} = \dfrac{1}{(-1)^2 \cdot 1} = 1$.</li>
+            <li>$D = \left.\dfrac{2s+5}{(s+1)^2(s+2)}\right|_{s=-3} = \dfrac{-1}{(-2)^2 \cdot (-1)} = \dfrac{1}{4}$.</li>
+            <li>Từ $\lim_{s\to\infty} s Y(s) = 0 \implies A + C + D = 0 \implies A = -1 - \dfrac{1}{4} = -\dfrac{5}{4}$.</li>
+          </ul>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Kết luận 3c:</strong>
+            $$\mathbf{y(t) = \left(-\frac{5}{4}e^{-t} + \frac{3}{2}t e^{-t} + e^{-2t} + \frac{1}{4}e^{-3t}\right)u(t)}.$$
+          </div>
+          <div class="callout callout-ex">
+            <div class="callout-title">✔️ Kiểm chứng điều kiện đầu &amp; tích phân tích chập</div>
+            <p>$y(0^+) = -\frac{5}{4} + 0 + 1 + \frac{1}{4} = 0$; $y'(0^+) = \frac{5}{4} + \frac{3}{2} - 2 - \frac{3}{4} = 0$; tại $t=1$, $y(1) \approx 0.2398$ (trùng khớp hoàn toàn với tích phân số $\int_0^1 \tau e^{-\tau} h(1-\tau)\,d\tau$).</p>
+          </div>
+
+          <div class="step-heading" id="cau-3d">(d) Đáp ứng với $x(t) = \sin(3t) - 1$ ($\forall t \in \mathbb{R}$)</div>
+          <p>Dùng nguyên lý xếp chồng và đáp ứng tần số $H(j\omega)$ cho từng thành phần:</p>
+          <ul>
+            <li><strong>Thành phần DC ($-1$, tức $\omega = 0$):</strong> $H(j0) = \dfrac{5}{6} \implies y_{\text{DC}}(t) = (-1)\cdot\dfrac{5}{6} = -\dfrac{5}{6}$.</li>
+            <li><strong>Thành phần xoay chiều ($\sin(3t)$, tức $\omega_0 = 3$):</strong>
+              $$H(j3) = \frac{5 + j6}{(2 + j3)(3 + j3)} = \frac{5 + j6}{-3 + j15} = \frac{(5 + j6)(-3 - j15)}{(-3)^2 + 15^2} = \frac{75 - j93}{234} = \frac{25 - j31}{78}.$$
+              Biên độ: $|H(j3)| = \dfrac{\sqrt{25^2 + 31^2}}{78} = \dfrac{\sqrt{1586}}{78} = \sqrt{\dfrac{61}{234}} \approx 0.5106$.<br>
+              Pha (góc phần tư IV: $\text{Re}&gt;0,\; \text{Im}&lt;0$): $\varphi(3) = -\arctan\!\left(\dfrac{31}{25}\right) \approx -0.8921\text{ rad} \approx -51.12^\circ$.
+            </li>
+          </ul>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Kết luận 3d:</strong>
+            $$\mathbf{y(t) = \frac{\sqrt{1586}}{78}\sin\!\left(3t - \arctan\frac{31}{25}\right) - \frac{5}{6} \approx 0.5106\sin(3t - 0.8921) - \frac{5}{6}}.$$
+          </div>
+
+          <div class="barem-row">
+            <span><strong>Barem tham khảo Câu 3 (3.25đ):</strong> (a) 0.50đ • (b) 0.75đ • (c) 1.00đ • (d) 1.00đ</span>
+            <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="3.25" min="0" max="3.25" step="0.25" value="0" /> / 3.25</label>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 4 -->
+      <article class="question-card" id="cau-4">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-badge">Câu 4</span>
+            <span class="q-topic">Chương 5 • Hệ rời rạc ghép nối tiếp &amp; Biến đổi Z</span>
+          </div>
+          <span class="q-points">Barem tham khảo: 3.25 điểm</span>
+        </div>
+
+        <div class="q-statement">
+          <p><strong>Đề bài:</strong> Một hệ thống tuyến tính, bất biến, nhân quả, rời rạc được ghép nối nối tiếp bởi 2 hệ thống $S_1$ và $S_2$ được biểu diễn bởi các phương trình sai phân lần lượt là:</p>
+          <ul>
+            <li>$S_1$: $y[n] - \dfrac{1}{2}y[n-1] = x[n]$</li>
+            <li>$S_2$: $y[n] + \dfrac{1}{3}y[n-1] = x[n-1]$</li>
+          </ul>
+          <p><strong>(a)</strong> Xác định hàm truyền của cả hệ thống.<br>
+          <strong>(b)</strong> Hệ thống có ổn định không, tại sao?<br>
+          <strong>(c)</strong> Tìm đáp ứng xung và đáp ứng tần số của hệ thống.<br>
+          <strong>(d)</strong> Xác định đáp ứng của hệ thống với tín hiệu vào $x[n] = \left(\dfrac{1}{2}\right)^{2n}u[n]$ (khi không có điều kiện đầu).</p>
+        </div>
+
+        <button type="button" class="sol-toggle-btn" data-target="sol-4">🙈 Ẩn lời giải Câu 4</button>
+        <div class="solution-box open" id="sol-4">
+          <div class="step-heading" id="cau-4a">(a) Hàm truyền của cả hệ thống</div>
+          <p>Biến đổi Z hai hệ thành phần (vì hệ nhân quả nên ROC nằm ngoài cực lớn nhất):</p>
+          $$H_1(z) = \frac{1}{1 - \frac{1}{2}z^{-1}} \;\left(|z| &gt; \frac{1}{2}\right), \qquad H_2(z) = \frac{z^{-1}}{1 + \frac{1}{3}z^{-1}} \;\left(|z| &gt; \frac{1}{3}\right).$$
+          <p>Do hai hệ ghép <strong>nối tiếp</strong>, hàm truyền tổng bằng tích:</p>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Kết luận 4a:</strong>
+            $$\mathbf{H(z) = H_1(z)H_2(z) = \frac{z^{-1}}{\left(1 - \frac{1}{2}z^{-1}\right)\left(1 + \frac{1}{3}z^{-1}\right)} = \frac{z^{-1}}{1 - \frac{1}{6}z^{-1} - \frac{1}{6}z^{-2}}, \quad \text{ROC}: |z| &gt; \frac{1}{2}}.$$
+          </div>
+
+          <div class="step-heading" id="cau-4b">(b) Xét tính ổn định BIBO</div>
+          <p>Các điểm cực của $H(z)$ là $p_1 = \dfrac{1}{2}$ và $p_2 = -\dfrac{1}{3}$. Ta thấy:</p>
+          $$|p_1| = \frac{1}{2} &lt; 1 \quad \text{và} \quad |p_2| = \frac{1}{3} &lt; 1.$$
+          <p>Do mọi điểm cực đều nằm bên trong đường tròn đơn vị, $\text{ROC}: |z| &gt; \frac{1}{2}$ <strong>chứa đường tròn đơn vị $|z| = 1$</strong>.</p>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Kết luận 4b:</strong> Hệ thống <strong>ỔN ĐỊNH BIBO</strong>.
+          </div>
+
+          <div class="fig-wrap">
+            <svg viewBox="0 0 680 185" width="660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ nối tiếp S1 S2 và bản đồ cực không mặt phẳng z">
+              <defs>
+                <marker id="arr-e2q4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-axis-color)"/>
+                </marker>
+              </defs>
+              <!-- Left: Cascade diagram -->
+              <g transform="translate(15, 25)">
+                <text x="165" y="12" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text-color)">Sơ đồ ghép nối tiếp: H(z) = H₁(z)·H₂(z)</text>
+                <line x1="10" y1="78" x2="62" y2="78" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-e2q4)"/>
+                <text x="12" y="68" font-size="11.5" font-weight="700" fill="#2563eb">x[n]</text>
+                <rect x="65" y="48" width="95" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <text x="112" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">S₁: H₁(z)</text>
+                <text x="112" y="92" text-anchor="middle" font-size="10.5" fill="#1d4ed8">1 / (1 − ½z⁻¹)</text>
+                <line x1="160" y1="78" x2="200" y2="78" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-e2q4)"/>
+                <rect x="203" y="48" width="95" height="60" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+                <text x="250" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">S₂: H₂(z)</text>
+                <text x="250" y="92" text-anchor="middle" font-size="10.5" fill="#ea580c">z⁻¹ / (1 + ⅓z⁻¹)</text>
+                <line x1="298" y1="78" x2="345" y2="78" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-e2q4)"/>
+                <text x="322" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">y[n]</text>
+              </g>
+              <!-- Right: z-plane -->
+              <g transform="translate(420, 6)">
+                <!-- Shaded ROC |z| > 0.5 -->
+                <rect x="25" y="10" width="210" height="162" rx="10" fill="#16a34a" fill-opacity="0.14"/>
+                <circle cx="130" cy="92" r="30" fill="var(--bg-card)" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <circle cx="130" cy="92" r="60" fill="none" stroke="#2563eb" stroke-width="2"/>
+                <line x1="35" y1="92" x2="225" y2="92" stroke="var(--svg-axis-color)" stroke-width="1.2" marker-end="url(#arr-e2q4)"/>
+                <line x1="130" y1="168" x2="130" y2="16" stroke="var(--svg-axis-color)" stroke-width="1.2" marker-end="url(#arr-e2q4)"/>
+                <!-- Zero at 0 -->
+                <circle cx="130" cy="92" r="4.5" fill="var(--bg-card)" stroke="#2563eb" stroke-width="2"/>
+                <!-- Poles at +0.5 (160) and -1/3 (110) -->
+                <g stroke="#dc2626" stroke-width="2.4">
+                  <line x1="155" y1="87" x2="165" y2="97"/><line x1="165" y1="87" x2="155" y2="97"/>
+                  <line x1="105" y1="87" x2="115" y2="97"/><line x1="115" y1="87" x2="105" y2="97"/>
+                </g>
+                <text x="163" y="112" font-size="10" font-weight="700" fill="#dc2626">½</text>
+                <text x="108" y="112" text-anchor="end" font-size="10" font-weight="700" fill="#dc2626">−⅓</text>
+                <text x="195" y="78" font-size="10" font-weight="700" fill="#2563eb">|z|=1</text>
+                <text x="40" y="28" font-size="10.5" font-weight="700" fill="#16a34a">ROC: |z| &gt; ½</text>
+              </g>
+            </svg>
+            <div class="fig-caption">Hình 2.3: Sơ đồ ghép nối tiếp $S_1 \to S_2$ và bản đồ cực–không cùng $\text{ROC}: |z| &gt; \frac{1}{2}$ (chứa $|z|=1 \implies$ ổn định).</div>
+          </div>
+
+          <div class="step-heading" id="cau-4c">(c) Đáp ứng xung $h[n]$ và đáp ứng tần số $H(e^{j\omega})$</div>
+          <p>Phân tích phân thức tối giản theo $w = z^{-1}$:</p>
+          $$H(z) = \frac{z^{-1}}{\left(1 - \frac{1}{2}z^{-1}\right)\left(1 + \frac{1}{3}z^{-1}\right)} = \frac{A}{1 - \frac{1}{2}z^{-1}} + \frac{B}{1 + \frac{1}{3}z^{-1}}.$$
+          $$A = \left.\frac{w}{1+\frac{1}{3}w}\right|_{w=2} = \frac{2}{\frac{5}{3}} = \frac{6}{5}, \qquad B = \left.\frac{w}{1-\frac{1}{2}w}\right|_{w=-3} = \frac{-3}{\frac{5}{2}} = -\frac{6}{5}.$$
+          <p>Với $\text{ROC}: |z| &gt; \frac{1}{2}$, biến đổi Z ngược cả hai số hạng về phía phải:</p>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Kết luận 4c:</strong>
+            $$\mathbf{h[n] = \frac{6}{5}\left[\left(\frac{1}{2}\right)^n - \left(-\frac{1}{3}\right)^n\right]u[n]}$$
+            <p style="margin:6px 0 0; font-size:13.5px;"><em>(Dạng tương đương tách $z^{-1}$: $h[n] = \left[\frac{3}{5}\left(\frac{1}{2}\right)^{n-1} + \frac{2}{5}\left(-\frac{1}{3}\right)^{n-1}\right]u[n-1]$ — kiểm tra $h[0]=0,\; h[1]=1,\; h[2]=\frac{1}{6}$ trùng khớp!)</em></p>
+            <p style="margin:6px 0 0;">Đáp ứng tần số: $\displaystyle \mathbf{H(e^{j\omega}) = \frac{e^{-j\omega}}{\left(1 - \frac{1}{2}e^{-j\omega}\right)\left(1 + \frac{1}{3}e^{-j\omega}\right)} = \frac{e^{-j\omega}}{1 - \frac{1}{6}e^{-j\omega} - \frac{1}{6}e^{-j2\omega}}.}$</p>
+          </div>
+
+          <div class="step-heading" id="cau-4d">(d) Đáp ứng với $x[n] = \left(\frac{1}{2}\right)^{2n}u[n]$</div>
+          <p>Trước hết rút gọn đầu vào: $x[n] = \left(\left(\frac{1}{2}\right)^2\right)^n u[n] = \mathbf{\left(\frac{1}{4}\right)^n u[n]} \implies X(z) = \dfrac{1}{1 - \frac{1}{4}z^{-1}}$ ($\text{ROC}_X: |z| &gt; \frac{1}{4}$).</p>
+          <p>Tích trong miền Z ($\text{ROC}_Y: |z| &gt; \frac{1}{2}$):</p>
+          $$Y(z) = H(z)X(z) = \frac{z^{-1}}{\left(1 - \frac{1}{2}z^{-1}\right)\left(1 + \frac{1}{3}z^{-1}\right)\left(1 - \frac{1}{4}z^{-1}\right)} = \frac{P_1}{1-\frac{1}{2}z^{-1}} + \frac{P_2}{1+\frac{1}{3}z^{-1}} + \frac{P_3}{1-\frac{1}{4}z^{-1}}.$$
+          <ul>
+            <li>$P_1 = \left.\dfrac{w}{(1+\frac{1}{3}w)(1-\frac{1}{4}w)}\right|_{w=2} = \dfrac{2}{\frac{5}{3}\cdot\frac{1}{2}} = \dfrac{12}{5}$.</li>
+            <li>$P_2 = \left.\dfrac{w}{(1-\frac{1}{2}w)(1-\frac{1}{4}w)}\right|_{w=-3} = \dfrac{-3}{\frac{5}{2}\cdot\frac{7}{4}} = -\dfrac{24}{35}$.</li>
+            <li>$P_3 = \left.\dfrac{w}{(1-\frac{1}{2}w)(1+\frac{1}{3}w)}\right|_{w=4} = \dfrac{4}{(-1)\cdot\frac{7}{3}} = -\dfrac{12}{7}$.</li>
+          </ul>
+          <p><em>(Kiểm tra tổng: $P_1 + P_2 + P_3 = \frac{84 - 24 - 60}{35} = 0$. Khớp!)</em></p>
+          <div class="answer-box">
+            <strong class="ans-label">✅ Kết luận 4d:</strong>
+            $$\mathbf{y[n] = \left[\frac{12}{5}\left(\frac{1}{2}\right)^n - \frac{24}{35}\left(-\frac{1}{3}\right)^n - \frac{12}{7}\left(\frac{1}{4}\right)^n\right]u[n]}.$$
+          </div>
+          <p style="font-size:13.5px; color:var(--text-secondary);"><em>Kiểm chứng nhanh:</em> $y[0] = 0$ (khớp trễ 1 nhịp do tử số $z^{-1}$); $y[1] = \frac{6}{5} + \frac{8}{35} - \frac{3}{7} = \frac{42+8-15}{35} = 1 = h[1]x[0]$. Chính xác 100%!</p>
+
+          <div class="barem-row">
+            <span><strong>Barem tham khảo Câu 4 (3.25đ):</strong> (a) 0.75đ • (b) 0.50đ • (c) 1.00đ • (d) 1.00đ</span>
+            <label>Điểm tự chấm: <input type="number" class="self-score-input" data-max="3.25" min="0" max="3.25" step="0.25" value="0" /> / 3.25</label>
+          </div>
+        </div>
+      </article>
+
+      <div class="bottom-nav">
+        <a class="nav-card" href="DeThi_2024-2025_HK2_De1.html">← Đề trước: HK2 2024–2025 • Đề 1</a>
+        <a class="nav-card" href="DeThi_2025-2026_HK1_De1.html">Đề tiếp theo: HK1 2025–2026 • Đề 1 →</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      function renderAllMath(root) {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(root || document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+      document.addEventListener("DOMContentLoaded", function () { renderAllMath(document.body); });
+      window.addEventListener("load", function () { renderAllMath(document.body); });
+
+      const THEME_KEY = "ss_theme";
+      function applyTheme(t) { document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); }
+      applyTheme(localStorage.getItem(THEME_KEY) || "light");
+      function toggleTheme() {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      }
+      document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+      document.getElementById("themeBtnMobile").addEventListener("click", toggleTheme);
+      document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+
+      const sidebar = document.getElementById("sidebar");
+      document.getElementById("mobileMenuBtn").addEventListener("click", function () { sidebar.classList.toggle("open"); });
+      sidebar.querySelectorAll("a.toc-link").forEach(function (a) {
+        a.addEventListener("click", function () { sidebar.classList.remove("open"); });
+      });
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+      window.addEventListener("scroll", function () {
+        const y = window.scrollY + 120;
+        let current = sections[0];
+        sections.forEach(function (s) { if (s.offsetTop <= y) current = s; });
+        tocLinks.forEach(function (a) {
+          a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id);
+        });
+      });
+
+      const solBtns = Array.from(document.querySelectorAll(".sol-toggle-btn"));
+      const globalBtn = document.getElementById("toggleAllSolBtn");
+      function updateBtnLabel(btn) {
+        const el = document.getElementById(btn.getAttribute("data-target"));
+        const qNum = btn.getAttribute("data-target").replace("sol-", "");
+        btn.textContent = (el && el.classList.contains("open")) ? "🙈 Ẩn lời giải Câu " + qNum : "👁️ Hiện lời giải Câu " + qNum;
+      }
+      function updateGlobalLabel() {
+        const anyOpen = solBtns.some(function (b) {
+          const el = document.getElementById(b.getAttribute("data-target"));
+          return el && el.classList.contains("open");
+        });
+        globalBtn.textContent = anyOpen ? "🙈 Ẩn tất cả lời giải (Tự làm đề)" : "👁️ Hiện tất cả lời giải";
+      }
+      solBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const el = document.getElementById(btn.getAttribute("data-target"));
+          if (!el) return;
+          el.classList.toggle("open");
+          updateBtnLabel(btn);
+          updateGlobalLabel();
+          if (el.classList.contains("open")) renderAllMath(el);
+        });
+      });
+      globalBtn.addEventListener("click", function () {
+        const anyOpen = solBtns.some(function (b) {
+          const el = document.getElementById(b.getAttribute("data-target"));
+          return el && el.classList.contains("open");
+        });
+        solBtns.forEach(function (btn) {
+          const el = document.getElementById(btn.getAttribute("data-target"));
+          if (!el) return;
+          el.classList.toggle("open", !anyOpen);
+          updateBtnLabel(btn);
+          if (!anyOpen) renderAllMath(el);
+        });
+        updateGlobalLabel();
+      });
+
+      const scoreInputs = Array.from(document.querySelectorAll(".self-score-input"));
+      const totalEl = document.getElementById("totalScoreDisplay");
+      function updateTotalScore() {
+        let sum = 0;
+        scoreInputs.forEach(function (inp) {
+          const max = parseFloat(inp.getAttribute("data-max")) || 10;
+          let v = parseFloat(inp.value);
+          if (isNaN(v) || v < 0) v = 0;
+          if (v > max) { v = max; inp.value = max; }
+          sum += v;
+        });
+        totalEl.textContent = sum.toFixed(2);
+      }
+      scoreInputs.forEach(function (inp) { inp.addEventListener("input", updateTotalScore); });
+
+      let remaining = 90 * 60;
+      let timerId = null;
+      const timerDisplay = document.getElementById("timerDisplay");
+      function drawTimer() {
+        const m = Math.floor(remaining / 60);
+        const s = remaining % 60;
+        timerDisplay.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        timerDisplay.classList.toggle("warning", remaining <= 300);
+      }
+      document.getElementById("timerStartBtn").addEventListener("click", function () {
+        if (timerId !== null) return;
+        timerId = setInterval(function () {
+          if (remaining > 0) { remaining -= 1; drawTimer(); }
+          else { clearInterval(timerId); timerId = null; }
+        }, 1000);
+      });
+      document.getElementById("timerPauseBtn").addEventListener("click", function () {
+        if (timerId !== null) { clearInterval(timerId); timerId = null; }
+      });
+      document.getElementById("timerResetBtn").addEventListener("click", function () {
+        if (timerId !== null) { clearInterval(timerId); timerId = null; }
+        remaining = 90 * 60;
+        drawTimer();
+      });
+      drawTimer();
+    })();
+  </script>
+</body>
+</html>
